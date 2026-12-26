@@ -930,9 +930,9 @@
           <span class="hint" id="quickMembershipHint">ID বসালে ওই কর্মীর PF Membership শুরুর তারিখ এখানে আসবে — default প্রথম PF কর্তনের মাসের ১ তারিখ।</span>
           <button class="btn small-btn membership-reset hidden" type="button" id="quickMembershipReset">Default-এ ফিরুন</button>
         </div>
-        <label class="field">এই কর্মীর Settlement Date
-          <input type="date" id="quickSettlementDate" aria-label="এই কর্মীর Settlement Date">
-          <span class="hint" id="quickSettlementHint">Default: এই কর্মীর শেষ PF মাসের শেষ দিন। বদলালে এই session-এ মনে থাকবে।</span>
+        <label class="field"><span id="quickSettlementLabel">PF Close Date (Settlement Date) — এই কর্মীর</span>
+          <input type="date" id="quickSettlementDate" aria-label="এই কর্মীর PF Close / Settlement Date">
+          <span class="hint" id="quickSettlementHint">Default: এই কর্মীর শেষ PF মাসের শেষ দিন। Resign টিক না থাকলে এটাই PF Close Date — PF Membership Period ও Service Period এই তারিখ পর্যন্তই হিসাব হবে (PF Close Date অনুযায়ী হিসাব); বদলালে দুটি period ও tier/প্রাপ্যতা সঙ্গে সঙ্গে বদলাবে।</span>
         </label>
         <label class="field">Settlement-এর কারণ
           <select id="quickReason" aria-label="Settlement-এর কারণ">
@@ -946,8 +946,8 @@
         <div class="field"><span style="font-weight:600;font-size:.9rem">Resign / PF Account Off (Print Slip)</span>
           <label class="check-row" style="margin:0"><input type="checkbox" id="quickResignFlag" aria-label="Resign — টিক দিলে Resign, না দিলে PF Account Off">
             <span class="grow"><strong>Resign</strong><br>
-            <span class="muted small" id="quickResignState">টিক নেই — <strong>PF Account Off (PF Close)</strong>: Print Slip-এ শুধু PF Close Date আসবে, Resign Date আসবে না।</span></span></label>
-          <span class="hint">এই কর্মীর জন্য আলাদা করে সেভ থাকবে। টিক দিলে Print Slip-এ <strong>Resign Date ও PF Close Date দুটোই</strong> এবং Settlement Reason-এ <strong>Resign</strong> আসবে; টিক না দিলে (default) শুধু <strong>PF Close Date</strong> ও Settlement Reason-এ <strong>PF Close</strong> আসবে। হিসাব বা প্রাপ্যতায় কোনো পরিবর্তন হবে না।</span>
+            <span class="muted small" id="quickResignState">টিক নেই — <strong>PF Account Off (PF Close)</strong>: কোথাও Resign Date আসবে না; PF Membership Period ও Service Period <strong>PF Close Date অনুযায়ী হিসাব</strong> হবে।</span></span></label>
+          <span class="hint">এই কর্মীর জন্য আলাদা করে সেভ থাকবে। টিক দিলে Print Slip-এ <strong>Resign Date ও PF Close Date দুটোই</strong> এবং Settlement Reason-এ <strong>Resign</strong> আসবে, আর দুটি period হিসাব হবে Resign/Settlement Date পর্যন্ত। টিক না দিলে (default) <strong>Resign-এর কোনো date-ই দেখাবে না</strong> — শুধু <strong>PF Close Date</strong> ও Settlement Reason-এ <strong>PF Close</strong> আসবে, আর PF Membership Period, Service Period ও tier/প্রাপ্যতা হিসাব হবে <strong>শেষ PF Closing Date (PF Close Date) ধরেই</strong>; PF Close Date বদলালে সঙ্গে সঙ্গে নতুন হিসাব হবে।</span>
         </div>
       </div>
       <div class="reason-notice hidden" id="quickReasonNotice" role="note"></div>
@@ -998,7 +998,7 @@
     <p class="small muted" style="margin:8px 0 0">নিচের Slip-টি <strong>Final Settlement Form — Provident Fund (PF)</strong> format-এ (আপনার Word form অনুযায়ী) — কর্মীর তথ্য ও সব অঙ্ক হিসাব থেকে নিজে নিজে বসবে। আনুষ্ঠানিক <strong>Trustee Certificate আলাদা page-এ (৭)</strong>, তার format সম্পূর্ণ আলাদা। <strong>Print / PDF:</strong> উপরের <strong>Print Slip</strong> button চাপুন (অথবা browser থেকে <strong>Ctrl+P</strong> দিন) — শুধু নিচের Form-টিই A4-এর <strong>১ page</strong>-এ ছাপা হবে, বাকি page নয়। Button-এ print dialog না এলে Slip HTML ডাউনলোড করে সেখান থেকে print করুন — সেটিও একই form, A4-এর ১ page। Print-এর উপরে/নিচে browser-এর <strong>তারিখ, title, URL ও page number</strong> দেখালে print dialog-এর <strong>More settings → Headers and footers</strong> option-টির tick তুলে দিন — ওটা browser-এর setting, software থেকে বন্ধ করা যায় না; একবার বন্ধ করলে পরের print-গুলোতেও বন্ধ থাকবে।</p>
     <div class="panel" id="slipPayPanel" style="margin-top:14px">
       <h3>Payment তথ্য — Print Slip-এ ছাপা হবে</h3>
-      <p class="small muted" style="margin:0">Payment Mode, Bank Name, Account Title ও <strong>Account Number একবার বসালে সেভ থাকবে</strong> (Cloud Sync চালু থাকলে Cloud-এও সেভ ও sync হবে; Settings Export-এও যাবে)। <strong>Account Number software-এ আগে থেকে বসানো নেই — এখানে নিজে বসিয়ে দিন।</strong> Cheque No, Payment Date ও PF Close Date এই কর্মীর জন্য আলাদা। <strong>Resign টিক</strong> ID Settlement page-এ দিলে Slip-এ Resign Date-ও ছাপা হবে; টিক না থাকলে শুধু PF Close Date ছাপা হবে।</p>
+      <p class="small muted" style="margin:0">Payment Mode, Bank Name, Account Title ও <strong>Account Number একবার বসালে সেভ থাকবে</strong> (Cloud Sync চালু থাকলে Cloud-এও সেভ ও sync হবে; Settings Export-এও যাবে)। <strong>Account Number software-এ আগে থেকে বসানো নেই — এখানে নিজে বসিয়ে দিন।</strong> Cheque No, Payment Date ও PF Close Date এই কর্মীর জন্য আলাদা। <strong>Resign টিক</strong> ID Settlement page-এ দিলে Slip-এ Resign Date-ও ছাপা হবে; টিক না থাকলে (PF Account Off) Resign-এর কোনো date ছাপা হবে না — শুধু PF Close Date, আর PF Membership Period ও Service Period ছাপা হবে <strong>PF Close Date অনুযায়ী হিসাব</strong> করে।</p>
       <div class="controls-grid">
         <label class="field">Payment Mode<input type="text" id="slipPayMode" aria-label="Payment Mode" placeholder="Cheque"></label>
         <label class="field">Bank Name<input type="text" id="slipPayBank" aria-label="Bank Name" placeholder="Dhaka Bank PLC"></label>
@@ -1006,7 +1006,7 @@
         <label class="field">Account Number<input type="text" id="slipPayAccountNumber" aria-label="Account Number" placeholder="Account number বসান" autocomplete="off"><span class="hint">একবার বসালেই সেভ থাকবে — প্রতিবার বসাতে হবে না।</span></label>
         <label class="field">Cheque No (if applicable) — এই কর্মীর<input type="text" id="slipChequeNo" aria-label="Cheque No" placeholder="Cheque নম্বর বসান"></label>
         <label class="field">Payment Date — এই কর্মীর<input type="date" id="slipPaymentDate" aria-label="Payment Date"></label>
-        <label class="field"><span id="slipCloseDateLabel">PF Close Date (Settlement Date)</span><input type="date" id="slipCloseDate" aria-label="PF Close Date"><span class="hint">বদলালে এই কর্মীর Settlement Date-ই বদলাবে — Membership/Service Period ও হিসাব নতুন করে হবে।</span></label>
+        <label class="field"><span id="slipCloseDateLabel">PF Close Date (Settlement Date)</span><input type="date" id="slipCloseDate" aria-label="PF Close Date"><span class="hint" id="slipCloseDateHint">বদলালে এই কর্মীর PF Close/Settlement Date-ই বদলাবে — PF Membership Period, Service Period, tier/প্রাপ্যতা ও হিসাব সঙ্গে সঙ্গে নতুন করে হবে (PF Close Date অনুযায়ী হিসাব)।</span></label>
       </div>
     </div>
     <section id="slipSection" aria-label="Printable settlement slip"></section>
@@ -2127,13 +2127,23 @@ function reasonOf(ov){
     return ov.reason;
   return (ov&&ov.death)?'death':'separation';
 }
-/* Resign tick (per employee, presentation/record flag only — never
-   changes calculation, entitlement or the settlement-reason logic):
-   ticked = Resign (slip shows Resign Date + PF Close Date, reason
-   "Resign"); unticked (default for everyone) = PF Account Off /
-   PF Close (slip shows only PF Close Date, reason "PF Close"). */
+/* Resign tick (per employee) fixes the calculation basis date:
+   ticked = Resign — slip/detail show Resign Date + PF Close Date,
+   reason "Resign", and PF Membership Period + Service Period (and
+   the entitlement tier) are calculated up to the Resign/Settlement
+   Date. Unticked (default) = PF Account Off / PF Close — NO Resign
+   Date anywhere; only the PF Close Date (the employee's Settlement/
+   PF Closing Date, ov.leaving) is shown, reason "PF Close", and both
+   periods + tier are calculated up to that PF Close Date
+   ("PF Close Date অনুযায়ী হিসাব"). Moving the PF Close/Settlement
+   Date therefore moves both periods and can flip the tier at once
+   (applySettlementDateChange re-renders everything). */
 function resignFlagOf(ov){return !!(ov&&ov.resignFlag);}
 function resignStateLabel(ov){return resignFlagOf(ov)?'Resign':'PF Account Off';}
+function periodBasisLabel(ov){
+  return resignFlagOf(ov)?'Resign/Settlement Date অনুযায়ী হিসাব'
+                         :'PF Close Date অনুযায়ী হিসাব';
+}
 function setReason(ov,reason){
   ov.reason=(reason==='death'||reason==='pfStopped'||reason==='memberResign')?reason:'separation';
   ov.death=ov.reason==='death'; /* kept in sync for older code/settings */
@@ -3031,21 +3041,26 @@ function syncQuickEmployeeInputs(){
   var emp=S.employees.filter(function(e){return e.key===S.quickMatchedKey;})[0]||null;
   if(!emp){
     $('quickSettlementDate').value='';
-    $('quickSettlementHint').textContent='ID বসালে ওই কর্মীর Settlement Date এখানে আসবে — default তাঁর শেষ PF মাসের শেষ দিন, প্রয়োজনে বদলান।';
+    if($('quickSettlementLabel')) $('quickSettlementLabel').textContent='PF Close Date (Settlement Date) — এই কর্মীর';
+    $('quickSettlementHint').textContent='ID বসালে ওই কর্মীর PF Close/Settlement Date এখানে আসবে — default তাঁর শেষ PF মাসের শেষ দিন। Resign টিক না থাকলে PF Membership Period ও Service Period এই PF Close Date পর্যন্তই হিসাব হবে (PF Close Date অনুযায়ী হিসাব)।';
     $('quickMembershipDate').value='';
     $('quickMembershipHint').textContent='ID বসালে ওই কর্মীর PF Membership শুরুর তারিখ এখানে আসবে — default প্রথম PF কর্তনের মাসের ১ তারিখ, চাইলে হাতে বদলান।';
     $('quickMembershipReset').classList.add('hidden');
     $('quickReason').value='separation';
     $('quickReasonNotice').classList.add('hidden');
     if($('quickResignFlag')){$('quickResignFlag').checked=false;$('quickResignFlag').disabled=true;}
-    if($('quickResignState')) $('quickResignState').innerHTML='ID বসালে এই কর্মীর অবস্থা এখানে আসবে — default <strong>PF Account Off (PF Close)</strong>।';
+    if($('quickResignState')) $('quickResignState').innerHTML='ID বসালে এই কর্মীর অবস্থা এখানে আসবে — default <strong>PF Account Off (PF Close)</strong>: Resign Date আসবে না, দুটি period <strong>PF Close Date অনুযায়ী হিসাব</strong> হবে।';
     return;
   }
   var ov=ensureOverride(emp);
   if(document.activeElement!==$('quickSettlementDate'))
     $('quickSettlementDate').value=effectiveSettlementDate(emp)||'';
-  $('quickSettlementHint').textContent='এই কর্মীর নিজের Settlement Date ('+settlementDateSource(emp)+')। '+
-    'বদলালে এই session-এ মনে থাকবে; অন্য ID দেখে ফিরে এলেও হারাবে না।';
+  if($('quickSettlementLabel')) $('quickSettlementLabel').textContent=resignFlagOf(ov)
+    ?'Resign / PF Close Date (Settlement Date) — এই কর্মীর'
+    :'PF Close Date (Settlement Date) — এই কর্মীর';
+  $('quickSettlementHint').textContent=resignFlagOf(ov)
+    ?'এই কর্মীর নিজের Resign/Settlement Date ('+settlementDateSource(emp)+')। PF Membership Period ও Service Period এই তারিখ পর্যন্ত হিসাব হবে (Resign/Settlement Date অনুযায়ী হিসাব); বদলালে দুটি period ও tier/প্রাপ্যতা সঙ্গে সঙ্গে বদলাবে।'
+    :'এই কর্মীর নিজের PF Close Date ('+settlementDateSource(emp)+')। Resign-এর কোনো date দেখাবে না — PF Membership Period ও Service Period এই শেষ PF Closing Date পর্যন্তই হিসাব হবে (PF Close Date অনুযায়ী হিসাব); বদলালে দুটি period ও tier/প্রাপ্যতা সঙ্গে সঙ্গে বদলাবে।';
   var effM=effectiveMembership(emp);
   if(document.activeElement!==$('quickMembershipDate'))
     $('quickMembershipDate').value=effM.date||'';
@@ -3076,8 +3091,8 @@ function syncQuickEmployeeInputs(){
       $('quickResignFlag').checked=resignFlagOf(ov);
   }
   if($('quickResignState')) $('quickResignState').innerHTML=resignFlagOf(ov)
-    ?'টিক দেওয়া আছে — <strong>Resign</strong>: Print Slip-এ Resign Date ও PF Close Date দুটোই আসবে।'
-    :'টিক নেই — <strong>PF Account Off (PF Close)</strong>: Print Slip-এ শুধু PF Close Date আসবে, Resign Date আসবে না।';
+    ?'টিক দেওয়া আছে — <strong>Resign</strong>: Slip/detail-এ Resign Date ও PF Close Date দুটোই আসবে; PF Membership Period ও Service Period <strong>Resign/Settlement Date অনুযায়ী হিসাব</strong> হবে।'
+    :'টিক নেই — <strong>PF Account Off (PF Close)</strong>: কোথাও Resign Date আসবে না; PF Membership Period ও Service Period <strong>PF Close Date অনুযায়ী হিসাব</strong> হবে।';
 }
 function conventionLabel(c){
   return c==='monthStart'?'মাসের শুরুতে জমা (July = ১২ মাস, …, June = ১ মাস)'
@@ -3373,8 +3388,8 @@ function renderQuickResult(){
     (emp.dept?'<span class="muted">'+esc(emp.dept)+(emp.section?' · '+esc(emp.section):'')+'</span>':'')+
     '<span>Settlement-এর কারণ: <strong>'+esc(REASON_LABEL[calc.reason])+'</strong></span>'+
     '<span>Resign / PF Account Off: <strong>'+esc(resignStateLabel(ov))+'</strong></span>'+
-    '<span>PF Membership Time: <strong>'+esc(t.display)+'</strong></span>'+
-    '<span>Service Period: <strong>'+esc(t.serviceDisplay)+'</strong></span>'+
+    '<span>PF Membership Period: <strong>'+esc(t.display)+'</strong> <span class="muted small">('+esc(periodBasisLabel(ov))+')</span></span>'+
+    '<span>Service Period: <strong>'+esc(t.serviceDisplay)+'</strong> <span class="muted small">('+esc(periodBasisLabel(ov))+')</span></span>'+
     '<span>CPF-এর ভিত্তি: <strong>'+esc(t.entitlementClause)+'</strong></span>'+
     (calc.isBalance
       ?'<span class="tier pfStopped">Balance statement — এখন payable নয়</span>'+
@@ -4359,16 +4374,16 @@ function renderDetail(){
     '<div class="item"><div class="l">Designation</div><div class="v">'+esc(emp.designation||'—')+'</div></div>'+
     '<div class="item"><div class="l">Join Date</div><div class="v">'+fmtDate(ov.joining||emp.joining)+'</div></div>'+
     '<div class="item"><div class="l">PF Membership শুরু</div><div class="v">'+esc(membershipDisplay(emp))+'</div></div>'+
-    '<div class="item"><div class="l">Settlement Date (এই কর্মীর)</div><div class="v">'+fmtDate(ov.leaving)+
+    '<div class="item"><div class="l">'+(resignFlagOf(ov)?'Resign / PF Close Date (Settlement Date)':'PF Close Date (Settlement Date)')+'</div><div class="v">'+fmtDate(ov.leaving)+
       ' <span class="muted small">('+esc(settlementDateSource(emp))+')</span></div></div>'+
     '<div class="item"><div class="l">Resign / PF Account Off</div><div class="v">'+esc(resignStateLabel(ov))+
-      ' <span class="muted small">('+(resignFlagOf(ov)?'Slip-এ Resign Date + PF Close Date':'Slip-এ শুধু PF Close Date')+')</span></div></div>'+
+      ' <span class="muted small">('+(resignFlagOf(ov)?'Resign Date + PF Close Date দেখাবে':'Resign Date দেখাবে না — শুধু PF Close Date')+'; '+esc(periodBasisLabel(ov))+')</span></div></div>'+
     (function(){var ei=eligibilityInfo(emp,ov);return '<div class="item"><div class="l">Eligibility (৬ মাস পূর্ণ, Rules 6/30)</div><div class="v">'+fmtDate(ei.eligibility)+
       ' <span class="muted small">· প্রথম PF: '+(emp.firstPFMonth?esc(emp.firstPFMonth.label):'—')+
       (ei.early?' · <span class="last-flag">eligibility-র আগেই PF শুরু</span>':'')+
       (ei.ineligibleType?' · <span class="last-flag">Type অযোগ্য category?</span>':'')+'</span></div></div>';})()+
-    '<div class="item"><div class="l">PF Membership Time</div><div class="v" id="detailMembershipTime">—</div></div>'+
-    '<div class="item"><div class="l">Service Period (Join → Settlement)</div><div class="v" id="detailServicePeriod">—</div></div>'+
+    '<div class="item"><div class="l">PF Membership Period <span class="muted small">('+esc(periodBasisLabel(ov))+')</span></div><div class="v" id="detailMembershipTime">—</div></div>'+
+    '<div class="item"><div class="l">Service Period (Join → '+(resignFlagOf(ov)?'Resign/Settlement':'PF Close')+') <span class="muted small">('+esc(periodBasisLabel(ov))+')</span></div><div class="v" id="detailServicePeriod">—</div></div>'+
     '<div class="item"><div class="l">Rule 13 tier</div><div class="v" id="detailTier">—</div></div>'+
     '<div class="item"><div class="l">CPF-এর ভিত্তি</div><div class="v" id="detailBasis">—</div></div>'+
     '<div class="item"><div class="l">PF মাস</div><div class="v">'+((emp.firstPFMonth||emp.firstMonth)?esc((emp.firstPFMonth||emp.firstMonth).label):'—')+' → '+(emp.lastMonth?esc(emp.lastMonth.label):'—')+' ('+emp.contributionMonths+' মাস)</div></div>'+
@@ -4382,7 +4397,7 @@ function renderDetail(){
     '<div class="panel"><h3>Settlement-এর তথ্য</h3>'+
       '<div class="controls-grid" style="margin-top:0">'+
         '<label class="field">Join Date (Service Period-এর শুরু)<input type="date" id="dJoining" aria-label="Join Date" value="'+esc(ov.joining)+'">'+
-          '<span class="hint">Service Period = Join Date → Settlement Date। ২ বছর পূর্ণ/বেশি হলে Membership ১ বছরের কম হলেও Rule 13-I অনুযায়ী CPFসহ পুরো টাকা প্রাপ্য — তাই Join Date ঠিক থাকা জরুরি। PF Membership শুরু Join Date থেকে ধরা হয় না।</span></label>'+
+          '<span class="hint">Service Period = Join Date → '+(resignFlagOf(ov)?'Resign/Settlement Date':'PF Close Date (PF Account Off — Resign Date নেই)')+' ('+esc(periodBasisLabel(ov))+')। ২ বছর পূর্ণ/বেশি হলে Membership ১ বছরের কম হলেও Rule 13-I অনুযায়ী CPFসহ পুরো টাকা প্রাপ্য — তাই Join Date ঠিক থাকা জরুরি। PF Membership শুরু Join Date থেকে ধরা হয় না।</span></label>'+
         '<div class="field"><span style="font-weight:600;font-size:.9rem">PF Membership শুরুর তারিখ (হাতে বদলানো যায়)</span>'+
           '<input type="date" id="dMembership" aria-label="PF Membership শুরুর তারিখ (হাতে বদলানো যায়)" value="'+esc(ov.membership)+'">'+
           '<span class="hint">'+esc(effectiveMembership(emp).source==='manual'
@@ -4394,8 +4409,10 @@ function renderDetail(){
           (effectiveMembership(emp).source==='manual'
             ?'<button class="btn small-btn membership-reset" type="button" id="dMembershipReset">Default-এ ফিরুন</button>':'')+
         '</div>'+
-        '<label class="field">Settlement Date — এই কর্মীর জন্য আলাদা<input type="date" id="dLeaving" aria-label="এই কর্মীর Settlement Date" value="'+esc(ov.leaving)+'">'+
-          '<span class="hint">'+esc(settlementDateSource(emp))+'। Membership Time ও Service Period দুটোই এই তারিখ পর্যন্ত হিসাব হয়; বদলালে এই session-এ মনে থাকবে এবং উপরের ID lookup-এও একই তারিখ দেখাবে।</span></label>'+
+        '<label class="field">'+(resignFlagOf(ov)?'Resign / PF Close Date (Settlement Date)':'PF Close Date (Settlement Date)')+' — এই কর্মীর জন্য আলাদা<input type="date" id="dLeaving" aria-label="এই কর্মীর PF Close / Settlement Date" value="'+esc(ov.leaving)+'">'+
+          '<span class="hint">'+esc(settlementDateSource(emp))+'। '+(resignFlagOf(ov)
+            ?'PF Membership Period ও Service Period দুটোই এই Resign/Settlement Date পর্যন্ত হিসাব হয় (Resign/Settlement Date অনুযায়ী হিসাব)।'
+            :'Resign-এর কোনো date দেখাবে না — PF Membership Period ও Service Period দুটোই এই শেষ PF Closing Date পর্যন্ত হিসাব হয় (PF Close Date অনুযায়ী হিসাব)।')+' বদলালে দুটি period ও tier/প্রাপ্যতা সঙ্গে সঙ্গে বদলাবে এবং ID Settlement-এও একই তারিখ দেখাবে।</span></label>'+
         '<label class="field">PF (নিজের) opening balance (৳)<input type="number" id="dOpeningOwn" aria-label="Own opening balance" min="0" step="0.01" value="'+(ov.openingOwn||0)+'">'+
           '<span class="hint">File-এর প্রথম মাসের আগের own PF থাকলে বসান; settlement-এ যোগ হবে এবং ১ জুলাইয়ের opening balance হিসেবে পুরো ১২ মাসের weight পাবে। না বসালে ০ ধরা হবে।</span></label>'+
         '<label class="field">CPF (Employer) opening balance (৳)<input type="number" id="dOpeningEmployer" aria-label="Employer opening balance" min="0" step="0.01" value="'+(ov.openingEmployer||0)+'">'+
@@ -4562,10 +4579,10 @@ function updateDetailSummary(){
   /* compact read-only employee header shared by pages ৪/৫/৬/৭ */
   var ctxHTML='<div class="emp-context">'+
     '<span class="who">'+esc(emp.name||'—')+' <span class="muted">· ID '+esc(emp.id||'—')+'</span></span>'+
-    '<span>Settlement Date: <strong>'+fmtDate(ov.leaving)+'</strong></span>'+
+    '<span>'+(resignFlagOf(ov)?'Resign / PF Close Date':'PF Close Date')+': <strong>'+fmtDate(ov.leaving)+'</strong></span>'+
     '<span>PF Membership শুরু: <strong>'+esc(membershipDisplay(emp))+'</strong></span>'+
-    '<span>PF Membership Time: <strong>'+esc(t.display)+'</strong></span>'+
-    '<span>Service Period: <strong>'+esc(t.serviceDisplay)+'</strong></span>'+
+    '<span>PF Membership Period: <strong>'+esc(t.display)+'</strong> <span class="muted small">('+esc(periodBasisLabel(ov))+')</span></span>'+
+    '<span>Service Period: <strong>'+esc(t.serviceDisplay)+'</strong> <span class="muted small">('+esc(periodBasisLabel(ov))+')</span></span>'+
     '<span>CPF-এর ভিত্তি: <strong>'+esc(t.entitlementClause)+'</strong></span>'+
     '<span>Settlement-এর কারণ: <strong>'+esc(REASON_LABEL[calc.reason])+'</strong></span>'+
     '<span>Resign / PF Account Off: <strong>'+esc(resignStateLabel(ov))+'</strong></span>'+
@@ -4608,8 +4625,9 @@ function updateDetailSummary(){
     '<strong>'+esc(MEMBERSHIP_NOTE)+'</strong>'+
     '<br>Settlement-এর কারণ: <strong>'+esc(REASON_LABEL[calc.reason])+'</strong>'+
     '<br>CPF-এর ভিত্তি: <strong>'+esc(t.entitlementClause)+'</strong>'+
-    '<br>Service Period (Join Date → Settlement Date): <strong>'+esc(t.serviceDisplay)+'</strong>'+
-    ' · PF Membership Time: <strong>'+esc(t.display)+'</strong>'+
+    '<br>Service Period (Join Date → '+(resignFlagOf(ov)?'Resign/Settlement Date':'PF Close Date')+'): <strong>'+esc(t.serviceDisplay)+'</strong> <span class="muted small">('+esc(periodBasisLabel(ov))+')</span>'+
+    ' · PF Membership Period: <strong>'+esc(t.display)+'</strong> <span class="muted small">('+esc(periodBasisLabel(ov))+')</span>'+
+    (resignFlagOf(ov)?'':'<br><span class="muted">PF Account Off — Resign-এর কোনো date নেই; দুটি period ও tier/প্রাপ্যতা শেষ PF Closing Date ('+fmtDate(ov.leaving)+') ধরেই হিসাব করা। PF Close Date বদলালে সঙ্গে সঙ্গে নতুন হিসাব হবে।</span>')+
     (ov.death?' Death case: PF Membership time নির্বিশেষে CPF প্রযোজ্য।':'')+'</div>';
   if($('detailMembershipTime')) $('detailMembershipTime').textContent=t.display;
   if($('detailServicePeriod')) $('detailServicePeriod').textContent=t.serviceDisplay;
@@ -5662,6 +5680,9 @@ function syncSlipPayInputs(){
   set('slipCloseDate',ov?(ov.leaving||''):'',!emp);
   if($('slipCloseDateLabel')) $('slipCloseDateLabel').textContent=
     (ov&&resignFlagOf(ov))?'PF Close / Resign Date (Settlement Date)':'PF Close Date (Settlement Date)';
+  if($('slipCloseDateHint')) $('slipCloseDateHint').textContent=(ov&&resignFlagOf(ov))
+    ?'বদলালে এই কর্মীর Resign/Settlement Date-ই বদলাবে — PF Membership Period, Service Period, tier/প্রাপ্যতা ও হিসাব সঙ্গে সঙ্গে নতুন করে হবে (Resign/Settlement Date অনুযায়ী হিসাব)।'
+    :'PF Account Off — Resign Date ছাপা হবে না। বদলালে এই কর্মীর PF Close Date-ই বদলাবে — PF Membership Period, Service Period, tier/প্রাপ্যতা ও হিসাব সঙ্গে সঙ্গে নতুন করে হবে (PF Close Date অনুযায়ী হিসাব)।';
 }
 function bindFullSetup(){
   function on(id,fn){var el=$(id); if(el){el.addEventListener('input',fn);el.addEventListener('change',fn);}}
@@ -5782,8 +5803,27 @@ function fullRulesTests(){
   var resignDef=ensureFullOverride({},null),resignOn=ensureFullOverride({resignFlag:true},null);
   check('Resign টিক: default PF Account Off (PF Close), টিক দিলে Resign; সেভ করা টিক থাকবে',
     resignDef.resignFlag===false&&resignStateLabel(resignDef)==='PF Account Off'&&
-    resignOn.resignFlag===true&&resignStateLabel(resignOn)==='Resign',
-    'default '+resignStateLabel(resignDef)+' · ticked '+resignStateLabel(resignOn));
+    resignOn.resignFlag===true&&resignStateLabel(resignOn)==='Resign'&&
+    periodBasisLabel(resignDef)==='PF Close Date অনুযায়ী হিসাব'&&
+    periodBasisLabel(resignOn)==='Resign/Settlement Date অনুযায়ী হিসাব',
+    'default '+resignStateLabel(resignDef)+' ('+periodBasisLabel(resignDef)+') · ticked '+
+    resignStateLabel(resignOn)+' ('+periodBasisLabel(resignOn)+')');
+  /* PF Account Off basis: both periods + tier run to the PF Close
+     Date. Join 1 Aug 2023 + Membership 1 Aug 2024: PF Close
+     31 Jul 2025 = service 23m30d + membership 11m30d (own only);
+     moving PF Close to 2 Aug 2025 crosses BOTH 24-month service and
+     12-month membership -> CPF payable. Same dates in Resign mode
+     give the same periods (basis = Resign/Settlement Date). */
+  var pfOffBefore=tenureFor({},'2024-08-01','2025-07-31',false,'2023-08-01','separation');
+  var pfOffAfter=tenureFor({},'2024-08-01','2025-08-02',false,'2023-08-01','separation');
+  check('PF Account Off: PF Close Date বদলালে Membership/Service Period ও tier সঙ্গে সঙ্গে বদলায় — 31 Jul 2025-এ service <24 মাস ও Membership ≤12 মাস (শুধু নিজের), 2 Aug 2025-এ দুটোই পেরিয়ে CPF প্রাপ্য',
+    !pfOffBefore.employerEntitled&&pfOffBefore.basis==='ownOnly'&&
+    pfOffAfter.employerEntitled&&pfOffAfter.serviceMonthsValue>=24&&
+    pfOffAfter.monthsValue>12&&pfOffAfter.display!==pfOffBefore.display&&
+    pfOffAfter.serviceDisplay!==pfOffBefore.serviceDisplay,
+    'আগে Membership '+pfOffBefore.display+' · Service '+pfOffBefore.serviceDisplay+
+    ' → পরে Membership '+pfOffAfter.display+' · Service '+pfOffAfter.serviceDisplay+
+    ' ('+pfOffAfter.entitlementClause+')');
   var certOn=certAmountsPure({own:10000,cpf:10000,cpfPayable:true,bankInterest:500,
     investmentProfit:300,equalShare:200,advance:1000,tax:500,otherDed:0});
   var certOff=certAmountsPure({own:10000,cpf:10000,cpfPayable:false,bankInterest:500,
@@ -6059,9 +6099,11 @@ function slipInnerHTML(emp,ov,calc,standalone){
     (estimateIn?row('Estimated interest/profit (partial year — Trustee approval pending)',estimateIn,'sub'):'');
   var closeDate=resign?cc.effectiveDate:(ov.leaving||'');
   var joining=ov.joining||emp.joining||'';
-  function info(k,v){
+  function info(k,v,suffix){
     return '<div class="row"><span class="k">'+esc(k)+':</span>'+
-      '<span class="v">'+esc(v||'—')+'</span></div>';
+      '<span class="v">'+esc(v||'—')+
+      (suffix?' <span style="font-weight:400;font-size:.85em">('+esc(suffix)+')</span>':'')+
+      '</span></div>';
   }
   /* Printed Settlement Reason: for the ordinary final settlement the
      Resign tick decides — ticked "Resign", unticked (default)
@@ -6118,9 +6160,11 @@ function slipInnerHTML(emp,ov,calc,standalone){
     info('Section',emp.section)+info('PF Start Date',ov.membership?fmtDate(ov.membership):'')+
     info('Date of Joining',joining?fmtDate(joining):'')+
     info('PF Close Date',closeDate?fmtDate(closeDate):'')+
+    /* PF Account Off (tick off): no Resign Date row at all — both
+       periods run up to the PF Close Date and say so beside them. */
     (resignFlagOf(ov)?info('Resign Date',closeDate?fmtDate(closeDate):''):'' )+
-    info('Total PF Membership Period',periodEN(ov.membership,closeDate))+
-    info('Total Service Period',periodEN(joining,closeDate))+
+    info('Total PF Membership Period',periodEN(ov.membership,closeDate),periodBasisLabel(ov))+
+    info('Total Service Period',periodEN(joining,closeDate),periodBasisLabel(ov))+
     info('Settlement Reason',reasonEN)+
     '</div>'+
     '<table class="form-table"><tbody>'+
