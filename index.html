@@ -128,7 +128,17 @@
     border-radius:12px;padding:12px 16px;font-size:.95rem}
   details.cloud-advanced{margin-top:18px;border:1px solid var(--line);border-radius:12px;padding:12px 16px}
   details.cloud-advanced>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
-  .cloud-uid{overflow-wrap:anywhere;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem}
+  .cloud-uid-wrap{display:inline-flex;align-items:center;gap:6px;vertical-align:middle;max-width:100%}
+  .cloud-uid{display:inline-block;padding:1px 9px;border:1px solid var(--line);border-radius:999px;
+    background:var(--chip);color:var(--muted);white-space:nowrap;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.78rem;line-height:1.55}
+  .cloud-uid-copy{min-height:0;padding:2px 11px;border:1px solid var(--line);border-radius:999px;
+    background:var(--surface);color:var(--navy);font:inherit;font-size:.78rem;font-weight:600;
+    line-height:1.55;cursor:pointer;white-space:nowrap}
+  .cloud-uid-copy:hover{border-color:var(--navy)}
+  .cloud-uid-copy:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+  .cloud-member-row .who strong{overflow-wrap:anywhere}
+  .cloud-member-row .uid-line{display:block;margin-top:3px}
   /* mapping */
   .mapping-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:12px}
   .map-note{margin-top:12px;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.9rem}
@@ -1464,7 +1474,7 @@
     <p class="access-lead">Login, Cloud Sync, member ও role — সব এখানে। Setup page-এ শুধু হিসাবের settings থাকবে।</p>
     <ol class="access-steps">
       <li><strong>নতুন user Login/Sign up করবেন</strong><span>Google অথবা email/password দিয়ে এই page থেকেই।</span></li>
-      <li><strong>তিনি UID পাঠাবেন</strong><span>Login-এর পর তাঁর panel-এ নিজের UID দেখাবে।</span></li>
+      <li><strong>তিনি UID পাঠাবেন</strong><span>Login-এর পর তাঁর panel-এ ছোট UID badge দেখাবে — Copy চেপে পুরো UID পাঠাবেন।</span></li>
       <li><strong>Admin member যোগ করবেন</strong><span>নিচের Members অংশে UID, email ও role বসিয়ে।</span></li>
       <li><strong>Access চালু হবে</strong><span>User refresh/Login করলেই role অনুযায়ী ডাটা পাবেন।</span></li>
     </ol>
@@ -1541,7 +1551,7 @@
       <li><strong>Authentication</strong>-এ <strong>Email/Password</strong> ও <strong>Google</strong> — দুটোই চালু আছে। Google দিয়ে login করা যাবে, অথবা উপরে “নতুন account খুলুন (Sign up)” দিয়ে email/password account খোলা যাবে। প্রত্যেকের আলাদা account থাকবে — password কারো সঙ্গে share করবেন না।</li>
       <li><strong>Realtime Database</strong> (asia-southeast1, locked mode) তৈরি এবং নিচের member-only <strong>Rules publish করা আছে</strong> — public read/write সম্পূর্ণ বন্ধ; শুধু workspace member-রাই ডাটা দেখতে পারবেন, editor/admin বদলাতে পারবেন, viewer শুধু দেখতে পারবেন।</li>
       <li>আপনার কাজ শুধু একটাই: উপরে <strong>Login</strong> করা। <strong>প্রথমে নিজে login করে admin হোন, তারপর অন্যদের যোগ করুন</strong> — প্রথম login করা user-ই workspace <span class="num">omc-pf-main</span>-এর admin হবেন, তাই অন্য কেউ আগে login করলে তিনিই admin হয়ে যাবেন।</li>
-      <li>অন্য user যোগ করতে: তিনি একবার login করলে তাঁর panel-এ নিজের <strong>UID</strong> দেখাবে — সেটি admin-কে দিলে admin Members অংশ থেকে তাঁকে editor/viewer হিসেবে যোগ করতে পারবেন।</li>
+      <li>অন্য user যোগ করতে: তিনি একবার login করলে তাঁর panel-এ নিজের <strong>UID</strong>-এর ছোট badge দেখাবে — পাশের <strong>Copy</strong> চেপে পুরো UID admin-কে পাঠালে admin Members অংশ থেকে তাঁকে editor/viewer হিসেবে যোগ করতে পারবেন।</li>
       <li>আসল কর্মীদের PF ডাটা Cloud-এ তোলার আগে <strong>কোম্পানির ব্যবস্থাপনার অনুমতি</strong> নিন। Backup হিসেবে Settings Export (JSON) মাঝে মাঝে download করে রাখুন।</li>
     </ol>
     <h3 style="margin-top:20px;font-size:1rem">Realtime Database Rules (copy করে Firebase Console-এ paste করুন)</h3>
@@ -7992,6 +8002,45 @@ function cloudNotice(msg){
   if(n){n.textContent=msg||'';n.classList.toggle('hidden',!msg);}
 }
 function cloudMsg(html){var m=cloudEl('cloudMsg'); if(m) m.innerHTML=html||'';}
+/* Firebase UIDs are long random strings — never show them in full.
+   Everywhere a UID appears it is a small muted badge (first 6 + … +
+   last 4); the full UID is in the hover title and behind Copy. */
+function shortUid(uid){
+  uid=String(uid==null?'':uid);
+  return uid.length>12?uid.slice(0,6)+'…'+uid.slice(-4):uid;
+}
+function uidBadgeHtml(uid){
+  var full=String(uid==null?'':uid);
+  return '<span class="cloud-uid-wrap"><span class="cloud-uid" title="পুরো UID: '+esc(full)+
+    '">UID '+esc(shortUid(full))+'</span>'+
+    '<button class="cloud-uid-copy" type="button" data-copy-uid="'+esc(full)+
+    '" title="পুরো UID copy করুন" aria-label="পুরো UID copy করুন">Copy</button></span>';
+}
+function cloudActorLabel(who){
+  who=String(who==null?'':who);
+  /* audit/conflict entries carry an email; if a raw UID ever lands
+     there, shorten it the same way */
+  return (who.indexOf('@')<0&&who.length>14)?('UID '+shortUid(who)):who;
+}
+document.addEventListener('click',function(ev){
+  var btn=ev.target&&ev.target.closest?ev.target.closest('[data-copy-uid]'):null;
+  if(!btn) return;
+  var full=btn.getAttribute('data-copy-uid')||'';
+  function done(ok){
+    var old=btn.textContent;
+    btn.textContent=ok?'Copied ✓':'Copy হয়নি';
+    setTimeout(function(){btn.textContent=old;},1800);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(full).then(function(){done(true);}).catch(function(){done(false);});
+  }else{
+    var ta=document.createElement('textarea');
+    ta.value=full;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{done(document.execCommand('copy'));}catch(e){done(false);}
+    ta.remove();
+  }
+});
 function cloudStorageGet(k){try{return window.localStorage.getItem(k);}catch(e){return null;}}
 function cloudStorageSet(k,v){try{window.localStorage.setItem(k,v);}catch(e){}}
 function cloudStorageRemove(k){try{window.localStorage.removeItem(k);}catch(e){}}
@@ -8147,10 +8196,10 @@ function cloudUpdateUserUI(){
   var loginBtn=cloudEl('cloudLoginBtn'),logoutBtn=cloudEl('cloudLogoutBtn');
   var googleBtn=cloudEl('cloudGoogleBtn'),signupBtn=cloudEl('cloudSignupBtn');
   if(CLOUD.user){
-    if(info) info.innerHTML='Login: <strong>'+esc(CLOUD.user.email||'')+'</strong>'+
+    if(info) info.innerHTML='Login: <strong>'+esc(CLOUD.user.email||CLOUD.user.displayName||'')+'</strong>'+
       (CLOUD.role?' · Role: <strong>'+esc(CLOUD.role)+'</strong>':'')+
-      '<br>নিজের UID (admin-কে দিলে তিনি member করতে পারবেন): <span class="cloud-uid">'+
-      esc(CLOUD.user.uid)+'</span>';
+      '<br><span class="muted">নিজের UID — admin-কে পাঠাতে Copy চাপুন:</span> '+
+      uidBadgeHtml(CLOUD.user.uid);
     if(loginBtn) loginBtn.classList.add('hidden');
     if(googleBtn) googleBtn.classList.add('hidden');
     if(signupBtn) signupBtn.classList.add('hidden');
@@ -8254,7 +8303,8 @@ function bootstrapAdmin(uid,email){
       CLOUD.role=null;cloudUpdateUserUI();
       cloudSetStatus('waiting','আপনি এখনো এই workspace-এর member নন। উপরে দেখানো নিজের UID admin-কে দিন — তিনি যোগ করলেই ডাটা নিজে নিজে লোড হবে। ততক্ষণ local কাজ চলবে, Cloud-এ কিছু সেভ হবে না।');
       cloudMsg('Workspace <strong>'+esc(CLOUD.workspaceId)+'</strong>-এ আপনার access নেই। '+
-        'Admin-কে আপনার UID দিন: <span class="cloud-uid">'+esc(uid)+'</span> ('+esc(email)+')।');
+        'Admin-কে আপনার UID পাঠান (Copy চাপলেই পুরোটা copy হবে): '+uidBadgeHtml(uid)+
+        ' <span class="muted">('+esc(email)+')</span>।');
       if(CLOUD.pollTimer) clearInterval(CLOUD.pollTimer);
       CLOUD.pollTimer=setInterval(function(){
         if(!CLOUD.user){clearInterval(CLOUD.pollTimer);CLOUD.pollTimer=null;return;}
@@ -8348,7 +8398,7 @@ function handleRemoteState(val,isFirst){
   }
   if(!isFirst&&CLOUD.dirty&&cloudCanWrite()){
     CLOUD.pendingRemote=val;
-    showConflict(val,'অন্য user ('+esc(val.updatedBy||'')+') Cloud আপডেট করেছেন, কিন্তু আপনার local পরিবর্তন এখনো সেভ হয়নি। কোনটি রাখবেন বেছে নিন।');
+    showConflict(val,'অন্য user ('+esc(cloudActorLabel(val.updatedBy))+') Cloud আপডেট করেছেন, কিন্তু আপনার local পরিবর্তন এখনো সেভ হয়নি। কোনটি রাখবেন বেছে নিন।');
     return;
   }
   applyRemote(val,isFirst);
@@ -8364,7 +8414,7 @@ function applyRemote(val,isFirst){
   CLOUD.lastPayload=val.payload;
   CLOUD.dirty=false;CLOUD.initialSyncDone=true;CLOUD.pendingRemote=null;
   cloudHideConflict();
-  var who=val.updatedBy||'অন্য user';
+  var who=cloudActorLabel(val.updatedBy)||'অন্য user';
   cloudNotice(isFirst
     ?'Cloud থেকে ডাটা লোড হয়েছে — সর্বশেষ সেভ: '+who+', '+cloudTime(val.updatedAt)+'।'
     :'অন্য user আপডেট করেছেন — '+who+', '+cloudTime(val.updatedAt)+'। Screen-এ নতুন ডাটা দেখাচ্ছে।');
@@ -8376,7 +8426,7 @@ function showConflict(val,reasonHtml){
   if(!box) return;
   box.classList.remove('hidden');
   box.innerHTML='<strong>কোন ডাটা রাখবেন?</strong><p style="margin:6px 0">'+reasonHtml+'</p>'+
-    '<p class="small" style="margin:6px 0">Cloud সংস্করণ: সেভ করেছেন <strong>'+esc(val.updatedBy||'—')+
+    '<p class="small" style="margin:6px 0">Cloud সংস্করণ: সেভ করেছেন <strong>'+esc(cloudActorLabel(val.updatedBy)||'—')+
     '</strong>, '+cloudTime(val.updatedAt)+'। Local সংস্করণ: এই device-এ এখন যা দেখছেন'+
     (S.sourceName?' ('+esc(S.sourceName)+')':'')+'।</p>'+
     '<div class="cloud-actions">'+
@@ -8505,9 +8555,9 @@ function renderCloudMembers(){
   if(!uids.length) html+='<p class="small muted">Member তালিকা লোড হচ্ছে…</p>';
   uids.forEach(function(uid){
     var m=CLOUD.members[uid]||{};
-    html+='<div class="cloud-member-row"><span class="who"><strong>'+esc(m.email||uid)+'</strong>'+
-      (CLOUD.user&&uid===CLOUD.user.uid?' (আপনি)':'')+
-      '<br><span class="cloud-uid">'+esc(uid)+'</span></span>';
+    html+='<div class="cloud-member-row"><span class="who"><strong>'+esc(m.email||'Member')+'</strong>'+
+      (CLOUD.user&&uid===CLOUD.user.uid?' <span class="muted">(আপনি)</span>':'')+
+      '<span class="uid-line">'+uidBadgeHtml(uid)+'</span></span>';
     if(CLOUD.role==='admin'&&uid!==CLOUD.user.uid){
       html+='<select data-cloud-role="'+esc(uid)+'" aria-label="Member role">'+
         ['admin','editor','viewer'].map(function(r){
@@ -8521,12 +8571,12 @@ function renderCloudMembers(){
   });
   if(CLOUD.role==='admin'){
     html+='<div class="cloud-grid">'+
-      '<label class="field">নতুন member-এর UID<input type="text" id="cloudNewUid" autocomplete="off" spellcheck="false" placeholder="তিনি login করলে তাঁর panel-এ UID দেখাবে"></label>'+
+      '<label class="field">নতুন member-এর UID<input type="text" id="cloudNewUid" autocomplete="off" spellcheck="false" placeholder="তিনি Copy করে পাঠানো পুরো UID এখানে paste করুন"></label>'+
       '<label class="field">তাঁর Email<input type="email" id="cloudNewEmail" autocomplete="off" placeholder="user@example.com"></label>'+
       '<label class="field">Role<select id="cloudNewRole"><option value="editor">editor — দেখতে ও বদলাতে পারবেন</option>'+
       '<option value="viewer">viewer — শুধু দেখতে পারবেন</option><option value="admin">admin — member-ও বদলাতে পারবেন</option></select></label>'+
       '</div><div class="cloud-actions"><button class="btn navy" type="button" id="cloudAddMemberBtn">Member যোগ করুন</button>'+
-      '<span class="small muted">তিনি Google অথবা email/password (Sign up) দিয়ে একবার login করে নিজের UID পাঠাবেন।</span></div>';
+      '<span class="small muted">তিনি Google অথবা email/password (Sign up) দিয়ে একবার login করে UID badge-এর Copy চেপে পুরো UID পাঠাবেন।</span></div>';
   }
   box.innerHTML=html;
   box.querySelectorAll('[data-cloud-role]').forEach(function(sel){
@@ -8535,7 +8585,7 @@ function renderCloudMembers(){
       var m=CLOUD.members[uid]||{};
       CLOUD.db.ref(cloudWsPath()+'/members/'+uid)
         .set({email:m.email||'',role:sel.value})
-        .then(function(){cloudMsg('Role বদলে <strong>'+esc(sel.value)+'</strong> করা হয়েছে — '+esc(m.email||uid));})
+        .then(function(){cloudMsg('Role বদলে <strong>'+esc(sel.value)+'</strong> করা হয়েছে — '+esc(m.email||('UID '+shortUid(uid))));})
         .catch(function(err){cloudMsg('<span class="err">Role বদলানো যায়নি: '+esc(err&&err.message||err)+'</span>');});
     });
   });
@@ -8578,7 +8628,7 @@ function renderCloudAudit(entries){
     entries.map(function(e){
       var d=new Date(e.at||0);
       return '<li>'+esc(d.toLocaleDateString('en-GB'))+' '+cloudTime(e.at)+' — <strong>'+
-        esc(e.by||'')+'</strong>: '+esc(e.action||'')+'</li>';
+        esc(cloudActorLabel(e.by))+'</strong>: '+esc(e.action||'')+'</li>';
     }).join('')+'</ul>';
 }
 
