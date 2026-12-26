@@ -580,27 +580,36 @@
     #certSection .cert-page-foot{margin-top:10px;font-size:8pt}
     #certSection .cert-signs{margin-top:34px;gap:36px}
     #certSection .cert-signs .sigmeta{margin-top:4px;line-height:1.6}
-    /* --- Settlement Slip: Final Settlement Form, exactly 1 A4 page --- */
-    #slipSection{font-size:10.6pt;line-height:1.36;border:none;border-radius:0}
-    #slipSection .form-head{padding-bottom:7px}
-    #slipSection .form-logo{width:104px;top:2px}
-    #slipSection .form-co{font-size:19pt}
-    #slipSection .form-addr{font-size:10.5pt}
-    #slipSection .form-title{font-size:15pt}
-    #slipSection .form-sub{font-size:13pt}
-    #slipSection .form-h{font-size:12pt;margin:11px 0 7px}
-    #slipSection .emp-info{gap:1px 36px}
-    #slipSection table.form-table{font-size:10.3pt;margin:9px auto 3px}
-    #slipSection table.form-table th,#slipSection table.form-table td{padding:2.4px 8px}
-    #slipSection tr.sub td{font-size:8.8pt;padding:1.6px 8px 1.6px 24px}
-    #slipSection tr.net td{font-size:11pt}
-    #slipSection tr.words td{font-size:9.6pt}
-    #slipSection .payment{margin-top:10px;gap:2px}
-    #slipSection .slip-note{font-size:7.8pt;margin-top:7px}
-    #slipSection .declaration{margin-top:10px}
-    #slipSection .sig-block{margin-top:12px;line-height:1.7}
-    #slipSection .sign-grid{margin-top:24px;gap:16px}
-    #slipSection .trustee-cert{margin-top:12px}
+    /* --- Settlement Slip: Final Settlement Form, exactly 1 A4 page ---
+       Sized so even the longest variant (Resign Date row, long
+       name/department wrapping, full interest breakdown, payment
+       block, five-role signature row) stays on one page at the
+       normal 10mm/14mm page margins below — margins are NOT zeroed,
+       and the signing space above the signature rows is kept. */
+    #slipSection{font-size:10pt;line-height:1.26;border:none;border-radius:0}
+    #slipSection .form-head{padding-bottom:4px}
+    #slipSection .form-logo{width:96px;top:2px}
+    #slipSection .form-co{font-size:17pt;line-height:1.15}
+    #slipSection .form-addr{font-size:9.5pt}
+    #slipSection .form-title{font-size:13.5pt;line-height:1.25}
+    #slipSection .form-sub{font-size:12pt;line-height:1.25}
+    #slipSection .form-h{font-size:11pt;margin:7px 0 4px}
+    #slipSection .emp-info{gap:0 36px}
+    #slipSection table.form-table{font-size:9.6pt;margin:5px auto 3px}
+    #slipSection table.form-table th,#slipSection table.form-table td{padding:1.5px 8px}
+    #slipSection tr.sub td{font-size:8.3pt;padding:1.1px 8px 1.1px 24px}
+    #slipSection tr.net td{font-size:10.3pt}
+    #slipSection tr.words td{font-size:9pt}
+    #slipSection .payment{margin-top:6px;gap:0}
+    #slipSection .slip-note{font-size:7.8pt;margin-top:5px;line-height:1.35}
+    #slipSection .declaration{margin-top:6px}
+    #slipSection .sig-block{margin-top:8px;line-height:1.65}
+    #slipSection .sig-line{min-width:220px}
+    #slipSection .sign-grid{margin-top:28px;gap:16px;font-size:9.5pt}
+    #slipSection .sign-grid .cell{padding-top:4px}
+    #slipSection .sign-grid .who{font-size:8.8pt}
+    #slipSection .trustee-cert{margin-top:7px}
+    #slipSection .trustee-cert p{margin:0 0 16px!important}
     #slipSection tr,#slipSection .sign-grid,#slipSection .sig-block{
       break-inside:avoid;page-break-inside:avoid}
     @page{size:A4;margin:10mm 14mm}
@@ -6160,11 +6169,13 @@ function slipInnerHTML(emp,ov,calc,standalone){
     info('Section',emp.section)+info('PF Start Date',ov.membership?fmtDate(ov.membership):'')+
     info('Date of Joining',joining?fmtDate(joining):'')+
     info('PF Close Date',closeDate?fmtDate(closeDate):'')+
-    /* PF Account Off (tick off): no Resign Date row at all — both
-       periods run up to the PF Close Date and say so beside them. */
+    /* PF Account Off (tick off): no Resign Date row at all; both
+       periods still run up to the PF Close Date. No calculation-basis
+       label ("… অনুযায়ী হিসাব") on the slip form itself — that basis
+       stays on the ID Settlement / detail screens. */
     (resignFlagOf(ov)?info('Resign Date',closeDate?fmtDate(closeDate):''):'' )+
-    info('Total PF Membership Period',periodEN(ov.membership,closeDate),periodBasisLabel(ov))+
-    info('Total Service Period',periodEN(joining,closeDate),periodBasisLabel(ov))+
+    info('Total PF Membership Period',periodEN(ov.membership,closeDate))+
+    info('Total Service Period',periodEN(joining,closeDate))+
     info('Settlement Reason',reasonEN)+
     '</div>'+
     '<table class="form-table"><tbody>'+
@@ -6251,19 +6262,22 @@ function slipStandaloneHTML(emp,ov,calc){
     '.pay-row{grid-template-columns:158px 12px minmax(0,1fr)}'+
     '.sign-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;margin-top:36px}'+
     '.sig-line{min-width:180px}}'+
-    /* print: exactly 1 A4 page, same as the in-app Print Slip */
+    /* print: exactly 1 A4 page, same as the in-app Print Slip
+       (normal 10mm/14mm margins, signing space kept) */
     '@media print{body{margin:0}#slipSection{border:none;border-radius:0;padding:0;max-width:none;'+
-    'font-size:10.6pt;line-height:1.36;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
-    '.form-head{padding-bottom:7px}.form-co{font-size:19pt}.form-addr{font-size:10.5pt}'+
-    '.form-title{font-size:15pt}.form-sub{font-size:13pt}'+
-    '.form-h{font-size:12pt;margin:11px 0 7px}.emp-info{gap:1px 36px}'+
-    'table.form-table{font-size:10.3pt;margin:9px auto 3px}'+
-    'table.form-table th,table.form-table td{padding:2.4px 8px}'+
-    'tr.sub td{font-size:8.8pt;padding:1.6px 8px 1.6px 24px}tr.net td{font-size:11pt}'+
-    'tr.words td{font-size:9.6pt}.payment{margin-top:10px;gap:2px}'+
-    '.slip-note{font-size:7.8pt;margin-top:7px}.declaration{margin-top:10px}'+
-    '.sig-block{margin-top:12px;line-height:1.7}.sign-grid{margin-top:24px;gap:16px}'+
-    '.trustee-cert{margin-top:12px}'+
+    'font-size:10pt;line-height:1.26;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
+    '.form-head{padding-bottom:4px}.form-co{font-size:17pt;line-height:1.15}.form-addr{font-size:9.5pt}'+
+    '.form-title{font-size:13.5pt;line-height:1.25}.form-sub{font-size:12pt;line-height:1.25}'+
+    '.form-h{font-size:11pt;margin:7px 0 4px}.emp-info{gap:0 36px}'+
+    'table.form-table{font-size:9.6pt;margin:5px auto 3px}'+
+    'table.form-table th,table.form-table td{padding:1.5px 8px}'+
+    'tr.sub td{font-size:8.3pt;padding:1.1px 8px 1.1px 24px}tr.net td{font-size:10.3pt}'+
+    'tr.words td{font-size:9pt}.payment{margin-top:6px;gap:0}'+
+    '.slip-note{font-size:7.8pt;margin-top:5px;line-height:1.35}.declaration{margin-top:6px}'+
+    '.sig-block{margin-top:8px;line-height:1.65}.sig-line{min-width:220px}'+
+    '.sign-grid{margin-top:28px;gap:16px;font-size:9.5pt}'+
+    '.sign-grid .cell{padding-top:4px}.sign-grid .who{font-size:8.8pt}'+
+    '.trustee-cert{margin-top:7px}.trustee-cert p{margin:0 0 16px!important}'+
     'tr,.sign-grid,.sig-block{break-inside:avoid;page-break-inside:avoid}}'+
     '@page{size:A4;margin:10mm 14mm}</style></head><body>'+
     '<section id="slipSection">'+slipInnerHTML(emp,ov,calc,true)+'</section></body></html>';
