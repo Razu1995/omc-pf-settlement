@@ -787,7 +787,7 @@
   </details>
   <section class="card hidden" id="setupCard">
     <div class="step-head"><span class="step-no">২</span><h2>Setup — একবার বসান <span class="demo-tag hidden" id="quickDemoTag">ডেমো setup — কাল্পনিক অঙ্ক</span></h2></div>
-    <p class="step-sub"><strong>PF = নিজের (Employee) contribution, CPF = Employer contribution।</strong> প্রতি fund year-এর (১ জুলাই–৩০ জুন) Net Income-এর <strong>দুটি আলাদা উপাদান একবার করে বসান</strong> — ID বদলালে আবার বসাতে হবে না: <strong>(১) Bank Interest</strong> — Rule 13-II/III/IV অনুযায়ী <strong>whole amount (PF+CPF)</strong>-এর ওপর, সব tier-এই (Membership ≤1 বছর ও service &lt;2 বছর বলে CPF principal বাদ গেলেও সুদ পুরো অঙ্কের ওপর, Death-এও); Calculation of Profit (ক)–(খ) অনুযায়ী নির্দিষ্ট হার নেই, <strong>time-weighted</strong> ভিত্তিতে ৩০ জুন জমা হয়। <strong>(২) Investment Profit</strong> — Rule 13-V অনুযায়ী <strong>সব সদস্যের প্রাপ্য, membership tenure নির্বিশেষে</strong>, বছরের শেষে (৩০ জুন) প্রত্যেকের account balance-এর <strong>অনুপাতে</strong> বণ্টন হয়। <strong>Settlement Date এখানে নয়</strong> — সেটি সবার জন্য আলাদা, ID Settlement page-এ প্রতিটি কর্মীর নিজের তারিখ বসাতে হবে।</p>
+    <p class="step-sub"><strong>PF = নিজের (Employee) contribution, CPF = Employer contribution।</strong> প্রতি fund year-এর (১ জুলাই–৩০ জুন) Net Income-এর <strong>দুটি আলাদা উপাদান একবার করে বসান</strong> — ID বদলালে আবার বসাতে হবে না: <strong>(১) Bank Interest</strong> — Rule 13-II/III/IV অনুযায়ী <strong>whole amount (PF+CPF)</strong>-এর ওপর, সব tier-এই (Membership ≤1 বছর ও service &lt;2 বছর বলে CPF principal বাদ গেলেও সুদ পুরো অঙ্কের ওপর, Death-এও); Calculation of Profit (ক)–(খ) অনুযায়ী নির্দিষ্ট হার নেই, <strong>time-weighted</strong> ভিত্তিতে ৩০ জুন জমা হয়। <strong>(২) Investment Profit</strong> — Rule 13-V অনুযায়ী <strong>সব সদস্যের প্রাপ্য, membership tenure নির্বিশেষে</strong>, <strong>cutoff মাস পর্যন্ত</strong> (default June = ৩০ জুন) প্রত্যেকের account balance-এর <strong>অনুপাতে</strong> বণ্টন হয়। <strong>বিনিয়োগ বারবার হলে</strong> নিচের <strong>Investment Events</strong> অংশে প্রতিটি বিনিয়োগ আলাদা event হিসেবে বসান — cutoff default <strong>বিনিয়োগের মাসটাই</strong> (যে মাসে বিনিয়োগ সেই মাস ধরতে হবে, আগের মাস নয়; জুনে ইনভেস্ট → cutoff June, জুনের জমাসহ)। <strong>Settlement Date এখানে নয়</strong> — সেটি সবার জন্য আলাদা, ID Settlement page-এ প্রতিটি কর্মীর নিজের তারিখ বসাতে হবে।</p>
     <div class="quick-setup">
       <h3>বার্ষিক Bank Interest ও Investment Profit — প্রতি fund year একবার বসান</h3>
       <p class="small muted" style="margin:0">Fund year = ১ জুলাই – পরের ৩০ জুন। যেমন “Fund Year ending 30 June 2026” মানে জুলাই ২০২৫ – জুন ২০২৬। ওই বছরের <strong>Bank Interest</strong> ও <strong>Investment Profit</strong> আলাদা ঘরে বসান — দুটির বণ্টনের নিয়ম আলাদা বলে মোট অঙ্ক একসঙ্গে বসালে চলবে না। <strong>Distributable Net Income = Bank Interest + Investment Profit + Other Income − Fund Expenses (Rule 19)</strong> — মোটের ঘরটি নিজে নিজে যোগ হয়ে দেখাবে। <strong>সতর্কতা (double counting):</strong> একই আয় দুই ঘরে বসাবেন না — যেমন Investment Profit-কে Bank Interest-এর মধ্যেও ধরে আবার আলাদা ঘরে বসালে দুইবার বণ্টন হবে। Other Income থাকলে তা Bank Interest-এর সঙ্গে time-weighted ভিত্তিতে বণ্টন হবে (Calculation of Profit-এর নিট আয় হিসেবে)। নির্ধারিত (implied) Bank Interest হার = Bank Interest pool ÷ সবার মোট time-weighted base — হিসাবের পর দেখানো হবে, নির্দিষ্ট হার বসানোর ঘর নেই।</p>
@@ -802,7 +802,24 @@
         </label>
         <label class="field">Investment Profit (৳)
           <input type="number" id="niInv" aria-label="Investment Profit amount" step="0.01" placeholder="যেমন: 200000">
-          <span class="hint">সব সদস্যের, tenure নির্বিশেষে — ৩০ জুনের account balance-এর অনুপাতে বণ্টন (Rule 13-V)।</span>
+          <span class="hint">সব সদস্যের, tenure নির্বিশেষে — cutoff মাস পর্যন্ত account balance-এর অনুপাতে বণ্টন (Rule 13-V)। বারবার আলাদা আলাদা বিনিয়োগ হলে নিচের <strong>Investment Events</strong> অংশে প্রতিটি বিনিয়োগ আলাদা করে বসান — একই মুনাফা দুই জায়গায় বসাবেন না (double counting হবে)।</span>
+        </label>
+        <label class="field">Investment Profit হিসাব কোন মাস পর্যন্ত (cutoff মাস)
+          <select id="niProfitCutoff" aria-label="Investment Profit হিসাব কোন মাস পর্যন্ত">
+            <option value="7">July পর্যন্ত</option>
+            <option value="8">August পর্যন্ত</option>
+            <option value="9">September পর্যন্ত</option>
+            <option value="10">October পর্যন্ত</option>
+            <option value="11">November পর্যন্ত</option>
+            <option value="12">December পর্যন্ত</option>
+            <option value="1">January পর্যন্ত</option>
+            <option value="2">February পর্যন্ত</option>
+            <option value="3">March পর্যন্ত</option>
+            <option value="4">April পর্যন্ত</option>
+            <option value="5">May পর্যন্ত</option>
+            <option value="6" selected>June পর্যন্ত (default — ৩০ জুনের balance)</option>
+          </select>
+          <span class="hint">Default <strong>June</strong> — ৩০ জুনের account balance-এর অনুপাতে ভাগ হবে। <strong>যে মাসে বিনিয়োগ করবেন সেই মাসটাই ধরতে হবে, আগের মাস নয়</strong> — জুন মাসে ইনভেস্ট করলে cutoff হবে <strong>June পর্যন্ত</strong>, অর্থাৎ opening balance + <strong>জুনসহ</strong> PF+CPF জমা + আগের credit হওয়া সুদ/মুনাফার ওপর আনুপাতিক হারে ভাগ হবে, জুনের জমাও হিসাবে আসবে। বিশেষ কারণে অন্য মাস পর্যন্ত ধরতে চাইলে cutoff বদলে দেওয়া যাবে — তখন cutoff-এর পরের জমা এই বছরের মুনাফার হিসাবে আসবে না। Bank Interest-এর time-weighted হিসাব এতে বদলাবে না।</span>
         </label>
         <label class="field">Other Income (ঐচ্ছিক) (৳)
           <input type="number" id="niOther" aria-label="Other Income amount" step="0.01" placeholder="ঐচ্ছিক">
@@ -854,6 +871,36 @@
           <span class="hint">এটি নির্দিষ্ট সুদের হার নয়। অসম্পূর্ণ বছরে Trustee-নির্ধারিত সুদ না থাকলে estimate-এ ব্যবহার হবে; না বসালে সর্বশেষ নির্ধারিত হার ব্যবহার হবে। Estimate সবসময় “আনুমানিক (Trustee অনুমোদন সাপেক্ষ)” হিসেবে চিহ্নিত থাকবে।</span>
         </label>
       </div>
+      <h3 style="margin-top:22px">Investment Events — বারবার বিনিয়োগের আলাদা আলাদা হিসাব</h3>
+      <p class="small muted" style="margin:0">বিনিয়োগ <strong>বারবার</strong> হলে প্রতিটি বিনিয়োগ এখানে <strong>আলাদা event</strong> হিসেবে বসান — যতবার বিনিয়োগ, ততটি event যোগ করা যাবে। প্রতিটি event-এর মুনাফা/সুদ <strong>আলাদাভাবে, আনুপাতিক হারে</strong> ভাগ হবে: ভাগের ভিত্তি = <strong>cutoff মাস পর্যন্ত</strong> প্রত্যেকের account balance (opening + cutoff পর্যন্ত PF+CPF জমা + তার আগে credit হওয়া সুদ/মুনাফা)। <strong>Cutoff মাস default বিনিয়োগের মাসটাই</strong> — <strong>যে মাসে বিনিয়োগ করবেন সেই মাস ধরতে হবে, আগের মাস নয়</strong>: যেমন <strong>জুন মাসে ইনভেস্ট করলে cutoff হবে June</strong>, অর্থাৎ জুন পর্যন্ত (জুনের জমাসহ) যাঁরা PF-এ টাকা জমা করেছেন তাঁদের balance-এর অনুপাতে সুদ ভাগ হবে। চাইলে cutoff মাস বদলে দেওয়া যাবে, তবে বিনিয়োগের মাসের পরে নয়। মুনাফা credit হবে বিনিয়োগের মাসের শেষে — Settlement Date তার আগে হলে ওই event-এর ভাগ payable-এ আসবে না। <strong>সতর্কতা (double counting):</strong> যে মুনাফা এখানে event হিসেবে বসাবেন, তা উপরের fund year-এর Investment Profit ঘরে আবার বসাবেন না; fund year-এর ঘরটি পুরনো/বার্ষিক হিসাবের জন্য আগের মতোই চলবে (default cutoff June)।</p>
+      <div class="controls-grid">
+        <label class="field">বিনিয়োগের মাস (Investment month)
+          <input type="month" id="ieInvestMonth" aria-label="বিনিয়োগের মাস">
+          <span class="hint">যে মাসে ইনভেস্ট করেছেন — যেমন জুন ২০২৬ হলে 2026-06। মুনাফা এই মাসের শেষে credit হবে।</span>
+        </label>
+        <label class="field">বিনিয়োগের অঙ্ক (ঐচ্ছিক, tracking-এর জন্য) (৳)
+          <input type="number" id="ieInvested" aria-label="বিনিয়োগের অঙ্ক" min="0" step="0.01" placeholder="ঐচ্ছিক — যেমন: 2000000">
+          <span class="hint">কত টাকা ইনভেস্ট করা হয়েছিল, track রাখার জন্য — ভাগের হিসাবে এই অঙ্ক সরাসরি লাগে না।</span>
+        </label>
+        <label class="field">বণ্টনযোগ্য মুনাফা/সুদ (Profit amount) (৳)
+          <input type="number" id="ieProfit" aria-label="বণ্টনযোগ্য মুনাফা বা সুদ" step="0.01" placeholder="যেমন: 50000">
+          <span class="hint">এই বিনিয়োগ থেকে যে মুনাফা/সুদ সদস্যদের মধ্যে আনুপাতিক হারে ভাগ হবে। ক্ষতি হলে ঋণাত্মক বসানো যাবে (Rule 18)।</span>
+        </label>
+        <label class="field">Cutoff মাস — কোন মাস পর্যন্ত জমা ধরা হবে
+          <input type="month" id="ieCutoffMonth" aria-label="Cutoff মাস">
+          <span class="hint">বিনিয়োগের মাস বসালেই cutoff default ওই মাসটাই বসে যাবে (জুনে ইনভেস্ট → cutoff June, জুনের জমাসহ)। ওই মাস পর্যন্ত PF+CPF জমা ও আগের credit হওয়া সুদ/মুনাফাসহ balance-এর অনুপাতে ভাগ হবে; এর পরের জমা এই event-এ আসবে না। দরকার হলে cutoff বদলে দেওয়া যাবে।</span>
+        </label>
+        <label class="field">Note (ঐচ্ছিক)
+          <input type="text" id="ieNote" aria-label="Investment event note" placeholder="যেমন: FDR — Dhaka Bank, জুন ২০২৬">
+          <span class="hint">কোথায় ইনভেস্ট, কোন সিদ্ধান্তে — track রাখার জন্য।</span>
+        </label>
+      </div>
+      <div class="detail-actions" style="margin-top:12px">
+        <button class="btn primary" id="ieAddBtn" type="button">Investment Event যোগ করুন</button>
+        <button class="btn hidden" id="ieCancelBtn" type="button">Edit বাতিল</button>
+      </div>
+      <div class="form-msg" id="ieMsg" aria-live="polite"></div>
+      <div id="ieListBox" style="margin-top:12px"></div>
       <h3 style="margin-top:22px">অবণ্টিত/ফেরতযোগ্য অর্থ (Fund Income) — সমান বণ্টন</h3>
       <p class="small muted" style="margin:0">নিয়ম (ঘ) অনুযায়ী, final settlement-এর পরও বিতরণ না হওয়া employee ও employer-এর জমা অর্থ <strong>ফান্ডের আয়</strong> হিসেবে গণ্য হয়ে <strong>সদস্যদের মধ্যে সমানভাবে</strong> (মাথাপিছু, আনুপাতিক নয়) বণ্টন হবে। এখানে শুধু সেই অঙ্কই বসান যা সত্যিই অবণ্টিত আছে ও বণ্টনের সিদ্ধান্ত হয়েছে — software নিজে থেকে কোনো অঙ্ক বণ্টন করবে না। সদস্য সংখ্যা খালি রাখলে বণ্টনের তারিখ পর্যন্ত PF কর্তন হয়েছে এমন সদস্যদের auto-count হবে; চাইলে হাতে সংখ্যা বসানো যাবে।</p>
       <div class="controls-grid">
@@ -1135,7 +1182,7 @@
   <!-- PAGE 9 : REGISTER -->
   <section class="card hidden" id="investCard">
     <div class="step-head"><span class="step-no">৯</span><h2>Allocation Register — Bank Interest, Investment Profit, সমান বণ্টন ও Tracking</h2></div>
-    <p class="step-sub">প্রতি fund year-এ দুটি আলাদা বণ্টন: <strong>Bank Interest</strong> whole amount (PF+CPF)-এর ওপর <strong>time-weighted</strong> (১ জুলাইয়ের opening balance পুরো ১২ মাসের weight, প্রতি মাসের জমা জমার তারিখ থেকে ৩০ জুন পর্যন্ত; convention Setup page-এ) এবং <strong>Investment Profit</strong> ৩০ জুনের account balance-এর <strong>অনুপাতে</strong>, সব সদস্যের জন্য tenure নির্বিশেষে (Rule 13-V)। ৩০ জুনের পরের জমা পরের fund year-এর। দুটি allocated মোটই নিজ নিজ pool-এর সঙ্গে পয়সায় পয়সায় মিলবে। অবণ্টিত অর্থের সমান বণ্টনও এখানে track থাকে। Fund year ও সমান বণ্টন যোগ/বদল Setup page থেকে করুন।</p>
+    <p class="step-sub">প্রতি fund year-এ দুটি আলাদা বণ্টন: <strong>Bank Interest</strong> whole amount (PF+CPF)-এর ওপর <strong>time-weighted</strong> (১ জুলাইয়ের opening balance পুরো ১২ মাসের weight, প্রতি মাসের জমা জমার তারিখ থেকে ৩০ জুন পর্যন্ত; convention Setup page-এ) এবং <strong>Investment Profit</strong> cutoff মাস পর্যন্ত (default June = ৩০ জুন) account balance-এর <strong>অনুপাতে</strong>, সব সদস্যের জন্য tenure নির্বিশেষে (Rule 13-V)। <strong>Investment Events</strong>-এর প্রতিটি বিনিয়োগও আলাদাভাবে, তার cutoff মাস পর্যন্ত balance-এর অনুপাতে বণ্টন হয় (cutoff default বিনিয়োগের মাসটাই, ওই মাসের জমাসহ)। প্রতিটি allocated মোটই নিজ নিজ pool-এর সঙ্গে পয়সায় পয়সায় মিলবে। অবণ্টিত অর্থের সমান বণ্টনও এখানে track থাকে। Fund year, Investment Event ও সমান বণ্টন যোগ/বদল Setup page থেকে করুন।</p>
     <div class="detail-actions" style="margin-top:0">
       <button class="btn" id="evExportBtn" type="button">Allocation Register CSV Export</button>
       <button class="btn" type="button" data-goto="setup">Setup page-এ Bank Interest / Investment Profit / সমান বণ্টন বসান →</button>
@@ -1202,14 +1249,14 @@
           <tr><td><strong>13-II</strong></td><td>Fund-এর Membership <strong>১ বছরের বেশি</strong> হলে: নিজের (Own) ও Company-র contribution, সঙ্গে <strong>whole amount-এর Bank Interest</strong>।</td><td>Service &lt;2 বছর কিন্তু Membership &gt;12 মাসে PF + CPF দুটোই payable; ভিত্তি হিসেবে “<strong>Trust Rule 13-II (বিধি ২৬৩(৩)-এর চেয়ে বেশি সুবিধাজনক — আইনি মতামত সাপেক্ষে বহাল) — Membership &gt;1 বছর, service &lt;2 বছর</strong>” দেখানো হয় (service ≥2 বছর হলে ভিত্তি Rule 13-I + বিধি ২৬৩(১)/(২))। Bank Interest PF+CPF পুরো অঙ্কের ওপর time-weighted ভিত্তিতে ৩০ জুন জমা হয়।</td></tr>
           <tr><td><strong>13-III</strong></td><td>Membership <strong>১ বছরের কম</strong> হলে: শুধু নিজের contribution, সঙ্গে <strong>whole amount-এর Bank Interest</strong>।</td><td>শুধু Membership ≤12 মাস <strong>এবং</strong> service &lt;2 বছর — দুটোই কম হলেই CPF principal বাদ (forfeited), ভিত্তি “<strong>Rule 13-III + বিধি ২৬৩(৩) — Membership ≤1 বছর ও service &lt;2 বছর</strong>”। Membership ≤12 মাস হলেও service ≥2 বছর হলে 13-I অনুযায়ী CPF প্রাপ্য (উপরে দেখুন); Membership ঠিক ১২ মাস ও service ≥2 বছর হলেও প্রাপ্য। CPF বাদ গেলেও Bank Interest তখনও <strong>PF+CPF পুরো অঙ্কের ওপরই</strong> হিসাব হয় এবং Investment Profit-ও প্রাপ্য।</td></tr>
           <tr><td><strong>13-IV</strong></td><td>Fund-এর কোনো সদস্যের <strong>মৃত্যু</strong> হলে: নিজের ও Company-র contribution, সঙ্গে whole amount-এর Bank Interest — <strong>membership tenure নির্বিশেষে</strong>।</td><td>Death case tick দিলে Membership time যাই হোক PF + CPF + whole amount-এর Bank Interest প্রযোজ্য, ভিত্তি “<strong>Rule 13-IV + বিধি ২৬৩(৩) শর্তাংশ ও ২৬৪ (মনোনীত/পরিবার)</strong>”; অসম্পূর্ণ বছরের সুদ/মুনাফা Trustee-নির্ধারিত ঘরে বসানো যায় (Calculation of Profit গ)।</td></tr>
-          <tr><td><strong>13-V</strong></td><td>Provident Fund-এর <strong>সব সদস্যই</strong> investment থেকে মুনাফা (profit) থাকলে তা পাবেন, <strong>membership tenure নির্বিশেষে</strong>। এই মুনাফা বছরের শেষে প্রত্যেক সদস্যের account-এর <strong>অনুপাতে (proportionate)</strong> বণ্টন হবে।</td><td>Investment Profit Bank Interest থেকে <strong>আলাদা entitlement</strong>: প্রতি fund year-এ Setup-এ আলাদা অঙ্ক বসাতে হয়; বণ্টন হয় ৩০ জুনের account balance-এর (cumulative PF+CPF + opening balance + আগের বছরের জমা Bank Interest/Investment Profit) অনুপাতে। &lt;1 বছর ও Death tier-এও default-এ ধরা থাকে — কোনো tier-এই tenure-এর কারণে বাদ যায় না।</td></tr>
+          <tr><td><strong>13-V</strong></td><td>Provident Fund-এর <strong>সব সদস্যই</strong> investment থেকে মুনাফা (profit) থাকলে তা পাবেন, <strong>membership tenure নির্বিশেষে</strong>। এই মুনাফা বছরের শেষে প্রত্যেক সদস্যের account-এর <strong>অনুপাতে (proportionate)</strong> বণ্টন হবে।</td><td>Investment Profit Bank Interest থেকে <strong>আলাদা entitlement</strong>: প্রতি fund year-এ Setup-এ আলাদা অঙ্ক বসাতে হয়; বণ্টন হয় cutoff মাস পর্যন্ত account balance-এর (opening balance + cutoff পর্যন্ত PF+CPF জমা + আগের credit হওয়া Bank Interest/Investment Profit; fund year-এ default cutoff June = ৩০ জুনের balance) অনুপাতে। বিনিয়োগ বারবার হলে Setup-এর Investment Events-এ প্রতিটি বিনিয়োগ আলাদা event হিসেবে বসানো যায় — cutoff default বিনিয়োগের মাসটাই (যে মাসে বিনিয়োগ সেই মাস ধরতে হবে, আগের মাস নয়; জুনে ইনভেস্ট হলে জুনের জমাসহ হিসাব), চাইলে cutoff বদলানো যায়। &lt;1 বছর ও Death tier-এও default-এ ধরা থাকে — কোনো tier-এই tenure-এর কারণে বাদ যায় না।</td></tr>
         </tbody></table></div>
       <h3 style="margin:18px 0 6px;font-size:1rem">Calculation of Profit (মুনাফা গণনা) — নিয়মের সারসংক্ষেপ ও software-এ প্রয়োগ</h3>
       <div class="table-wrap" style="margin-top:8px"><table class="rules-table">
         <thead><tr><th>ধারা</th><th>নিয়ম (বাংলা সারসংক্ষেপ)</th><th>Software-এ যেভাবে প্রয়োগ হয়েছে</th></tr></thead>
         <tbody>
           <tr><td><strong>(ক)</strong></td><td>সদস্যদের জমার ওপর কোনো নির্দিষ্ট হারে সুদ নয়। প্রতি বছরের ৩০ জুন ফান্ডের নিট আয় (Net Income) নির্ধারণ করে সেই অনুযায়ী সদস্যদের হিসাবে সুদ জমা হবে।</td><td>Setup page-এ প্রতি fund year-এর Net Income-এর উপাদান আলাদা করে বসাতে হয়: Bank Interest (+ Other Income) ও Investment Profit; Distributable Net Income = Bank Interest + Investment Profit + Other Income − Fund Expenses (Rule 19), নিজে নিজে দেখায়। একই আয় দুই ঘরে বসালে double counting হবে বলে সতর্কতা থাকে। Bank Interest-এর নির্ধারিত (implied) হার = Bank Interest pool ÷ মোট time-weighted base।</td></tr>
-          <tr><td><strong>(খ)</strong></td><td>নির্ধারিত হারে প্রতি ৩০ জুন প্রত্যেক সদস্যের হিসাবে সুদ জমা হবে — প্রতিটি জমা যে তারিখে হিসাবে এসেছে, সেখান থেকে ৩০ জুন পর্যন্ত সময়ের জন্য।</td><td>Bank Interest-এর time-weighted বণ্টন (whole amount PF+CPF): ১ জুলাইয়ের opening balance ও আগের বছরের জমা সুদ/মুনাফা পুরো ১২ মাসের weight পায়; প্রতি মাসের PF+CPF জমা জমার তারিখ থেকে ৩০ জুন পর্যন্ত মাস অনুযায়ী weight পায়। Investment Profit এর থেকে আলাদা — Rule 13-V অনুযায়ী ৩০ জুনের account balance-এর অনুপাতে, tenure নির্বিশেষে। File-এ শুধু মাস থাকায় convention বেছে নেওয়া যায় — “মাসের শেষে জমা” (default: July = ১১ মাস, …, June = ০) অথবা “মাসের শুরুতে জমা” (July = ১২, …, June = ১)। ৩০ জুনের পরের জমা পরের fund year-এর। এক বছরের জমা সুদ পরের বছরে opening balance-এ যোগ হয়ে পুরো weight পায় (compounding)।</td></tr>
+          <tr><td><strong>(খ)</strong></td><td>নির্ধারিত হারে প্রতি ৩০ জুন প্রত্যেক সদস্যের হিসাবে সুদ জমা হবে — প্রতিটি জমা যে তারিখে হিসাবে এসেছে, সেখান থেকে ৩০ জুন পর্যন্ত সময়ের জন্য।</td><td>Bank Interest-এর time-weighted বণ্টন (whole amount PF+CPF): ১ জুলাইয়ের opening balance ও আগের বছরের জমা সুদ/মুনাফা পুরো ১২ মাসের weight পায়; প্রতি মাসের PF+CPF জমা জমার তারিখ থেকে ৩০ জুন পর্যন্ত মাস অনুযায়ী weight পায়। Investment Profit এর থেকে আলাদা — Rule 13-V অনুযায়ী cutoff মাস পর্যন্ত account balance-এর অনুপাতে (default June; Investment Event-এ cutoff default বিনিয়োগের মাসটাই, ওই মাসের জমাসহ), tenure নির্বিশেষে। File-এ শুধু মাস থাকায় convention বেছে নেওয়া যায় — “মাসের শেষে জমা” (default: July = ১১ মাস, …, June = ০) অথবা “মাসের শুরুতে জমা” (July = ১২, …, June = ১)। ৩০ জুনের পরের জমা পরের fund year-এর। এক বছরের জমা সুদ পরের বছরে opening balance-এ যোগ হয়ে পুরো weight পায় (compounding)।</td></tr>
           <tr><td><strong>(গ)</strong></td><td>সংশ্লিষ্ট বছরের নিট আয় নির্ধারণের আগেই কোনো সদস্য মারা গেলে বা চাকরি শেষ হলে, ওই বছর/অংশের সুদ Trustee-রা নির্ধারণ করবেন এবং তা-ই সঠিক বলে গণ্য হবে।</td><td>Individual Settlement page-এ “Trustee-নির্ধারিত সুদ (অসম্পূর্ণ বছর)” ঘর আছে — বসালে তা ওই অসম্পূর্ণ বছরের হিসাব করা ভাগের বদলে প্রযোজ্য হয়। না বসালে সতর্কতা দেখায় এবং চাইলে সর্বশেষ নির্ধারিত হার দিয়ে “আনুমানিক (Trustee অনুমোদন সাপেক্ষ)” estimate payable-এ ধরা যায়। Death case-এও একই ঘর।</td></tr>
           <tr><td><strong>(ঘ)</strong></td><td>কর্মচারী ও নিয়োগকর্তার জমা অর্থ final settlement-এর পরও বিতরণ না হলে তা ফান্ডের আয় হিসেবে গণ্য হবে এবং সদস্যদের মধ্যে সমানভাবে বণ্টন হবে।</td><td>Setup page-এ “অবণ্টিত/ফেরতযোগ্য অর্থ (Fund Income)” বসালে মাথাপিছু সমান ভাগ হিসাব হয়ে প্রতিটি সদস্যের settlement-এ “সমান বণ্টনের ভাগ” হিসেবে আসে। Membership ≤12 মাস ও service &lt;2 বছর বলে বাদ যাওয়া CPF সম্ভাব্য fund income হিসেবে তথ্য আকারে দেখানো হয়, কিন্তু software নিজে থেকে তা বণ্টন করে না — বণ্টন শুধু বসানো/নিশ্চিত অঙ্ক থেকেই হয়।</td></tr>
         </tbody></table></div>
@@ -1241,7 +1288,7 @@
       <p class="small muted" style="margin:0 0 8px">Advance 80% ও 61 কিস্তি, ১/৩ মজুরির সীমা, tax-এর পর Net Payable, nominee share, 50% বিনিয়োগ সীমা, eligibility তারিখ ও winding up-এ CPF — software-এর নিজের হিসাব দিয়ে যাচাই করা।</p>
       <div id="fullRulesTests"></div>
       <h3 style="margin:18px 0 6px;font-size:1rem">Rule 13 ও Calculation of Profit — হিসাব যাচাই (live উদাহরণ)</h3>
-      <p class="small muted" style="margin:0 0 8px">নিচের উদাহরণগুলো এই software-এর নিজের হিসাব দিয়েই তৈরি — whole amount-এর ওপর time-weighted Bank Interest, year-end balance-এর অনুপাতে Investment Profit (13-V), Membership ≤1 বছর ও service &lt;2 বছরে CPF বাদ কিন্তু সুদ/মুনাফা প্রাপ্য (13-III), service ঠিক ২ বছর পূর্ণ হলে Membership &lt;1 বছরেও CPF প্রাপ্য (13-I), boundary case (service ২৩ মাস ২৯ দিনে বাদ, Membership ঠিক ১২ মাস + service ≥2 বছরে প্রাপ্য), opening balance, compounding, Trustee override ও সমান বণ্টন যাচাই করা হয়েছে।</p>
+      <p class="small muted" style="margin:0 0 8px">নিচের উদাহরণগুলো এই software-এর নিজের হিসাব দিয়েই তৈরি — whole amount-এর ওপর time-weighted Bank Interest, cutoff মাস পর্যন্ত balance-এর অনুপাতে Investment Profit (13-V, জুনে ইনভেস্টে জুনের জমাসহ) ও একাধিক Investment Event-এর আলাদা বণ্টন, Membership ≤1 বছর ও service &lt;2 বছরে CPF বাদ কিন্তু সুদ/মুনাফা প্রাপ্য (13-III), service ঠিক ২ বছর পূর্ণ হলে Membership &lt;1 বছরেও CPF প্রাপ্য (13-I), boundary case (service ২৩ মাস ২৯ দিনে বাদ, Membership ঠিক ১২ মাস + service ≥2 বছরে প্রাপ্য), opening balance, compounding, Trustee override ও সমান বণ্টন যাচাই করা হয়েছে।</p>
       <div id="profitTests"></div>
       <h3 style="margin:18px 0 6px;font-size:1rem">Boundary যাচাই — Membership ও Service দুটো দিয়েই CPF-এর ভিত্তি (live হিসাব)</h3>
       <p class="small muted" style="margin:0 0 8px">নিচের উদাহরণগুলো এই software-এর নিজের হিসাব দিয়েই তৈরি — Membership Time, Service Period ও CPF-এর ভিত্তি (Rule 13-I / 13-II / 13-III) একসঙ্গে দেখানো হয়েছে: service ঠিক ২৪ মাস + Membership ৬ মাসে CPF প্রাপ্য, service ২৩ মাস ২৯ দিন + Membership ৬ মাসে শুধু নিজের contribution, service ≥২৪ মাস + Membership ঠিক ১২ মাসে CPF প্রাপ্য, Membership &gt;১২ মাসে service যাই হোক CPF প্রাপ্য।</p>
@@ -1742,8 +1789,12 @@ var S={
   quick:{investmentDate:'',investmentAmount:'',interestDate:'',interestAmount:'',
          baseType:'total',demo:false},
   quickAlloc:{investment:null,interest:null}, /* legacy, unused */
-  netIncomeYears:[],        /* [{id,fundYearEnd,amount(=bank+inv+other),invProfit,bankInterest,otherIncome,note,demo}] */
+  netIncomeYears:[],        /* [{id,fundYearEnd,amount(=bank+inv+other),invProfit,bankInterest,otherIncome,expenses,profitCutoffMonth(1-12,default 6=June),note,demo}] */
   editingNetYearId:null,netYearSeq:0,
+  investmentEvents:[],      /* [{id,investMonth:'YYYY-MM',investedAmount(optional),profitAmount,cutoffMonth:'YYYY-MM',note,demo}]
+                               repeated investments: each event's profit is allocated separately,
+                               proportionate to the balance standing at its cutoff month-end */
+  editingInvestEventId:null,investEventSeq:0,
   rule13ServiceClause:true, /* Rule 13-I CONFIRMED RULE (22 Dec 2026), fixed — not a setting:
                                service period (Join -> Settlement) of 2 years completed or more
                                entitles the FULL amount (own PF + company CPF) even if PF
@@ -2023,7 +2074,7 @@ function finalizeEmployee(emp,ctx){
   }
   emp.allocatedProfit=0; emp.advancedProfit=0; emp.quickProfit=0;
   emp.allocatedInterest=0; emp.allocations=[];
-  emp.netIncomeRecs=[]; emp.equalRecs=[]; emp.netIncomeTotal=0; emp.bankInterestTotal=0; emp.investmentProfitTotal=0; emp.equalShareTotal=0;
+  emp.netIncomeRecs=[]; emp.equalRecs=[]; emp.investmentEventRecs=[]; emp.netIncomeTotal=0; emp.bankInterestTotal=0; emp.investmentProfitTotal=0; emp.fundYearProfitTotal=0; emp.investmentEventProfitTotal=0; emp.equalShareTotal=0;
   emp.quickProfitRec=null; emp.quickInterestRec=null;
   refreshDefaultPayable(emp);
   return emp;
@@ -2433,6 +2484,61 @@ function balanceUpToMonth(emp,monthKey,priorCredited){
 function yearEndBalance(emp,endYear,priorCredited){
   return balanceUpToMonth(emp,endYear+'-06',priorCredited);
 }
+/* Investment Profit cutoff month within a fund year (Jul..Jun).
+   Default June = the Rule 13-V year-end balance, exactly as before.
+   The investment month itself is counted, not the month before it:
+   a June investment uses the June cutoff, June contributions included.
+   The cutoff stays editable for a different ascertainment month. */
+function normalizeProfitCutoffMonth(v){
+  var m=parseInt(v,10);
+  return (m>=1&&m<=12)?m:6;
+}
+function profitCutoffKey(endYear,cutoffMonth){
+  var m=normalizeProfitCutoffMonth(cutoffMonth);
+  return (m>=7?endYear-1:endYear)+'-'+String(m).padStart(2,'0');
+}
+function monthKeyLabel(key){ /* 'YYYY-MM' -> 'May 2026' */
+  var mo=eventMonthObj(key);
+  return mo?mo.label:String(key||'—');
+}
+function profitCutoffLabel(endYear,cutoffMonth){
+  return monthKeyLabel(profitCutoffKey(endYear,cutoffMonth))+' পর্যন্ত';
+}
+function profitBaseBalance(emp,endYear,priorCredited,cutoffMonth){
+  return balanceUpToMonth(emp,profitCutoffKey(endYear,cutoffMonth),priorCredited);
+}
+/* ---- Investment Events (repeated investments) ----
+   Each event: invested in a month, a profit/interest amount to
+   distribute, and a cutoff month (default: the investment month
+   itself, inclusive — e.g. invested in June, cutoff June, so deposits
+   up to and including June share that profit).
+   The profit is credited at the investment month-end and allocated
+   proportionate to each member's balance at the cutoff month-end
+   (opening + PF+CPF credited up to cutoff + interest/profit credited
+   on or before the cutoff). Cutoff may not be after the investment
+   month: deposits made after the investment cannot share its profit. */
+function validMonthKey(key){return /^\d{4}-(0[1-9]|1[0-2])$/.test(String(key||''));}
+function monthKeyEndISO(key){
+  var mo=eventMonthObj(key);
+  return mo?monthEndISO(mo):'';
+}
+function normalizeInvestmentEvent(ev){
+  if(!ev||!validMonthKey(ev.investMonth)) return null;
+  var cutoff=validMonthKey(ev.cutoffMonth)?ev.cutoffMonth:ev.investMonth;
+  if(cutoff>ev.investMonth) cutoff=ev.investMonth;
+  return {id:+ev.id||0,investMonth:ev.investMonth,
+    investedAmount:Math.max(0,round2(+ev.investedAmount||0)),
+    profitAmount:round2(+ev.profitAmount||0),
+    cutoffMonth:cutoff,note:ev.note||'',demo:!!ev.demo};
+}
+function sortedInvestmentEvents(){
+  return S.investmentEvents.slice().sort(function(a,b){
+    return String(a.investMonth).localeCompare(String(b.investMonth))||(+a.id-+b.id);
+  });
+}
+function investmentEventLabel(ev){
+  return 'Investment '+monthKeyLabel(ev.investMonth)+' (cutoff '+monthKeyLabel(ev.cutoffMonth)+' পর্যন্ত)';
+}
 /* Largest-remainder allocation of a pool by weights; ties to paisa. */
 function allocateByWeights(amount,items){ /* items:[{key,weight}] */
   var totalWeight=items.reduce(function(a,x){return a+Math.max(0,x.weight);},0);
@@ -2478,12 +2584,13 @@ function computeAllocations(){
   var baseType=S.quick.baseType==='own'?'own':'total';
   var convention=S.creditConvention==='monthStart'?'monthStart':'monthEnd';
   S.employees.forEach(function(e){
-    e.netIncomeRecs=[];e.equalRecs=[];
+    e.netIncomeRecs=[];e.equalRecs=[];e.investmentEventRecs=[];
     e.allocatedInterest=0;e.netIncomeTotal=0;
     e.bankInterestTotal=0;e.investmentProfitTotal=0;e.equalShareTotal=0;
+    e.fundYearProfitTotal=0;e.investmentEventProfitTotal=0;
     e.allocatedProfit=0;e.advancedProfit=0;e.quickProfit=0;
     e.allocations=[];e.quickProfitRec=null;e.quickInterestRec=null;
-    e._priorAlloc=0; /* bank+profit credited in earlier fund years */
+    e._credits=[]; /* [{date:'YYYY-MM-DD',type:'fy'|'event'|'equal',amount}] compounding ledger */
   });
   /* --- rule (d) equal distribution first, so shares credited before a
          fund year starts can stand in that year's opening balance --- */
@@ -2509,33 +2616,99 @@ function computeAllocations(){
       e.equalRecs.push({date:ev.date,poolAmount:ev.amount,memberCount:count,
         autoCount:eligible.length,perHead:eq.perHead,allocated:share,note:ev.note||''});
       e.equalShareTotal=round2(e.equalShareTotal+share);
+      if(share&&ev.date) e._credits.push({date:ev.date,type:'equal',amount:share});
     });
     ev.allocatedTotal=assigned;
     ev.unallocated=round2(ev.amount-assigned);
   });
-  function equalBeforeJuly(emp,endYear){
-    var july1=(endYear-1)+'-07-01',sum=0;
-    (emp.equalRecs||[]).forEach(function(r){if(r.date&&r.date<july1)sum+=r.allocated;});
+  function creditedSum(emp,filter){
+    var sum=0;
+    (emp._credits||[]).forEach(function(c){if(filter(c)) sum+=c.amount;});
     return round2(sum);
   }
-  /* --- annual pools, oldest year first (compounding) ---
-     Bank Interest (+Other) time-weighted on whole amount;
-     Investment Profit proportionate to year-end account (Rule 13-V). */
-  sortedNetYears().forEach(function(ny){
+  /* --- annual pools + investment events, in credit-date order
+         (compounding). Bank Interest (+Other) time-weighted on whole
+         amount; fund-year Investment Profit proportionate to the
+         balance at its cutoff month-end (default June = year-end,
+         Rule 13-V); each Investment Event's profit proportionate to
+         the balance at ITS cutoff month-end, credited at the
+         investment month-end. The default cutoff is the investment
+         month itself, so a June investment includes June contributions. --- */
+  var timeline=sortedNetYears().map(function(ny){
+    return {kind:'fy',ny:ny,creditDate:ny.fundYearEnd+'-06-30',seq:0};
+  }).concat(sortedInvestmentEvents().map(function(ev){
+    return {kind:'event',ev:ev,creditDate:monthKeyEndISO(ev.investMonth),seq:+ev.id||0};
+  })).sort(function(a,b){
+    return String(a.creditDate).localeCompare(String(b.creditDate))||
+      (a.kind===b.kind?a.seq-b.seq:(a.kind==='fy'?-1:1));
+  });
+  timeline.forEach(function(item){
+    if(item.kind==='event'){
+      var ev=item.ev;
+      ev.investedAmount=Math.max(0,round2(+ev.investedAmount||0));
+      ev.profitAmount=round2(+ev.profitAmount||0);
+      if(!validMonthKey(ev.cutoffMonth)||ev.cutoffMonth>ev.investMonth)
+        ev.cutoffMonth=ev.investMonth;
+      ev.creditDate=item.creditDate;
+      var cutoffEnd=monthKeyEndISO(ev.cutoffMonth);
+      var evBases=S.employees.map(function(e){
+        var prior=creditedSum(e,function(c){return c.date<=cutoffEnd;});
+        return {emp:e,priorCredited:prior,
+                baseBalance:Math.max(0,balanceUpToMonth(e,ev.cutoffMonth,prior))};
+      });
+      var evAlloc=allocateByWeights(ev.profitAmount,evBases.map(function(b){
+        return {key:b.emp.key,weight:b.baseBalance};
+      }));
+      ev.totalBase=evAlloc.totalWeight;
+      ev.eligibleCount=evBases.filter(function(b){return b.baseBalance>0;}).length;
+      ev.allocatedTotal=evAlloc.allocatedTotal;
+      ev.unallocated=evAlloc.unallocated;
+      ev.profitRate=evAlloc.totalWeight>0?ev.profitAmount/evAlloc.totalWeight:0;
+      evBases.forEach(function(b){
+        var profitAllocated=round2(evAlloc.byKey[b.emp.key]||0);
+        b.emp.investmentEventRecs.push({eventId:ev.id,investMonth:ev.investMonth,
+          cutoffMonth:ev.cutoffMonth,creditDate:ev.creditDate,
+          investedAmount:ev.investedAmount,profitPool:ev.profitAmount,
+          baseBalance:b.baseBalance,totalBase:evAlloc.totalWeight,
+          sharePct:evAlloc.totalWeight>0&&b.baseBalance>0
+            ?b.baseBalance/evAlloc.totalWeight*100:0,
+          profitAllocated:profitAllocated,profitRate:ev.profitRate,
+          note:ev.note||''});
+        b.emp.investmentEventProfitTotal=round2(b.emp.investmentEventProfitTotal+profitAllocated);
+        b.emp.investmentProfitTotal=round2(b.emp.investmentProfitTotal+profitAllocated);
+        if(profitAllocated) b.emp._credits.push({date:ev.creditDate,type:'event',amount:profitAllocated});
+      });
+      return;
+    }
+    var ny=item.ny;
     ny.bankInterest=round2(ny.bankInterest||0);
     ny.invProfit=round2(ny.invProfit||0);
     ny.otherIncome=round2(ny.otherIncome||0);
     ny.expenses=round2(ny.expenses||0); /* Rule 19 fund expenses */
+    ny.profitCutoffMonth=normalizeProfitCutoffMonth(ny.profitCutoffMonth);
+    ny.profitCutoffKey=profitCutoffKey(ny.fundYearEnd,ny.profitCutoffMonth);
+    ny.profitCutoffLabel=profitCutoffLabel(ny.fundYearEnd,ny.profitCutoffMonth);
     ny.grossIncome=round2(ny.bankInterest+ny.invProfit+ny.otherIncome);
     ny.bankPool=round2(ny.bankInterest+ny.otherIncome-ny.expenses);
     ny.profitPool=ny.invProfit;
     ny.amount=round2(ny.bankPool+ny.profitPool); /* distributable Net Income = gross - expenses */
+    var july1=(ny.fundYearEnd-1)+'-07-01';
+    var cutoffEnd=monthKeyEndISO(ny.profitCutoffKey);
     var bases=S.employees.map(function(e){
-      var prior=round2(e._priorAlloc+equalBeforeJuly(e,ny.fundYearEnd));
+      /* bank opening: everything credited before 1 July (earlier fund
+         years, investment events, equal shares) — as before, plus events */
+      var prior=creditedSum(e,function(c){return c.date<july1;});
+      /* profit base prior: earlier fund years + equal shares before
+         1 July (unchanged) + investment events credited on/before the
+         cutoff month-end, which stand in the account at the cutoff */
+      var profitPrior=creditedSum(e,function(c){
+        return (c.type==='event'&&c.date<=cutoffEnd)||
+               (c.type!=='event'&&c.date<july1);
+      });
       var wb=weightedBase(e,ny.fundYearEnd,baseType,convention,prior);
       return {emp:e,priorCredited:prior,openingBase:wb.openingBase,
               weightedContrib:wb.weightedContrib,totalWeighted:wb.totalWeighted,
-              yearEndBalance:Math.max(0,yearEndBalance(e,ny.fundYearEnd,prior))};
+              yearEndBalance:Math.max(0,profitBaseBalance(e,ny.fundYearEnd,profitPrior,ny.profitCutoffMonth))};
     });
     var bankAlloc=allocateByWeights(ny.bankPool,bases.map(function(b){
       return {key:b.emp.key,weight:b.totalWeighted};
@@ -2545,6 +2718,7 @@ function computeAllocations(){
     }));
     ny.totalWeightedBase=bankAlloc.totalWeight;
     ny.totalYearEndBalance=profitAlloc.totalWeight;
+    ny.totalProfitBase=profitAlloc.totalWeight;
     ny.bankEligibleCount=bases.filter(function(b){return b.totalWeighted>0;}).length;
     ny.profitEligibleCount=bases.filter(function(b){return b.yearEndBalance>0;}).length;
     ny.eligibleCount=ny.bankEligibleCount;
@@ -2562,6 +2736,8 @@ function computeAllocations(){
       var allocated=round2(bankAllocated+profitAllocated);
       var rec={fundYearEnd:ny.fundYearEnd,poolAmount:ny.amount,
         bankPool:ny.bankPool,profitPool:ny.profitPool,
+        profitCutoffMonth:ny.profitCutoffMonth,profitCutoffKey:ny.profitCutoffKey,
+        profitCutoffLabel:ny.profitCutoffLabel,
         openingBase:b.openingBase,weightedContrib:b.weightedContrib,
         totalWeighted:b.totalWeighted,totalBase:bankAlloc.totalWeight,
         sharePct:bankAlloc.totalWeight>0&&b.totalWeighted>0
@@ -2569,6 +2745,7 @@ function computeAllocations(){
         bankSharePct:bankAlloc.totalWeight>0&&b.totalWeighted>0
           ?b.totalWeighted/bankAlloc.totalWeight*100:0,
         yearEndBalance:b.yearEndBalance,totalYearEndBalance:profitAlloc.totalWeight,
+        profitBaseBalance:b.yearEndBalance,totalProfitBase:profitAlloc.totalWeight,
         profitSharePct:profitAlloc.totalWeight>0&&b.yearEndBalance>0
           ?b.yearEndBalance/profitAlloc.totalWeight*100:0,
         bankAllocated:bankAllocated,profitAllocated:profitAllocated,
@@ -2577,15 +2754,16 @@ function computeAllocations(){
       b.emp.netIncomeRecs.push(rec);
       b.emp.allocations.push(rec);
       b.emp.bankInterestTotal=round2(b.emp.bankInterestTotal+bankAllocated);
+      b.emp.fundYearProfitTotal=round2(b.emp.fundYearProfitTotal+profitAllocated);
       b.emp.investmentProfitTotal=round2(b.emp.investmentProfitTotal+profitAllocated);
       b.emp.netIncomeTotal=round2(b.emp.netIncomeTotal+allocated);
-      b.emp._priorAlloc=round2(b.emp._priorAlloc+allocated);
+      if(allocated) b.emp._credits.push({date:item.creditDate,type:'fy',amount:allocated});
     });
   });
   S.employees.forEach(function(e){
     e.allocatedInterest=e.bankInterestTotal; /* legacy alias = bank interest */
     e.allocatedProfit=e.investmentProfitTotal;
-    delete e._priorAlloc;
+    delete e._credits;
   });
   S.employees.forEach(refreshDefaultPayable);
 }
@@ -2620,6 +2798,9 @@ function partialWeightedBase(emp,iso,baseType,convention){
   (emp.netIncomeRecs||[]).forEach(function(r){
     if(r.fundYearEnd<endYear) prior+=r.allocated;
   });
+  (emp.investmentEventRecs||[]).forEach(function(r){
+    if(r.creditDate&&(r.creditDate<(endYear-1)+'-07-01')) prior+=r.profitAllocated;
+  });
   (emp.equalRecs||[]).forEach(function(r){
     if(r.date&&(r.date<(endYear-1)+'-07-01')) prior+=r.allocated;
   });
@@ -2650,12 +2831,20 @@ function partialWeightedBase(emp,iso,baseType,convention){
 function interestPartsFor(emp,ov,settlementISO){
   var fy=settlementFundYear(settlementISO);
   var bankInterest=0,investmentProfit=0,currentYearRec=null;
+  var fundYearProfit=0,investmentEventProfit=0;
   (emp.netIncomeRecs||[]).forEach(function(r){
     if(!settlementISO||settlementISO>=r.fundYearEnd+'-06-30'){
       bankInterest=round2(bankInterest+(r.bankAllocated||0));
-      investmentProfit=round2(investmentProfit+(r.profitAllocated||0));
+      fundYearProfit=round2(fundYearProfit+(r.profitAllocated||0));
     }else if(fy&&r.fundYearEnd===fy.endYear) currentYearRec=r;
   });
+  /* Investment Events credit at the investment month-end; only events
+     credited on/before the settlement date count in the payable. */
+  (emp.investmentEventRecs||[]).forEach(function(r){
+    if(!settlementISO||settlementISO>=r.creditDate)
+      investmentEventProfit=round2(investmentEventProfit+(r.profitAllocated||0));
+  });
+  investmentProfit=round2(fundYearProfit+investmentEventProfit);
   var trustee=(ov&&ov.trusteeInterest!==''&&ov.trusteeInterest!=null)
     ?Math.max(0,parseFloat(ov.trusteeInterest)||0):0;
   var hasTrustee=!!(ov&&ov.trusteeInterest!==''&&ov.trusteeInterest!=null&&ov.trusteeInterest!==undefined);
@@ -2677,6 +2866,9 @@ function interestPartsFor(emp,ov,settlementISO){
       (emp.netIncomeRecs||[]).forEach(function(r){
         if(r.fundYearEnd<fy.endYear) prior+=r.allocated;
       });
+      (emp.investmentEventRecs||[]).forEach(function(r){
+        if(r.creditDate&&(r.creditDate<(fy.endYear-1)+'-07-01')) prior+=r.profitAllocated;
+      });
       (emp.equalRecs||[]).forEach(function(r){
         if(r.date&&(r.date<(fy.endYear-1)+'-07-01')) prior+=r.allocated;
       });
@@ -2686,6 +2878,7 @@ function interestPartsFor(emp,ov,settlementISO){
   }
   var estimate=round2(estimateBank+estimateProfit);
   return {bankInterest:bankInterest,investmentProfit:investmentProfit,
+    fundYearProfit:fundYearProfit,investmentEventProfit:investmentEventProfit,
     netIncome:round2(bankInterest+investmentProfit),
     currentYearRec:currentYearRec,
     trustee:trustee,hasTrustee:hasTrustee,
@@ -2819,6 +3012,48 @@ function profitRuleTests(){
     detail:'Membership ঠিক ১২ মাস ≤12 tier-এ থাকে; service ঠিক ২৪ মাস হলে Rule 13-I অনুযায়ী CPF '+(entExact12Svc.entitled?'প্রাপ্য':'বাদ')+', service ১৮ মাস হলে Rule 13-III অনুযায়ী CPF '+(entExact12NoSvc.entitled?'প্রাপ্য':'বাদ')+' (whole amount-এর Bank Interest ও Investment Profit তবু প্রাপ্য)',
     pass:tierOf(12,false)==='le12'&&tierOf(12.01,false)==='gt12'&&
       entExact12Svc.entitled&&entExact12Svc.basis==='service'&&!entExact12NoSvc.entitled});
+  /* 13) Investment month itself is the cutoff (inclusive): a June
+        investment counts June contributions; a manually chosen May
+        cutoff excludes them. Fund-year default June = old behaviour. */
+  var eJunA=mkEmp([[2026,5,5000,5000],[2026,6,5000,5000]]); /* May+Jun 10k each */
+  var eJunB=mkEmp([[2026,5,5000,5000]]);                     /* May 10k only */
+  var baseJunA=profitBaseBalance(eJunA,2026,0,6),baseJunB=profitBaseBalance(eJunB,2026,0,6);
+  var allocJun=allocateByWeights(3000,[{key:'A',weight:baseJunA},{key:'B',weight:baseJunB}]);
+  var baseMayA=profitBaseBalance(eJunA,2026,0,5),baseMayB=profitBaseBalance(eJunB,2026,0,5);
+  var allocMay=allocateByWeights(2000,[{key:'A',weight:baseMayA},{key:'B',weight:baseMayB}]);
+  var evDefault=normalizeInvestmentEvent({investMonth:'2026-06',profitAmount:3000});
+  tests.push({name:'Investment cutoff: বিনিয়োগের মাসটাই ধরতে হবে (জুনে ইনভেস্ট → cutoff June, জুনের জমাসহ)',
+    detail:'A: May ৳10,000 + June ৳10,000, B: May ৳10,000। June cutoff-এ (default) base A '+fmt(baseJunA)+', B '+fmt(baseJunB)+
+      ' — pool ৳3,000 → A '+fmt(allocJun.byKey.A)+', B '+fmt(allocJun.byKey.B)+' (জুনের জমা ধরা হয়েছে, আগের year-end হিসাবের সঙ্গেই মিলেছে)। '+
+      'হাতে cutoff May বেছে নিলে base A '+fmt(baseMayA)+', B '+fmt(baseMayB)+' — pool ৳2,000 → A '+fmt(allocMay.byKey.A)+', B '+fmt(allocMay.byKey.B)+' (জুনের জমা বাদ)। '+
+      'Investment Event-এ cutoff না বসালে default হয় বিনিয়োগের মাসটাই ('+(evDefault?evDefault.cutoffMonth:'—')+')। দুই ক্ষেত্রেই allocated মোট pool-এর সঙ্গে মিলেছে (unallocated '+fmt(allocJun.unallocated)+' / '+fmt(allocMay.unallocated)+')',
+    pass:baseJunA===20000&&baseJunB===10000&&allocJun.byKey.A===2000&&allocJun.byKey.B===1000&&
+      baseMayA===10000&&allocMay.byKey.A===1000&&allocMay.byKey.B===1000&&
+      evDefault&&evDefault.cutoffMonth==='2026-06'&&
+      allocJun.allocatedTotal===3000&&allocMay.allocatedTotal===2000&&
+      allocJun.unallocated===0&&allocMay.unallocated===0});
+  /* 14) Two investment events, different cutoffs, allocated
+        independently; the first event's credit stands in the second
+        event's cutoff balance (compounding); totals tie to pools. */
+  var eEvA=mkEmp([[2026,5,5000,5000],[2026,6,5000,5000]]);          /* May+Jun */
+  var eEvB=mkEmp([[2026,5,5000,5000],[2026,10,5000,5000]]);         /* May+Oct */
+  var ev1BaseA=balanceUpToMonth(eEvA,'2026-06',0),ev1BaseB=balanceUpToMonth(eEvB,'2026-06',0);
+  var ev1=allocateByWeights(3000,[{key:'A',weight:ev1BaseA},{key:'B',weight:ev1BaseB}]);
+  var ev2BaseA=balanceUpToMonth(eEvA,'2026-11',ev1.byKey.A);
+  var ev2BaseB=balanceUpToMonth(eEvB,'2026-11',ev1.byKey.B);
+  var ev2=allocateByWeights(4300,[{key:'A',weight:ev2BaseA},{key:'B',weight:ev2BaseB}]);
+  tests.push({name:'একাধিক Investment Event: আলাদা cutoff-এ আলাদা বণ্টন, মোট pool-এর সঙ্গে tie-out',
+    detail:'Event 1 (জুন ২০২৬-এ ইনভেস্ট, cutoff June): base A '+fmt(ev1BaseA)+' (জুনের জমাসহ), B '+fmt(ev1BaseB)+
+      ' — pool ৳3,000 → A '+fmt(ev1.byKey.A)+', B '+fmt(ev1.byKey.B)+'। '+
+      'Event 2 (ডিসেম্বর ২০২৬-এ ইনভেস্ট, হাতে বেছে নেওয়া cutoff November): base A '+fmt(ev2BaseA)+
+      ' (জমা ৳20,000 + Event 1-এর ভাগ '+fmt(ev1.byKey.A)+'), B '+fmt(ev2BaseB)+
+      ' (May+October জমা ৳20,000 + Event 1-এর ভাগ '+fmt(ev1.byKey.B)+') — pool ৳4,300 → A '+fmt(ev2.byKey.A)+', B '+fmt(ev2.byKey.B)+'। '+
+      'দুই event মিলিয়ে A '+fmt(round2(ev1.byKey.A+ev2.byKey.A))+', B '+fmt(round2(ev1.byKey.B+ev2.byKey.B))+
+      '; allocated মোট '+fmt(round2(ev1.allocatedTotal+ev2.allocatedTotal))+' = দুই pool-এর যোগফল ৳7,300',
+    pass:ev1BaseA===20000&&ev1BaseB===10000&&ev1.byKey.A===2000&&ev1.byKey.B===1000&&
+      ev2BaseA===22000&&ev2BaseB===21000&&ev2.byKey.A===2200&&ev2.byKey.B===2100&&
+      ev1.allocatedTotal===3000&&ev2.allocatedTotal===4300&&
+      ev1.unallocated===0&&ev2.unallocated===0});
   return tests;
 }
 function renderProfitTests(){
@@ -3122,8 +3357,8 @@ function renderNetIncomeList(){
       '<br><span class="muted small">whole amount, time-weighted · base '+fmt(ny.totalWeightedBase||0)+' taka-years · যোগ্য '+(ny.bankEligibleCount||0)+' জন</span>'+
       '<br><span class="muted small">implied rate <strong>'+((ny.impliedRate||0)*100).toFixed(4)+'% p.a.</strong></span></td>'+
       '<td data-label="Investment Profit pool" class="r num"><strong>'+fmt(ny.profitPool||0)+'</strong>'+
-      '<br><span class="muted small">year-end balance-এর অনুপাতে, tenure নির্বিশেষে · মোট balance '+fmt(ny.totalYearEndBalance||0)+' · যোগ্য '+(ny.profitEligibleCount||0)+' জন</span>'+
-      '<br><span class="muted small">profit rate <strong>'+((ny.profitRate||0)*100).toFixed(4)+'%</strong> of year-end balance</span></td>'+
+      '<br><span class="muted small"><strong>'+esc(ny.profitCutoffLabel||'')+'</strong> balance-এর অনুপাতে, tenure নির্বিশেষে · মোট balance '+fmt(ny.totalYearEndBalance||0)+' · যোগ্য '+(ny.profitEligibleCount||0)+' জন</span>'+
+      '<br><span class="muted small">profit rate <strong>'+((ny.profitRate||0)*100).toFixed(4)+'%</strong> of cutoff balance</span></td>'+
       '<td data-label="Net Income মোট" class="r num"><strong>'+fmt(ny.amount)+'</strong>'+
       '<br><span class="muted small">Bank + Investment + Other'+((ny.expenses||0)?' − Expenses '+fmt(ny.expenses)+' (মোট আয় '+fmt(ny.grossIncome||0)+')':'')+'</span>'+
       (ny.amount<0?'<br><span class="diff-bad small">ক্ষতি — loss allocation (Rule 18)</span>':'')+'</td>'+
@@ -3145,7 +3380,7 @@ function renderNetIncomeList(){
       ?'<span class="excluded">শুধু PF — Rule 13-এর “whole amount”-এর সঙ্গে সাংঘর্ষিক</span>'
       :'PF + CPF (whole amount, Rule 13 অনুযায়ী)')+
     ' · Convention: '+esc(conventionLabel(S.creditConvention))+
-    '। Bank Interest ভাগ = pool × time-weighted base ÷ মোট base; Investment Profit ভাগ = pool × ৩০ জুনের account balance ÷ সবার মোট balance। বিস্তারিত Register page-এ।</p>';
+    '। Bank Interest ভাগ = pool × time-weighted base ÷ মোট base; Investment Profit ভাগ = pool × cutoff মাস পর্যন্ত account balance ÷ সবার মোট cutoff balance (default cutoff June = ৩০ জুনের balance, জুনের জমাসহ)। বিস্তারিত Register page-এ।</p>';
   box.querySelectorAll('[data-ni-edit]').forEach(function(btn){
     btn.addEventListener('click',function(){startEditNetYear(+btn.getAttribute('data-ni-edit'));});
   });
@@ -3164,6 +3399,7 @@ function startEditNetYear(id){
   S.editingNetYearId=id;
   $('niYear').value=ny.fundYearEnd;
   $('niInv').value=ny.invProfit||'';
+  if($('niProfitCutoff')) $('niProfitCutoff').value=String(normalizeProfitCutoffMonth(ny.profitCutoffMonth));
   $('niBank').value=ny.bankInterest||'';
   $('niOther').value=ny.otherIncome||'';
   if($('niExpenses')) $('niExpenses').value=ny.expenses||'';
@@ -3177,8 +3413,74 @@ function startEditNetYear(id){
 function cancelEditNetYear(){
   S.editingNetYearId=null;
   ['niYear','niInv','niBank','niOther','niExpenses','niAmount','niNote'].forEach(function(id){if($(id))$(id).value='';});
+  if($('niProfitCutoff')) $('niProfitCutoff').value='6';
   $('niAddBtn').textContent='Fund Year যোগ করুন (Bank Interest + Investment Profit)';
   $('niCancelBtn').classList.add('hidden');
+}
+function renderInvestmentEventList(){
+  var box=$('ieListBox'); if(!box) return;
+  if(!S.investmentEvents.length){
+    box.innerHTML='<div class="empty">এখনো কোনো Investment Event বসানো হয়নি — বিনিয়োগ হলে উপরে বিনিয়োগের মাস, বণ্টনযোগ্য মুনাফা/সুদ বসিয়ে যোগ করুন (cutoff default বিনিয়োগের মাসটাই, ওই মাসের জমাসহ)। বারবার বিনিয়োগ হলে প্রতিটির জন্য আলাদা event যোগ করুন।</div>';
+    return;
+  }
+  var rows=sortedInvestmentEvents().map(function(ev){
+    return '<tr><td data-label="Investment Event"><strong>'+esc(investmentEventLabel(ev))+'</strong>'+
+      (ev.note?'<br><span class="muted small">'+esc(ev.note)+'</span>':'')+
+      (ev.demo?'<br><span class="muted small">ডেমো — কাল্পনিক অঙ্ক</span>':'')+'</td>'+
+      '<td data-label="বিনিয়োগের অঙ্ক" class="r num">'+(ev.investedAmount?fmt(ev.investedAmount):'—')+'</td>'+
+      '<td data-label="মুনাফা pool" class="r num"><strong>'+fmt(ev.profitAmount||0)+'</strong>'+
+      '<br><span class="muted small">'+esc(monthKeyLabel(ev.cutoffMonth))+' পর্যন্ত balance-এর অনুপাতে · মোট balance '+fmt(ev.totalBase||0)+' · যোগ্য '+(ev.eligibleCount||0)+' জন</span>'+
+      '<br><span class="muted small">profit rate <strong>'+((ev.profitRate||0)*100).toFixed(4)+'%</strong> of cutoff balance · credit '+fmtDate(ev.creditDate)+'</span>'+
+      ((ev.profitAmount||0)<0?'<br><span class="diff-bad small">ক্ষতি — loss allocation (Rule 18)</span>':'')+'</td>'+
+      '<td data-label="Allocated" class="r num">'+fmt(ev.allocatedTotal||0)+
+      (Math.abs(ev.unallocated||0)<0.005?' <span class="diff-ok small">✓ pool-এর সঙ্গে মিলেছে</span>'
+        :' <span class="diff-bad small">unallocated '+fmt(ev.unallocated)+'</span>')+'</td>'+
+      '<td data-label="Action"><button class="btn small-btn" type="button" data-ie-edit="'+ev.id+'">Edit</button> '+
+      '<button class="btn small-btn" type="button" data-ie-del="'+ev.id+'">Delete</button></td></tr>';
+  }).join('');
+  var totalPool=round2(S.investmentEvents.reduce(function(a,x){return a+(x.profitAmount||0);},0));
+  var totalAlloc=round2(S.investmentEvents.reduce(function(a,x){return a+(x.allocatedTotal||0);},0));
+  box.innerHTML='<div class="table-wrap"><table class="data register"><thead><tr>'+
+    '<th>Investment Event (cutoff পর্যন্ত জমা)</th><th class="r">বিনিয়োগের অঙ্ক</th>'+
+    '<th class="r">বণ্টনযোগ্য মুনাফা/সুদ pool</th><th class="r">Allocated মোট (tie-out)</th><th>Action</th></tr></thead>'+
+    '<tbody>'+rows+'</tbody>'+
+    '<tfoot><tr><td data-label="মোট"><strong>সব Investment Event মোট ('+S.investmentEvents.length+'টি)</strong></td><td></td>'+
+    '<td data-label="মুনাফা pool" class="r num"><strong>'+fmt(totalPool)+'</strong></td>'+
+    '<td data-label="Allocated" class="r num"><strong>'+fmt(totalAlloc)+'</strong>'+
+    (Math.abs(totalPool-totalAlloc)<0.005?' <span class="diff-ok small">✓</span>'
+      :' <span class="diff-bad small">unallocated '+fmt(round2(totalPool-totalAlloc))+'</span>')+'</td><td></td></tr></tfoot></table></div>'+
+    '<p class="small muted" style="margin:8px 0 0">প্রতিটি event আলাদাভাবে ভাগ হয়: ভাগ = pool × cutoff মাস পর্যন্ত নিজের balance ÷ সবার মোট cutoff balance। cutoff default বিনিয়োগের মাসটাই (জুনে ইনভেস্ট → cutoff June, জুনের জমাসহ); cutoff-এর পরের জমা ওই event-এ আসে না। বিস্তারিত Register page-এ।</p>';
+  box.querySelectorAll('[data-ie-edit]').forEach(function(btn){
+    btn.addEventListener('click',function(){startEditInvestEvent(+btn.getAttribute('data-ie-edit'));});
+  });
+  box.querySelectorAll('[data-ie-del]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      S.investmentEvents=S.investmentEvents.filter(function(x){return x.id!==+btn.getAttribute('data-ie-del');});
+      if(S.editingInvestEventId===+btn.getAttribute('data-ie-del')) cancelEditInvestEvent();
+      applyQuickSetupChange();
+      $('ieMsg').textContent='Investment Event delete করা হয়েছে — হিসাব নতুন করে করা হয়েছে।';
+    });
+  });
+}
+function startEditInvestEvent(id){
+  var ev=S.investmentEvents.filter(function(x){return x.id===id;})[0];
+  if(!ev) return;
+  S.editingInvestEventId=id;
+  $('ieInvestMonth').value=ev.investMonth||'';
+  $('ieInvested').value=ev.investedAmount||'';
+  $('ieProfit').value=ev.profitAmount||'';
+  $('ieCutoffMonth').value=ev.cutoffMonth||'';
+  $('ieNote').value=ev.note||'';
+  $('ieAddBtn').textContent='Investment Event Update করুন';
+  $('ieCancelBtn').classList.remove('hidden');
+  $('ieMsg').textContent='“'+investmentEventLabel(ev)+'” edit হচ্ছে — বদলে Update চাপুন।';
+  showPage('setup');
+}
+function cancelEditInvestEvent(){
+  S.editingInvestEventId=null;
+  ['ieInvestMonth','ieInvested','ieProfit','ieCutoffMonth','ieNote'].forEach(function(id){if($(id))$(id).value='';});
+  $('ieAddBtn').textContent='Investment Event যোগ করুন';
+  $('ieCancelBtn').classList.add('hidden');
 }
 function renderEqualList(){
   var box=$('eqListBox'); if(!box) return;
@@ -3248,6 +3550,7 @@ function renderQuick(){
     }).join('');
   }
   renderNetIncomeList();
+  renderInvestmentEventList();
   renderEqualList();
   var rows=sortedNetYears().map(function(ny){
     var tie=Math.abs(ny.unallocated||0)<0.005;
@@ -3255,7 +3558,7 @@ function renderQuick(){
       ((ny.expenses||0)?' (মোট আয় '+fmt(ny.grossIncome||0)+' − Fund Expenses '+fmt(ny.expenses)+', Rule 19)':'')+
       (ny.amount<0?' <span class="diff-bad">ক্ষতি (loss) — ফান্ড বহন করবে, loss allocation হয়েছে (Rule 18)</span>':'')+
       '<br>Bank Interest '+fmt(ny.bankPool||0)+' (whole amount, time-weighted · implied rate <strong>'+((ny.impliedRate||0)*100).toFixed(4)+'% p.a.</strong> · base '+fmt(ny.totalWeightedBase||0)+' taka-years · যোগ্য '+(ny.bankEligibleCount||0)+' জন)'+
-      '<br>Investment Profit '+fmt(ny.profitPool||0)+' (year-end balance-এর অনুপাতে, tenure নির্বিশেষে · মোট balance '+fmt(ny.totalYearEndBalance||0)+' · যোগ্য '+(ny.profitEligibleCount||0)+' জন)'+
+      '<br>Investment Profit '+fmt(ny.profitPool||0)+' ('+esc(ny.profitCutoffLabel||'Jun পর্যন্ত')+' balance-এর অনুপাতে, tenure নির্বিশেষে · মোট balance '+fmt(ny.totalYearEndBalance||0)+' · যোগ্য '+(ny.profitEligibleCount||0)+' জন)'+
       (tie?' · <span class="diff-ok">দুটি allocated মোটই pool-এর সঙ্গে পয়সায় পয়সায় মিলেছে ✓</span>'
           :' · <span class="diff-bad">unallocated '+fmt(ny.unallocated)+' (ওই বছরে কারো জমা/base/balance নেই?)</span>')+
       '</td><td class="num">'+fmt(ny.allocatedTotal||0)+' / '+fmt(ny.amount)+'</td></tr>';
@@ -3264,6 +3567,16 @@ function renderQuick(){
     rows='<tr><td>এখনো কোনো fund year বসানো হয়নি — বছর, Bank Interest ও Investment Profit বসালেই সবার ভাগ হিসাব হবে।</td><td>—</td></tr>';
   if(S.windingUp) rows+='<tr><td><strong>Fund Winding Up (Rule 27) চালু</strong> — tier নির্বিশেষে CPF সবার প্রাপ্য</td><td>ON</td></tr>';
   rows+='<tr><td><strong>Rule 13-I — নিশ্চিত নিয়ম (22 Dec 2026):</strong> Service Period ২ বছর পূর্ণ বা তার বেশি হলে Membership ১ বছরের কম হলেও CPFসহ পুরো টাকা প্রাপ্য; Membership &gt;1 বছর হলেও CPF প্রাপ্য (Rule 13-II); দুটোই কম হলে শুধু নিজের contribution (Rule 13-III)</td><td>স্থির নিয়ম</td></tr>';
+  rows+=sortedInvestmentEvents().map(function(ev){
+    var tieEv=Math.abs(ev.unallocated||0)<0.005;
+    return '<tr><td><strong>'+esc(investmentEventLabel(ev))+'</strong>'+
+      (ev.investedAmount?' — বিনিয়োগ '+fmt(ev.investedAmount):'')+
+      ' · মুনাফা pool '+fmt(ev.profitAmount||0)+' ('+esc(monthKeyLabel(ev.cutoffMonth))+
+      ' পর্যন্ত balance-এর অনুপাতে · মোট balance '+fmt(ev.totalBase||0)+' · যোগ্য '+(ev.eligibleCount||0)+' জন · credit '+fmtDate(ev.creditDate)+')'+
+      (tieEv?' · <span class="diff-ok">allocated মোট pool-এর সঙ্গে পয়সায় মিলেছে ✓</span>'
+            :' · <span class="diff-bad">unallocated '+fmt(ev.unallocated)+'</span>')+
+      '</td><td class="num">'+fmt(ev.allocatedTotal||0)+' / '+fmt(ev.profitAmount||0)+'</td></tr>';
+  }).join('');
   rows+=S.equalEvents.map(function(ev){
     return '<tr><td><strong>সমান বণ্টন</strong> — '+fmtDate(ev.date)+' · মোট '+fmt(ev.amount)+
       ' ÷ '+(ev.effectiveCount||0)+' জন = মাথাপিছু '+fmt(ev.perHead||0)+
@@ -3272,7 +3585,7 @@ function renderQuick(){
       '</td><td class="num">'+fmt(ev.allocatedTotal||0)+' / '+fmt(ev.amount)+'</td></tr>';
   }).join('');
   $('quickSetupStatus').innerHTML='<table>'+rows+'</table>';
-  $('setupNextPrompt').classList.toggle('hidden',!(S.netIncomeYears.length||S.equalEvents.length));
+  $('setupNextPrompt').classList.toggle('hidden',!(S.netIncomeYears.length||S.investmentEvents.length||S.equalEvents.length));
   syncQuickEmployeeInputs();
   renderQuickResult();
 }
@@ -3281,14 +3594,14 @@ function netIncomeBreakdownHTML(emp,ov,calc){
   var destWord=calc.isBalance?'balance-এ':'payable-এ';
   var html='<h3 style="margin:16px 0 4px;font-size:.98rem">Bank Interest ও Investment Profit — fund year অনুযায়ী ভাগের হিসাব</h3>';
   if(!S.netIncomeYears.length){
-    html+='<p class="small muted" style="margin:4px 0">এখনো কোনো fund year বসানো হয়নি — Setup page-এ বছর, Bank Interest ও Investment Profit বসালেই ভাগ হিসাব হবে।</p>';
+    html+='<p class="small muted" style="margin:4px 0">এখনো কোনো fund year বসানো হয়নি — Setup page-এ বছর, Bank Interest ও Investment Profit বসালেই ভাগ হিসাব হবে।'+(S.investmentEvents.length?' Investment Event-এর ভাগ নিচে আলাদা করে দেখানো হয়েছে।':'')+'</p>';
   }else{
     var rows=(emp.netIncomeRecs||[]).map(function(r){
       var credited=ov.leaving&&ov.leaving>=r.fundYearEnd+'-06-30';
       var isCurrent=parts.fundYear&&parts.fundYear.partial&&r.fundYearEnd===parts.fundYear.endYear;
       return '<tr><td data-label="Fund Year"><strong>30 June '+r.fundYearEnd+'</strong>'+
         '<br><span class="muted small">Bank pool '+fmt(r.bankPool)+' · implied rate '+(r.impliedRate*100).toFixed(4)+'% p.a.</span>'+
-        '<br><span class="muted small">Profit pool '+fmt(r.profitPool)+' · profit rate '+(r.profitRate*100).toFixed(4)+'%</span>'+
+        '<br><span class="muted small">Profit pool '+fmt(r.profitPool)+' · cutoff '+esc(r.profitCutoffLabel||'Jun পর্যন্ত')+' · profit rate '+(r.profitRate*100).toFixed(4)+'%</span>'+
         (isCurrent?'<br><span class="excluded small">অসম্পূর্ণ বছর — Settlement ৩০ জুনের আগে, এই ভাগ সরাসরি ধরা হয়নি (নিয়ম গ)</span>'
           :(credited?'':'<br><span class="muted small">Settlement-এর পরে credit — ধরা হয়নি</span>'))+'</td>'+
         '<td data-label="Opening base" class="r num">'+fmt(r.openingBase)+'</td>'+
@@ -3296,22 +3609,22 @@ function netIncomeBreakdownHTML(emp,ov,calc){
         '<td data-label="মোট weighted base" class="r num">'+fmt(r.totalWeighted)+
           '<br><span class="muted small">share '+r.bankSharePct.toFixed(4)+'%</span></td>'+
         '<td data-label="Bank Interest" class="r num"><strong>'+fmt(r.bankAllocated)+'</strong></td>'+
-        '<td data-label="Year-end balance" class="r num">'+fmt(r.yearEndBalance)+
-          '<br><span class="muted small">share '+r.profitSharePct.toFixed(4)+'%</span></td>'+
+        '<td data-label="Profit base (cutoff পর্যন্ত)" class="r num">'+fmt(r.yearEndBalance)+
+          '<br><span class="muted small">'+esc(r.profitCutoffLabel||'')+' · share '+r.profitSharePct.toFixed(4)+'%</span></td>'+
         '<td data-label="Investment Profit" class="r num"><strong>'+fmt(r.profitAllocated)+'</strong></td></tr>';
     }).join('');
     html+='<div class="table-wrap"><table class="data register fund-year"><thead><tr><th>Fund Year (৩০ জুন credit)</th>'+
       '<th class="r">Opening base (১ জুলাই)</th><th class="r">Weighted জমা</th>'+
       '<th class="r">মোট weighted base (whole amount)</th><th class="r">Bank Interest</th>'+
-      '<th class="r">Year-end balance (৩০ জুন)</th><th class="r">Investment Profit (13-V)</th></tr></thead>'+
+      '<th class="r">Profit base (cutoff মাস পর্যন্ত balance)</th><th class="r">Investment Profit (13-V)</th></tr></thead>'+
       '<tbody>'+rows+'</tbody>'+
       '<tfoot><tr><td data-label="মোট"><strong>Settlement পর্যন্ত credit হওয়া মোট</strong></td><td></td><td></td><td></td>'+
       '<td data-label="Bank Interest" class="r num"><strong>'+fmt(parts.bankInterest)+'</strong></td><td></td>'+
-      '<td data-label="Investment Profit" class="r num"><strong>'+fmt(parts.investmentProfit)+'</strong></td></tr></tfoot></table></div>'+
+      '<td data-label="Investment Profit" class="r num"><strong>'+fmt(parts.fundYearProfit||0)+'</strong></td></tr></tfoot></table></div>'+
       '<p class="small muted" style="margin:8px 0 0">Bank Interest: base taka-years-এ, whole amount (PF+CPF) — opening balance পুরো ১২ মাসের weight, প্রতি মাসের জমা জমার তারিখ থেকে ৩০ জুন পর্যন্ত'+
       (S.quick.baseType==='own'?' <span class="excluded">(সতর্কতা: এখন শুধু PF ভিত্তি চালু আছে — Rule 13-এর “whole amount”-এর সঙ্গে সাংঘর্ষিক)</span>':'')+
       ' · Convention: '+esc(conventionLabel(S.creditConvention))+
-      '। Investment Profit: ৩০ জুনের account balance-এর (cumulative PF+CPF + opening + আগের জমা সুদ/মুনাফা) অনুপাতে, membership tenure নির্বিশেষে (Rule 13-V)।</p>';
+      '। Investment Profit: cutoff মাস পর্যন্ত account balance-এর (opening + cutoff পর্যন্ত PF+CPF জমা + আগের credit হওয়া সুদ/মুনাফা; default cutoff June = ৩০ জুনের balance, জুনের জমাসহ) অনুপাতে, membership tenure নির্বিশেষে (Rule 13-V)।</p>';
   }
   if(parts.fundYear&&parts.fundYear.partial){
     html+='<div class="warnings" style="margin-top:12px"><h4>অসম্পূর্ণ বছর — '+(calc.isBalance?'এখনো credit হয়নি':'Trustee নির্ধারণ (নিয়ম গ)')+'</h4>'+
@@ -3337,6 +3650,27 @@ function netIncomeBreakdownHTML(emp,ov,calc){
               :'default-এ payable-এ ধরা হয়নি; ধরতে চাইলে উপরের tick দিন।'))
           :'Estimate করার মতো নির্ধারিত/আনুমানিক হার নেই — Setup page-এ আনুমানিক হার বসান অথবা Trustee-নির্ধারিত অঙ্ক বসান।'))+
       '</p></div>';
+  }
+  if((emp.investmentEventRecs||[]).length){
+    var irows=emp.investmentEventRecs.map(function(r){
+      var creditedEv=ov.leaving&&ov.leaving>=r.creditDate;
+      return '<tr><td data-label="Investment Event"><strong>'+esc(monthKeyLabel(r.investMonth))+'</strong>'+
+        (r.investedAmount?'<br><span class="muted small">বিনিয়োগ '+fmt(r.investedAmount)+'</span>':'')+
+        '<br><span class="muted small">মুনাফা pool '+fmt(r.profitPool)+' · credit '+fmtDate(r.creditDate)+'</span>'+
+        (r.note?'<br><span class="muted small">'+esc(r.note)+'</span>':'')+
+        (creditedEv?'':'<br><span class="muted small">Settlement-এর পরে credit — ধরা হয়নি</span>')+'</td>'+
+        '<td data-label="Cutoff মাস">'+esc(monthKeyLabel(r.cutoffMonth))+' পর্যন্ত</td>'+
+        '<td data-label="Cutoff balance" class="r num">'+fmt(r.baseBalance)+'</td>'+
+        '<td data-label="Share" class="r num">'+r.sharePct.toFixed(4)+'%</td>'+
+        '<td data-label="মুনাফার ভাগ" class="r num"><strong>'+fmt(r.profitAllocated)+'</strong></td></tr>';
+    }).join('');
+    html+='<h3 style="margin:16px 0 4px;font-size:.98rem">Investment Events — প্রতিটি বিনিয়োগের আলাদা ভাগ</h3>'+
+      '<div class="table-wrap"><table class="data register"><thead><tr><th>বিনিয়োগের মাস</th><th>Cutoff মাস</th>'+
+      '<th class="r">Cutoff পর্যন্ত balance</th><th class="r">Share</th><th class="r">মুনাফা/সুদের ভাগ</th></tr></thead>'+
+      '<tbody>'+irows+'</tbody>'+
+      '<tfoot><tr><td data-label="মোট" colspan="4"><strong>Settlement পর্যন্ত credit হওয়া Investment Event মোট</strong></td>'+
+      '<td data-label="মুনাফার ভাগ" class="r num"><strong>'+fmt(parts.investmentEventProfit||0)+'</strong></td></tr></tfoot></table></div>'+
+      '<p class="small muted" style="margin:8px 0 0">প্রতিটি event-এর ভাগ = pool × cutoff মাস পর্যন্ত নিজের balance ÷ সবার মোট cutoff balance। cutoff default বিনিয়োগের মাসটাই — জুনে ইনভেস্টে cutoff June, জুনের জমাসহ হিসাব হয়। Fund year ও Investment Event মিলিয়ে মোট Investment Profit: <strong>'+fmt(parts.investmentProfit)+'</strong> — Slip-এর Interest মোটে এই পুরো অঙ্কই ধরা হয়।</p>';
   }
   if((emp.equalRecs||[]).length){
     var erows=emp.equalRecs.map(function(r){
@@ -3508,7 +3842,7 @@ function exportSettings(){
         certWitness:ov.certWitness,resignFlag:!!ov.resignFlag,slipChequeNo:ov.slipChequeNo,
         slipPaymentDate:ov.slipPaymentDate};}
   });
-  var data={app:'PF Settlement Software',version:5,
+  var data={app:'PF Settlement Software',version:6,
     trustee1:S.trustee1||'',trustee2:S.trustee2||'',preparedBy:S.preparedBy||'',
     checkedBy:S.checkedBy||'',trustee1Desig:S.trustee1Desig||'',
     trustee2Desig:S.trustee2Desig||'',fundAddress:S.fundAddress||'',
@@ -3522,7 +3856,13 @@ function exportSettings(){
     netIncomeYears:S.netIncomeYears.filter(function(x){return !x.demo;}).map(function(x){
       return {fundYearEnd:x.fundYearEnd,amount:x.amount,invProfit:x.invProfit||0,
         bankInterest:x.bankInterest||0,otherIncome:x.otherIncome||0,
-        expenses:x.expenses||0,note:x.note||''};
+        expenses:x.expenses||0,
+        profitCutoffMonth:normalizeProfitCutoffMonth(x.profitCutoffMonth),
+        note:x.note||''};
+    }),
+    investmentEvents:S.investmentEvents.filter(function(x){return !x.demo;}).map(function(x){
+      return {investMonth:x.investMonth,investedAmount:x.investedAmount||0,
+        profitAmount:x.profitAmount||0,cutoffMonth:x.cutoffMonth,note:x.note||''};
     }),
     equalEvents:S.equalEvents.filter(function(x){return !x.demo;}).map(function(x){
       return {date:x.date,amount:x.amount,memberCount:x.memberCount||0,note:x.note||''};
@@ -3531,7 +3871,7 @@ function exportSettings(){
     reasonById:reasonById,withdrawalById:withdrawalById,
     trusteeById:trusteeById};
   downloadFile('PF-Settlement-Settings.json',JSON.stringify(data,null,2),'application/json;charset=utf-8');
-  $('settingsMsg').textContent='Settings export হয়েছে — '+data.netIncomeYears.length+'টি fund year (Bank Interest + Investment Profit), Rule 13-I নিশ্চিত নিয়ম (service ≥2 বছর হলে CPFসহ পুরো টাকা), '+
+  $('settingsMsg').textContent='Settings export হয়েছে — '+data.netIncomeYears.length+'টি fund year (Bank Interest + Investment Profit, cutoff মাসসহ), '+data.investmentEvents.length+'টি Investment Event, Rule 13-I নিশ্চিত নিয়ম (service ≥2 বছর হলে CPFসহ পুরো টাকা), '+
     data.equalEvents.length+'টি সমান বণ্টন, convention, '+
     Object.keys(byId).length+' জন কর্মীর Settlement Date, '+
     Object.keys(membershipById).length+' জন কর্মীর হাতে বসানো PF Membership শুরুর তারিখ ও '+
@@ -3580,6 +3920,7 @@ async function importSettings(file){
         return {id:++S.netYearSeq,fundYearEnd:+x.fundYearEnd,
           amount:round2(bank+inv+other-expenses),
           invProfit:inv,bankInterest:bank,otherIncome:other,expenses:expenses,
+          profitCutoffMonth:normalizeProfitCutoffMonth(x.profitCutoffMonth),
           note:x.note||'',demo:false};
       });
     }
@@ -3608,6 +3949,15 @@ async function importSettings(file){
           note:'পুরনো settings থেকে Bank Interest হিসেবে রূপান্তরিত — Investment Profit আলাদা করে যাচাই করুন',demo:false});
         migrated++;
       });
+    }
+    S.investmentEvents=[];
+    if(Array.isArray(data.investmentEvents)){
+      S.investmentEvents=data.investmentEvents.map(function(x){
+        var ev=normalizeInvestmentEvent(x);
+        if(!ev||ev.profitAmount===0) return null;
+        ev.id=++S.investEventSeq;ev.demo=false;
+        return ev;
+      }).filter(function(x){return !!x;});
     }
     S.equalEvents=[];
     if(Array.isArray(data.equalEvents)){
@@ -3684,11 +4034,11 @@ async function importSettings(file){
         ov.includeTouched=false;ov.include=null;ov.lastTier=null;
       }
     });
-    cancelEditNetYear();cancelEditEqual();
+    cancelEditNetYear();cancelEditInvestEvent();cancelEditEqual();
     syncQuickInputs();
     computeAllocations();
     renderAll();
-    $('settingsMsg').textContent='Settings import হয়েছে — '+S.netIncomeYears.length+'টি fund year (Bank Interest + Investment Profit) ও '+
+    $('settingsMsg').textContent='Settings import হয়েছে — '+S.netIncomeYears.length+'টি fund year (Bank Interest + Investment Profit, cutoff মাসসহ), '+S.investmentEvents.length+'টি Investment Event ও '+
       S.equalEvents.length+'টি সমান বণ্টন প্রয়োগ করা হয়েছে, '+
       matched+' জন কর্মীর Settlement Date, '+membershipMatched+' জন কর্মীর হাতে বসানো PF Membership শুরুর তারিখ ও '+
       trusteeMatched+' জন কর্মীর Trustee-নির্ধারিত সুদ মিলেছে'+
@@ -3769,8 +4119,8 @@ function renderInvestRegister(){
     '<td class="num">'+fmt(forfeited)+'</td></tr></table>'+
     '<p class="small" style="margin:8px 0 0">নিয়ম (ঘ) অনুযায়ী final settlement-এর পর বিতরণ না হওয়া অর্থ ফান্ডের আয় হয়ে সমানভাবে বণ্টন হতে পারে। '+
     'কিন্তু এই অঙ্কটি software নিজে থেকে বণ্টন করবে না — সত্যিই অবণ্টিত অঙ্ক নিশ্চিত হলে Setup page-এ “অবণ্টিত/ফেরতযোগ্য অর্থ (Fund Income)” হিসেবে বসান, তবেই সমান বণ্টন হবে।</p></div>';
-  if(!S.netIncomeYears.length&&!S.equalEvents.length){
-    box.innerHTML='<div class="empty">এখনো কোনো fund year বা সমান বণ্টন বসানো হয়নি — Setup page-এ fund year অনুযায়ী Bank Interest ও Investment Profit বসালেই এখানে বছরভিত্তিক বণ্টনের register আসবে।</div>'+potential+note;
+  if(!S.netIncomeYears.length&&!S.investmentEvents.length&&!S.equalEvents.length){
+    box.innerHTML='<div class="empty">এখনো কোনো fund year, Investment Event বা সমান বণ্টন বসানো হয়নি — Setup page-এ fund year অনুযায়ী Bank Interest ও Investment Profit অথবা Investment Event বসালেই এখানে বণ্টনের register আসবে।</div>'+potential+note;
     renderFundControls();renderAnnualStatementPanel();
     return;
   }
@@ -3791,7 +4141,7 @@ function renderInvestRegister(){
       'implied rate <strong>'+((ny.impliedRate||0)*100).toFixed(4)+'% p.a.</strong> · যোগ্য '+(ny.bankEligibleCount||0)+' জন · allocated '+fmt(ny.bankAllocatedTotal||0)+
       (Math.abs(ny.bankUnallocated||0)<0.005?' <span class="diff-ok">✓ পয়সায় মিলেছে</span>'
         :' <span class="diff-bad">unallocated '+fmt(ny.bankUnallocated)+'</span>')+
-      '<br><strong>Investment Profit</strong> pool '+fmt(ny.profitPool||0)+' · year-end balance-এর অনুপাতে, tenure নির্বিশেষে (13-V) · মোট balance '+fmt(ny.totalYearEndBalance||0)+' · '+
+      '<br><strong>Investment Profit</strong> pool '+fmt(ny.profitPool||0)+' · <strong>'+esc(ny.profitCutoffLabel||'')+'</strong> balance-এর অনুপাতে, tenure নির্বিশেষে (13-V) · মোট balance '+fmt(ny.totalYearEndBalance||0)+' · '+
       'profit rate <strong>'+((ny.profitRate||0)*100).toFixed(4)+'%</strong> · যোগ্য '+(ny.profitEligibleCount||0)+' জন · allocated '+fmt(ny.profitAllocatedTotal||0)+
       (Math.abs(ny.profitUnallocated||0)<0.005?' <span class="diff-ok">✓ পয়সায় মিলেছে</span>'
         :' <span class="diff-bad">unallocated '+fmt(ny.profitUnallocated)+'</span>')+
@@ -3809,7 +4159,7 @@ function renderInvestRegister(){
         '<td data-label="মোট weighted base" class="r num">'+fmt(r.totalWeighted)+'</td>'+
         '<td data-label="Bank share" class="r num">'+r.bankSharePct.toFixed(4)+'%</td>'+
         '<td data-label="Bank Interest" class="r num"><strong>'+fmt(r.bankAllocated)+'</strong></td>'+
-        '<td data-label="Year-end balance" class="r num">'+fmt(r.yearEndBalance)+'</td>'+
+        '<td data-label="Profit base (cutoff পর্যন্ত)" class="r num">'+fmt(r.yearEndBalance)+'</td>'+
         '<td data-label="Profit share" class="r num">'+r.profitSharePct.toFixed(4)+'%</td>'+
         '<td data-label="Investment Profit" class="r num"><strong>'+fmt(r.profitAllocated)+'</strong></td>'+
         '<td data-label="মোট জমা" class="r num"><strong>'+fmt(r.allocated)+'</strong></td></tr>';
@@ -3817,15 +4167,44 @@ function renderInvestRegister(){
     html+='<div class="table-wrap"><table class="data register"><thead><tr><th>কর্মী</th>'+
       '<th class="r">Opening base (১ জুলাই)</th><th class="r">Weighted জমা</th>'+
       '<th class="r">মোট time-weighted base</th><th class="r">Bank share</th><th class="r">Bank Interest (৩০ জুন)</th>'+
-      '<th class="r">Year-end balance (৩০ জুন)</th><th class="r">Profit share</th><th class="r">Investment Profit (13-V)</th>'+
+      '<th class="r">Profit base ('+esc(ny.profitCutoffLabel||'Jun পর্যন্ত')+' balance)</th><th class="r">Profit share</th><th class="r">Investment Profit (13-V)</th>'+
       '<th class="r">মোট জমা</th></tr></thead>'+
       '<tbody>'+rows+'</tbody>'+
       '<tfoot><tr><td data-label="মোট"><strong>মোট ('+S.employees.length+' জন)</strong></td><td></td><td></td>'+
       '<td data-label="মোট weighted base" class="r num"><strong>'+fmt(ny.totalWeightedBase||0)+'</strong></td><td></td>'+
       '<td data-label="Bank Interest" class="r num"><strong>'+fmt(ny.bankAllocatedTotal||0)+'</strong></td>'+
-      '<td data-label="মোট year-end balance" class="r num"><strong>'+fmt(ny.totalYearEndBalance||0)+'</strong></td><td></td>'+
+      '<td data-label="মোট profit base" class="r num"><strong>'+fmt(ny.totalYearEndBalance||0)+'</strong></td><td></td>'+
       '<td data-label="Investment Profit" class="r num"><strong>'+fmt(ny.profitAllocatedTotal||0)+'</strong></td>'+
       '<td data-label="মোট জমা" class="r num"><strong>'+fmt(ny.allocatedTotal||0)+'</strong></td></tr></tfoot></table></div>';
+  }
+  if(S.investmentEvents.length){
+    html+='<h3 style="margin:20px 0 8px;font-size:1rem">Investment Events Register — প্রতিটি বিনিয়োগের আলাদা বণ্টন</h3>';
+    sortedInvestmentEvents().forEach(function(ev){
+      html+='<p class="small" style="margin:12px 0 8px"><strong>'+esc(investmentEventLabel(ev))+'</strong>'+
+        (ev.investedAmount?' · বিনিয়োগ '+fmt(ev.investedAmount):'')+
+        (ev.note?' · '+esc(ev.note):'')+
+        '<br>মুনাফা pool '+fmt(ev.profitAmount||0)+' · '+esc(monthKeyLabel(ev.cutoffMonth))+
+        ' পর্যন্ত balance-এর অনুপাতে · মোট balance '+fmt(ev.totalBase||0)+
+        ' · profit rate <strong>'+((ev.profitRate||0)*100).toFixed(4)+'%</strong> · যোগ্য '+(ev.eligibleCount||0)+
+        ' জন · credit '+fmtDate(ev.creditDate)+' · allocated '+fmt(ev.allocatedTotal||0)+
+        (Math.abs(ev.unallocated||0)<0.005?' <span class="diff-ok">✓ pool-এর সঙ্গে পয়সায় মিলেছে</span>'
+          :' <span class="diff-bad">unallocated '+fmt(ev.unallocated)+'</span>')+'</p>';
+      var irows=S.employees.map(function(e){
+        var r=(e.investmentEventRecs||[]).filter(function(x){return x.eventId===ev.id;})[0];
+        if(!r) return '';
+        return '<tr><td data-label="কর্মী"><strong>'+esc(e.name||'—')+'</strong>'+
+          (e.id?'<br><span class="muted small">ID: '+esc(e.id)+'</span>':'')+'</td>'+
+          '<td data-label="Cutoff balance" class="r num">'+fmt(r.baseBalance)+'</td>'+
+          '<td data-label="Share" class="r num">'+r.sharePct.toFixed(4)+'%</td>'+
+          '<td data-label="মুনাফার ভাগ" class="r num"><strong>'+fmt(r.profitAllocated)+'</strong></td></tr>';
+      }).join('');
+      html+='<div class="table-wrap"><table class="data register"><thead><tr><th>কর্মী</th>'+
+        '<th class="r">Cutoff balance ('+esc(monthKeyLabel(ev.cutoffMonth))+' পর্যন্ত)</th>'+
+        '<th class="r">Share</th><th class="r">মুনাফা/সুদের ভাগ</th></tr></thead><tbody>'+irows+'</tbody>'+
+        '<tfoot><tr><td data-label="মোট"><strong>মোট ('+S.employees.length+' জন)</strong></td>'+
+        '<td data-label="মোট cutoff balance" class="r num"><strong>'+fmt(ev.totalBase||0)+'</strong></td><td></td>'+
+        '<td data-label="মুনাফার ভাগ" class="r num"><strong>'+fmt(ev.allocatedTotal||0)+'</strong></td></tr></tfoot></table></div>';
+    });
   }
   if(S.equalEvents.length){
     var erows=S.equalEvents.slice().sort(function(a,b){
@@ -3846,7 +4225,7 @@ function renderInvestRegister(){
       '<th class="r">মোট অবণ্টিত অর্থ</th><th class="r">সদস্য সংখ্যা</th><th class="r">মাথাপিছু সমান ভাগ</th>'+
       '<th class="r">Allocated মোট</th><th class="r">Unallocated</th></tr></thead><tbody>'+erows+'</tbody></table></div>';
   }
-  html+='<p class="small muted" style="margin:10px 0 0">Allocated মোট প্রতিটি বছরের Bank Interest pool, Investment Profit pool ও সমান বণ্টনের pool-এর সঙ্গে আলাদাভাবে পয়সায় পয়সায় মেলানো হয় (largest-remainder rounding)। '+
+  html+='<p class="small muted" style="margin:10px 0 0">Allocated মোট প্রতিটি বছরের Bank Interest pool, Investment Profit pool, প্রতিটি Investment Event-এর pool ও সমান বণ্টনের pool-এর সঙ্গে আলাদাভাবে পয়সায় পয়সায় মেলানো হয় (largest-remainder rounding)। '+
     'Setup এই session-এই থাকে — page reload করলে মুছে যাবে, তাই স্থায়ী track-এর জন্য Allocation Register CSV ও Settings JSON export করে রাখুন।</p>';
   box.innerHTML=html+potential+note;
   renderFundControls();renderAnnualStatementPanel();
@@ -3937,7 +4316,7 @@ function renderSummary(){
     {l:'PF — নিজের contribution (মোট)',v:fmt(sumEmployees(function(e){return e.ownTotal;})),s:'Employee ৭% (file-এর অঙ্ক; opening balance বাদে)'},
     {l:'CPF — Employer contribution (মোট)',v:fmt(sumEmployees(function(e){return e.employerTotal;})),s:'Employer ৭% (file-এর অঙ্ক; opening balance বাদে)'},
     {l:'Bank Interest (মোট জমা, whole amount)',v:fmt(sumEmployees(function(e){return e.bankInterestTotal||0;})),s:S.netIncomeYears.length?S.netIncomeYears.length+'টি fund year থেকে PF+CPF-এর ওপর time-weighted বণ্টন'+(sumEmployees(function(e){return e.interestTotal;})?' · file-এর interest আরও '+fmt(sumEmployees(function(e){return e.interestTotal;})):''):'Setup page-এ fund year বসানো হয়নি'},
-    {l:'Investment Profit (মোট জমা, Rule 13-V)',v:fmt(sumEmployees(function(e){return e.investmentProfitTotal||0;})),s:S.netIncomeYears.length?'সব সদস্যের, tenure নির্বিশেষে — year-end balance-এর অনুপাতে':'Setup page-এ fund year বসানো হয়নি'},
+    {l:'Investment Profit (মোট জমা, Rule 13-V)',v:fmt(sumEmployees(function(e){return e.investmentProfitTotal||0;})),s:(S.netIncomeYears.length||S.investmentEvents.length)?'সব সদস্যের, tenure নির্বিশেষে — cutoff মাস পর্যন্ত balance-এর অনুপাতে'+(S.investmentEvents.length?' · '+S.investmentEvents.length+'টি Investment Eventসহ':''):'Setup page-এ fund year/Investment Event বসানো হয়নি'},
     {l:'সমান বণ্টনের ভাগ (মোট)',v:fmt(sumEmployees(function(e){return e.equalShareTotal||0;})),s:S.equalEvents.length?S.equalEvents.length+'টি সমান বণ্টন থেকে মাথাপিছু ভাগ':'কোনো সমান বণ্টন বসানো হয়নি'},
     {l:'Default payable (মোট, round করা)',v:fmtTaka(sumEmployees(function(e){return e.defaultIsBalance?0:e.defaultPayable;})),
      s:'Rule 13 অনুযায়ী final settlement (separation/মৃত্যু), প্রত্যেকের নিজের Settlement Date ধরে, Bank Interest, Investment Profit ও সমান বণ্টনের ভাগসহ; প্রত্যেকের মোট payable nearest টাকায় round করা'+
@@ -4153,7 +4532,8 @@ function renderEmployees(){
         ((e.netIncomeRecs||[]).length?'<br><span class="muted small">'+e.netIncomeRecs.map(function(r){return '30 Jun '+r.fundYearEnd+': '+fmt(r.bankAllocated);}).join('<br>')+'</span>':'')+
         (e.interestTotal?'<br><span class="muted small">file/manual: '+fmt(e.interestTotal)+'</span>':'')+'</td>'+
       '<td data-label="Investment Profit (13-V)" class="r num">'+fmt(e.investmentProfitTotal||0)+
-        ((e.netIncomeRecs||[]).length?'<br><span class="muted small">'+e.netIncomeRecs.map(function(r){return '30 Jun '+r.fundYearEnd+': '+fmt(r.profitAllocated);}).join('<br>')+'</span>':'')+'</td>'+
+        ((e.netIncomeRecs||[]).length?'<br><span class="muted small">'+e.netIncomeRecs.map(function(r){return '30 Jun '+r.fundYearEnd+' (cutoff '+(r.profitCutoffLabel||'Jun পর্যন্ত')+'): '+fmt(r.profitAllocated);}).join('<br>')+'</span>':'')+
+        ((e.investmentEventRecs||[]).length?'<br><span class="muted small">'+e.investmentEventRecs.map(function(r){return 'Event '+monthKeyLabel(r.investMonth)+' (cutoff '+monthKeyLabel(r.cutoffMonth)+' পর্যন্ত): '+fmt(r.profitAllocated);}).join('<br>')+'</span>':'')+'</td>'+
       '<td data-label="সমান বণ্টনের ভাগ" class="r num">'+fmt(e.equalShareTotal||0)+
         (e.profitTotal?'<br><span class="muted small">file-এর profit (reference): '+fmt(e.profitTotal)+'</span>':'')+'</td>'+
       '<td data-label="Settlement-এর কারণ">'+esc(REASON_LABEL[e.defaultReason||'separation'])+
@@ -4277,8 +4657,8 @@ function detailWarnings(emp,ov,calc){
   if(!S.settlementDates[emp.key]&&emp.leavingAssumption)
     w.push(emp.leavingAssumption+' — এই কর্মীর আসল Settlement Date জানা থাকলে ID-র পাশে বা এখানে বসিয়ে দিন, tier সেই অনুযায়ী বদলাবে।');
   var parts=calc.parts;
-  if(!S.netIncomeYears.length)
-    w.push('Setup page-এ এখনো কোনো fund year বসানো হয়নি — Bank Interest ও Investment Profit-এর ভাগ শূন্য ধরা হয়েছে। প্রতি fund year-এর Bank Interest ও Investment Profit বসালেই ভাগ হিসাব হবে।');
+  if(!S.netIncomeYears.length&&!S.investmentEvents.length)
+    w.push('Setup page-এ এখনো কোনো fund year বা Investment Event বসানো হয়নি — Bank Interest ও Investment Profit-এর ভাগ শূন্য ধরা হয়েছে। প্রতি fund year-এর Bank Interest ও Investment Profit অথবা Investment Event বসালেই ভাগ হিসাব হবে।');
   if(S.quick.baseType==='own')
     w.push('সতর্কতা: Bank Interest-এর ভিত্তি এখন শুধু PF বেছে নেওয়া আছে — এটি Rule 13-II/III/IV-এর “Bank interest of whole amount” (PF+CPF)-এর সঙ্গে সাংঘর্ষিক। Setup page-এ PF + CPF (whole amount)-এ ফিরে যান, নইলে সুদ কম ধরা হবে।');
   if(!pfStopped&&t.serviceClauseGranted)
@@ -4322,10 +4702,10 @@ function detailWarnings(emp,ov,calc){
     w.push('Own ('+fmt(emp.ownTotal)+') ও Employer ('+fmt(emp.employerTotal)+') total সমান নয় — ৭% + ৭% হলে সাধারণত সমান হওয়ার কথা; বেতন বদল, আংশিক মাস বা file-এর ভুল কিনা যাচাই করুন।');
   if(ov.include.interest&&!totalInterestOf(emp,ov))
     w.push('Bank Interest '+(pfStopped?'balance-এ':'payable-এ')+' ধরা হয়েছে কিন্তু amount শূন্য — Setup page-এ fund year অনুযায়ী Bank Interest বসান (whole amount-এর ওপর, ৩০ জুন credit, নির্দিষ্ট হার নেই)।');
-  if(ov.include.profit&&!totalProfitOf(emp,ov)&&S.netIncomeYears.length)
-    w.push('Investment Profit (Rule 13-V) '+(pfStopped?'balance-এ':'payable-এ')+' ধরা হয়েছে কিন্তু amount শূন্য — Setup page-এ ওই fund year-এর Investment Profit বসানো আছে কিনা যাচাই করুন।');
+  if(ov.include.profit&&!totalProfitOf(emp,ov)&&(S.netIncomeYears.length||S.investmentEvents.length))
+    w.push('Investment Profit (Rule 13-V) '+(pfStopped?'balance-এ':'payable-এ')+' ধরা হয়েছে কিন্তু amount শূন্য — Setup page-এ ওই fund year-এর Investment Profit / Investment Event বসানো আছে কিনা এবং cutoff মাস পর্যন্ত এই কর্মীর জমা ছিল কিনা যাচাই করুন।');
   if(emp.profitTotal&&emp.investmentProfitTotal)
-    w.push('File-এ Investment Profit column-এ '+fmt(emp.profitTotal)+' আছে এবং Setup-এর fund year থেকে জমা Investment Profit '+fmt(emp.investmentProfitTotal)+' — double counting এড়াতে settlement-এ শুধু Setup থেকে হিসাব করা ভাগই ধরা হয়েছে; file-এর অঙ্কটি reference হিসেবে দেখানো হচ্ছে।');
+    w.push('File-এ Investment Profit column-এ '+fmt(emp.profitTotal)+' আছে এবং Setup-এর fund year/Investment Event থেকে জমা Investment Profit '+fmt(emp.investmentProfitTotal)+' — double counting এড়াতে settlement-এ শুধু Setup থেকে হিসাব করা ভাগই ধরা হয়েছে; file-এর অঙ্কটি reference হিসেবে দেখানো হচ্ছে।');
   if((ov.profitAdj||0)<0&&Math.abs(ov.profitAdj)>parts.bankInterest+(ov.interest||0))
     w.push('Manual adjustment-এর কারণে মোট সুদ ঋণাত্মক হয়ে যেতে পারে — adjustment-এর অঙ্ক যাচাই করুন।');
   if(emp.entries.some(function(e){return !e.month&&!e.adjustment;}))
@@ -4668,7 +5048,8 @@ function updateDetailSummary(){
   $('incInterestAmt').textContent=fmt(totalInterestOf(emp,ov));
   if($('incProfitAmt')) $('incProfitAmt').textContent=fmt(parts.investmentProfit);
   if($('incProfitHint')) $('incProfitHint').textContent=
-    'সব সদস্যের প্রাপ্য, membership tenure নির্বিশেষে · year-end balance-এর অনুপাতে · '+(pfStopped?'credit হওয়া':'Settlement পর্যন্ত credit হওয়া')+' Investment Profit '+fmt(parts.investmentProfit);
+    'সব সদস্যের প্রাপ্য, membership tenure নির্বিশেষে · cutoff মাস পর্যন্ত balance-এর অনুপাতে (fund year default cutoff June; Investment Event-এ cutoff default বিনিয়োগের মাসটাই, ওই মাসের জমাসহ) · '+(pfStopped?'credit হওয়া':'Settlement পর্যন্ত credit হওয়া')+' Investment Profit '+fmt(parts.investmentProfit)+
+    ((parts.investmentEventProfit||0)?' (fund year '+fmt(parts.fundYearProfit||0)+' + Investment Events '+fmt(parts.investmentEventProfit)+')':'');
   $('incTrusteeAmt').textContent=fmt(parts.trustee);
   $('incTrusteeHint').textContent=pfStopped
     ?'চাকরি চলমান অবস্থায় balance-এ ধরা হয় না — নিয়ম (গ) মৃত্যু/চাকরি শেষের ক্ষেত্রে'
@@ -4710,7 +5091,13 @@ function updateDetailSummary(){
   }).join('');
   var profitLines=creditedRecs.map(function(r){
     return line('Investment Profit (Rule 13-V) — Fund Year ending 30 June '+r.fundYearEnd,r.profitAllocated,ov.include.profit,
-      'year-end balance '+fmt(r.yearEndBalance)+' · share '+r.profitSharePct.toFixed(4)+'% · tenure নির্বিশেষে');
+      'cutoff '+(r.profitCutoffLabel||'Jun পর্যন্ত')+' balance '+fmt(r.yearEndBalance)+' · share '+r.profitSharePct.toFixed(4)+'% · tenure নির্বিশেষে');
+  }).join('');
+  var eventProfitLines=(emp.investmentEventRecs||[]).filter(function(r){
+    return ov.leaving&&ov.leaving>=r.creditDate;
+  }).map(function(r){
+    return line('Investment Profit — Investment Event '+monthKeyLabel(r.investMonth),r.profitAllocated,ov.include.profit,
+      'cutoff '+monthKeyLabel(r.cutoffMonth)+' পর্যন্ত balance '+fmt(r.baseBalance)+' · share '+r.sharePct.toFixed(4)+'%');
   }).join('');
   $('breakdownBox').innerHTML='<table class="break">'+
     line('PF — নিজের contribution',emp.ownTotal,true,emp.contributionMonths+' মাস')+
@@ -4721,7 +5108,8 @@ function updateDetailSummary(){
     (bankLines||line('Bank Interest (whole amount, জমা)',0,ov.include.interest,'কোনো fund year credit হয়নি'))+
     (ov.interest?line('Bank interest — file/manual (আগের জমা)',ov.interest,ov.include.interest):'')+
     (ov.profitAdj?line('Manual adjustment (trustee-অনুমোদিত পার্থক্য)',ov.profitAdj,ov.include.interest):'')+
-    (profitLines||line('Investment Profit (Rule 13-V, জমা)',0,ov.include.profit,'কোনো fund year credit হয়নি'))+
+    (profitLines||(eventProfitLines?'':line('Investment Profit (Rule 13-V, জমা)',0,ov.include.profit,'কোনো fund year credit হয়নি')))+
+    eventProfitLines+
     (parts.hasTrustee?line('Trustee-নির্ধারিত সুদ/মুনাফা (অসম্পূর্ণ বছর)',parts.trustee,ov.include.trustee,
       'নিয়ম (গ)'+(ov.trusteeNote?' · '+ov.trusteeNote:'')):'')+
     (parts.estimateIncluded?line('আনুমানিক সুদ/মুনাফা (অসম্পূর্ণ বছর)',parts.estimate,true,
@@ -4756,7 +5144,7 @@ function updateDetailSummary(){
      '<br><span class="muted">হিসাবে জমা: PF + CPF + credit হওয়া Bank Interest (whole amount) + Investment Profit (13-V) + সমান বণ্টনের ভাগ। চাকরি চলমান অবস্থায় withdrawal শুধু Trustee/withdrawal rules অনুযায়ী।</span>'
     :'<strong>প্রযোজ্য Rule:</strong> '+esc(ruleAppliedText(calc.tier,calc.tenure))+
     '<br><strong>'+esc(MEMBERSHIP_NOTE)+'</strong>'+
-    '<br><span class="muted">Contribution: Employee ৭% + Employer ৭% of Basic Salary · PF Membership শুরু default প্রথম PF কর্তনের মাস থেকে (হাতে বদলানো যায়) · Bank Interest whole amount (PF+CPF)-এর ওপর time-weighted, নির্দিষ্ট হার নেই · Investment Profit সব সদস্যের, tenure নির্বিশেষে, year-end balance-এর অনুপাতে (13-V) · অসম্পূর্ণ বছরে Trustee নির্ধারণ · অবণ্টিত অর্থ সমান বণ্টন · Service Period: '+esc(calc.tenure.serviceDisplay)+'</span>'+fullRuleCiteExtra(emp,ov,calc);
+    '<br><span class="muted">Contribution: Employee ৭% + Employer ৭% of Basic Salary · PF Membership শুরু default প্রথম PF কর্তনের মাস থেকে (হাতে বদলানো যায়) · Bank Interest whole amount (PF+CPF)-এর ওপর time-weighted, নির্দিষ্ট হার নেই · Investment Profit সব সদস্যের, tenure নির্বিশেষে, cutoff মাস পর্যন্ত balance-এর অনুপাতে (13-V; Investment Event-এ cutoff default বিনিয়োগের মাসটাই) · অসম্পূর্ণ বছরে Trustee নির্ধারণ · অবণ্টিত অর্থ সমান বণ্টন · Service Period: '+esc(calc.tenure.serviceDisplay)+'</span>'+fullRuleCiteExtra(emp,ov,calc);
   renderCertificatePage(emp,ov,calc);
   renderFullRulesComputed(emp,ov,calc);
   var w=detailWarnings(emp,ov,calc);
@@ -5563,6 +5951,10 @@ function annualStatementFor(emp,endYear){
   (emp.netIncomeRecs||[]).forEach(function(r){
     if(r.fundYearEnd<endYear) opening=round2(opening+r.allocated);
   });
+  (emp.investmentEventRecs||[]).forEach(function(r){
+    if(r.creditDate&&r.creditDate<(endYear-1)+'-07-01')
+      opening=round2(opening+r.profitAllocated);
+  });
   var equalYear=0;
   (emp.equalRecs||[]).forEach(function(r){
     if(r.date&&(endYear-1)+'-07-01'<=r.date&&r.date<=endYear+'-06-30') equalYear=round2(equalYear+r.allocated);
@@ -5570,6 +5962,10 @@ function annualStatementFor(emp,endYear){
   });
   var rec=(emp.netIncomeRecs||[]).filter(function(r){return r.fundYearEnd===endYear;})[0];
   var interest=rec?rec.bankAllocated:0,profit=rec?rec.profitAllocated:0;
+  (emp.investmentEventRecs||[]).forEach(function(r){
+    if(r.creditDate&&(endYear-1)+'-07-01'<=r.creditDate&&r.creditDate<=endYear+'-06-30')
+      profit=round2(profit+r.profitAllocated);
+  });
   var advOut=round2(numOr0(ov?ov.advOutstanding:0)+numOr0(ov?ov.advPrevOutstanding:0));
   var closing=round2(opening+pf+cpf+interest+profit+equalYear);
   return {endYear:endYear,opening:round2(opening),pf:pf,cpf:cpf,interest:interest,
@@ -5602,7 +5998,7 @@ function renderAnnualStatementPanel(){
       '<tr><td>PF — নিজের contribution (বছরে)</td><td class="num">'+fmt(st.pf)+'</td></tr>'+
       '<tr><td>CPF — Company contribution (বছরে)</td><td class="num">'+fmt(st.cpf)+'</td></tr>'+
       '<tr><td>Bank Interest credit (৩০ জুন)</td><td class="num">'+fmt(st.interest)+'</td></tr>'+
-      '<tr><td>Investment Profit credit (৩০ জুন, Rule 13-V)</td><td class="num">'+fmt(st.profit)+'</td></tr>'+
+      '<tr><td>Investment Profit credit (Rule 13-V — fund year ও Investment Events)</td><td class="num">'+fmt(st.profit)+'</td></tr>'+
       (st.equal?'<tr><td>সমান বণ্টনের ভাগ</td><td class="num">'+fmt(st.equal)+'</td></tr>':'')+
       '<tr><td>Advance outstanding (বকেয়া)</td><td class="num">'+fmt(st.advanceOutstanding)+'</td></tr>'+
       '<tr class="total"><td>Closing balance (৩০ জুন '+S.annualYear+')</td><td class="num">'+fmt(st.closing)+'</td></tr>'+
@@ -5615,7 +6011,7 @@ function renderAnnualStatementPanel(){
   if(bulk) bulk.addEventListener('click',function(){
     var rows=[['PF Annual Member Statement — Fund Year ending 30 June '+S.annualYear+' (Rules 15/16)'],[],
       ['Employee ID','Name','Department','Opening Balance (1 July)','PF Own (year)','CPF Company (year)',
-       'Bank Interest Credited 30 June','Investment Profit Credited 30 June','Equal Share (year)',
+       'Bank Interest Credited 30 June','Investment Profit Credited (fund year + Investment Events)','Equal Share (year)',
        'Advance Outstanding','Closing Balance 30 June','Closing Net of Advance']];
     S.employees.forEach(function(e){
       var s=annualStatementFor(e,S.annualYear);
@@ -5650,7 +6046,7 @@ function annualStatementHTML(emp,endYear){
     '<tr><td>PF — নিজের contribution</td><td class="r">'+fmt(st.pf)+'</td></tr>'+
     '<tr><td>CPF — Company contribution</td><td class="r">'+fmt(st.cpf)+'</td></tr>'+
     '<tr><td>Bank Interest credit (৩০ জুন)</td><td class="r">'+fmt(st.interest)+'</td></tr>'+
-    '<tr><td>Investment Profit credit (৩০ জুন)</td><td class="r">'+fmt(st.profit)+'</td></tr>'+
+    '<tr><td>Investment Profit credit (fund year ও Investment Events)</td><td class="r">'+fmt(st.profit)+'</td></tr>'+
     (st.equal?'<tr><td>সমান বণ্টনের ভাগ</td><td class="r">'+fmt(st.equal)+'</td></tr>':'')+
     '<tr><td>Advance outstanding</td><td class="r">'+fmt(st.advanceOutstanding)+'</td></tr>'+
     '<tr><th>Closing balance (৩০ জুন '+endYear+')</th><th class="r">'+fmt(st.closing)+'</th></tr>'+
@@ -6326,6 +6722,7 @@ function certStandaloneHTML(emp,ov,calc){
 }
 function exportBulkCSV(){
   var years=sortedNetYears().map(function(y){return y.fundYearEnd;});
+  var investEvents=sortedInvestmentEvents();
   var rows=[['Employee ID','Name','Type','Department','Section','Designation','Join Date','PF Membership Start Date',
     'PF Membership Start Source','Default Membership Start (first PF deduction month)','Leaving Date (file)','Settlement Date Used (per employee)',
     'Settlement Date Source','Settlement Reason','Resign / PF Account Off','Death Case','Payable / Balance Flag','First PF Deduction Month','Last PF Month','Last PF Before File Latest Month',
@@ -6333,7 +6730,13 @@ function exportBulkCSV(){
     'PF Own Contribution','CPF Employer Contribution',
     'PF Opening Balance','CPF Opening Balance']
     .concat(years.map(function(y){return 'Bank Interest (whole amount) FY ending 30 June '+y;}))
-    .concat(years.map(function(y){return 'Investment Profit (Rule 13-V) FY ending 30 June '+y;}))
+    .concat(sortedNetYears().map(function(y){
+      return 'Investment Profit (Rule 13-V) FY ending 30 June '+y.fundYearEnd+
+        ' (cutoff '+(y.profitCutoffLabel||'Jun পর্যন্ত')+')';}))
+    .concat(investEvents.map(function(ev){
+      return 'Investment Event Profit '+monthKeyLabel(ev.investMonth)+
+        ' (cutoff '+monthKeyLabel(ev.cutoffMonth)+' পর্যন্ত)';}))
+    .concat(['Investment Events Profit Total (all events)'])
     .concat(['Bank Interest Credited to Settlement','Bank Interest File/Manual','Manual Adjustment',
     'Investment Profit Credited to Settlement (Rule 13-V)',
     'Trustee-Determined Interest/Profit (partial year)','Trustee Note','Estimated Interest/Profit Included (Trustee approval pending)',
@@ -6384,6 +6787,11 @@ function exportBulkCSV(){
         var r=(e.netIncomeRecs||[]).filter(function(x){return x.fundYearEnd===y;})[0];
         return fmtPlain(r?r.profitAllocated:0);
       }))
+      .concat(investEvents.map(function(ev){
+        var r=(e.investmentEventRecs||[]).filter(function(x){return x.eventId===ev.id;})[0];
+        return fmtPlain(r?r.profitAllocated:0);
+      }))
+      .concat([fmtPlain(e.investmentEventProfitTotal||0)])
       .concat([fmtPlain(parts.bankInterest),fmtPlain(e.interestTotal),
       fmtPlain(ovB?ovB.profitAdj||0:0),
       fmtPlain(parts.investmentProfit),
@@ -6416,7 +6824,7 @@ function exportAllocationRegisterCSV(){
   var rows=[['PF Allocation Register — Rule 13 Bank Interest (whole amount) ও Investment Profit (13-V) ও সমান বণ্টন'],
     ['Source File',S.sourceName||''],['Export Date',new Date().toISOString().slice(0,10)],
     ['Bank Interest Basis',S.quick.baseType==='own'?'PF only (conflicts with Rule 13 whole amount)':'PF+CPF whole amount (Rule 13)'],
-    ['Investment Profit Basis','Year-end account balance proportionate, all members irrespective of tenure (Rule 13-V)'],
+    ['Investment Profit Basis','Cutoff-month account balance proportionate (fund year default cutoff June = year-end; Investment Event default cutoff = investment month itself, inclusive), all members irrespective of tenure (Rule 13-V)'],
     ['Rule 13-I Confirmed Rule (22 Dec 2026)',RULE13I_CONFIRMED],
     ['Credit-Date Convention',conventionLabel(S.creditConvention)],[]];
   sortedNetYears().forEach(function(ny){
@@ -6428,17 +6836,19 @@ function exportAllocationRegisterCSV(){
       ['Bank Interest Pool (incl. Other, less Expenses)',fmtPlain(ny.bankPool||0),
        'Bank Interest',fmtPlain(ny.bankInterest||0),'Other Income',fmtPlain(ny.otherIncome||0)],
       ['Investment Profit Pool (Rule 13-V)',fmtPlain(ny.profitPool||0)],
+      ['Investment Profit Cutoff Month',ny.profitCutoffLabel||'Jun পর্যন্ত',
+       'Cutoff Month Key',ny.profitCutoffKey||''],
       ['Total Time-Weighted Base, whole amount (taka-years)',fmtPlain(ny.totalWeightedBase||0)],
       ['Implied Bank Interest Rate % p.a.',((ny.impliedRate||0)*100).toFixed(4)],
       ['Bank Interest Allocated Total',fmtPlain(ny.bankAllocatedTotal||0)],
       ['Bank Interest Unallocated',fmtPlain(ny.bankUnallocated||0)],
-      ['Total Year-End Account Balance (30 June)',fmtPlain(ny.totalYearEndBalance||0)],
-      ['Investment Profit Rate % of Year-End Balance',((ny.profitRate||0)*100).toFixed(4)],
+      ['Total Profit Base Balance (cutoff month-end)',fmtPlain(ny.totalYearEndBalance||0)],
+      ['Investment Profit Rate % of Cutoff Balance',((ny.profitRate||0)*100).toFixed(4)],
       ['Investment Profit Allocated Total',fmtPlain(ny.profitAllocatedTotal||0)],
       ['Investment Profit Unallocated',fmtPlain(ny.profitUnallocated||0)],[],
       ['Employee ID','Employee Name','Department','Opening Base (1 July)',
        'Weighted Contributions (taka-years)','Total Time-Weighted Base','Bank Share %',
-       'Bank Interest Credited 30 June','Year-End Account Balance','Profit Share %',
+       'Bank Interest Credited 30 June','Profit Base Balance (cutoff month-end)','Profit Share %',
        'Investment Profit Credited 30 June','Total Credited']);
     S.employees.forEach(function(e){
       var r=(e.netIncomeRecs||[]).filter(function(x){return x.fundYearEnd===ny.fundYearEnd;})[0];
@@ -6447,6 +6857,27 @@ function exportAllocationRegisterCSV(){
         fmtPlain(r.totalWeighted),r.bankSharePct.toFixed(4),fmtPlain(r.bankAllocated),
         fmtPlain(r.yearEndBalance),r.profitSharePct.toFixed(4),fmtPlain(r.profitAllocated),
         fmtPlain(r.allocated)]);
+    });
+    rows.push([]);
+  });
+  sortedInvestmentEvents().forEach(function(ev){
+    rows.push(['Investment Event — '+investmentEventLabel(ev)],
+      ['Investment Month',ev.investMonth,'Cutoff Month',ev.cutoffMonth,
+       'Credit Date',ev.creditDate||monthKeyEndISO(ev.investMonth)],
+      ['Invested Amount (tracking)',fmtPlain(ev.investedAmount||0)],
+      ['Profit Pool to Distribute',fmtPlain(ev.profitAmount||0)],
+      ['Total Cutoff Balance (all members)',fmtPlain(ev.totalBase||0)],
+      ['Profit Rate % of Cutoff Balance',((ev.profitRate||0)*100).toFixed(4)],
+      ['Eligible Members',ev.eligibleCount||0],
+      ['Allocated Total',fmtPlain(ev.allocatedTotal||0)],
+      ['Unallocated',fmtPlain(ev.unallocated||0)],
+      ['Note',ev.note||''],[],
+      ['Employee ID','Employee Name','Department','Cutoff Balance','Share %','Profit Share']);
+    S.employees.forEach(function(e){
+      var r=(e.investmentEventRecs||[]).filter(function(x){return x.eventId===ev.id;})[0];
+      if(!r) return;
+      rows.push([e.id,e.name,e.dept,fmtPlain(r.baseBalance),
+        r.sharePct.toFixed(4),fmtPlain(r.profitAllocated)]);
     });
     rows.push([]);
   });
@@ -6466,8 +6897,10 @@ function exportAllocationRegisterCSV(){
   });
   rows.push(['GRAND TOTAL','Bank Interest credited (all years)','','','','','',
     fmtPlain(sumEmployees(function(e){return e.bankInterestTotal||0;}))]);
-  rows.push(['GRAND TOTAL','Investment Profit credited (all years, Rule 13-V)','','','','','','','','',
+  rows.push(['GRAND TOTAL','Investment Profit credited (fund years + Investment Events, Rule 13-V)','','','','','','','','',
     fmtPlain(sumEmployees(function(e){return e.investmentProfitTotal||0;}))]);
+  rows.push(['GRAND TOTAL','Investment Events profit credited (all events)','','','','','','','','',
+    fmtPlain(sumEmployees(function(e){return e.investmentEventProfitTotal||0;}))]);
   rows.push(['GRAND TOTAL','Equal distribution shares','','','',
     fmtPlain(sumEmployees(function(e){return e.equalShareTotal||0;}))]);
   downloadFile('PF-Allocation-Register.csv',toCSV(rows),'text/csv;charset=utf-8');
@@ -6517,8 +6950,15 @@ function exportLedgerCSV(emp,ov){
     var credited=ov.leaving&&ov.leaving>=r.fundYearEnd+'-06-30';
     rows.push(['Bank Interest (whole amount) — Fund Year ending 30 June '+r.fundYearEnd,
       fmtPlain(r.bankAllocated),credited?(ov.include.interest?'Included':'Excluded'):'Not credited by settlement']);
-    rows.push(['Investment Profit (Rule 13-V) — Fund Year ending 30 June '+r.fundYearEnd,
+    rows.push(['Investment Profit (Rule 13-V) — Fund Year ending 30 June '+r.fundYearEnd+
+      ' (cutoff '+(r.profitCutoffLabel||'Jun পর্যন্ত')+')',
       fmtPlain(r.profitAllocated),credited?(ov.include.profit?'Included':'Excluded'):'Not credited by settlement']);
+  });
+  (emp.investmentEventRecs||[]).forEach(function(r){
+    var creditedEv=ov.leaving&&ov.leaving>=r.creditDate;
+    rows.push(['Investment Profit — Investment Event '+monthKeyLabel(r.investMonth)+
+      ' (cutoff '+monthKeyLabel(r.cutoffMonth)+' পর্যন্ত, credit '+r.creditDate+')',
+      fmtPlain(r.profitAllocated),creditedEv?(ov.include.profit?'Included':'Excluded'):'Not credited by settlement']);
   });
   rows.push(
     ['Bank Interest Credited to Settlement',fmtPlain(parts.bankInterest),ov.include.interest?'Included':'Excluded'],
@@ -6560,16 +7000,26 @@ function exportLedgerCSV(emp,ov){
     ['Fund Year Ending','Net Income Total','Bank Interest Pool','Investment Profit Pool',
      'Opening Base (1 July)','Weighted Contributions','Total Time-Weighted Base',
      'All Members Weighted Base','Bank Share %','Implied Bank Rate % p.a.','Bank Interest Credited',
-     'Year-End Account Balance','All Members Year-End Balance','Profit Share %','Profit Rate %',
+     'Profit Cutoff Month','Profit Base Balance (cutoff month-end)','All Members Profit Base Balance','Profit Share %','Profit Rate %',
      'Investment Profit Credited','Total Credited']);
   (emp.netIncomeRecs||[]).forEach(function(r){
     rows.push(['30 June '+r.fundYearEnd,fmtPlain(r.poolAmount),fmtPlain(r.bankPool),fmtPlain(r.profitPool),
       fmtPlain(r.openingBase),fmtPlain(r.weightedContrib),fmtPlain(r.totalWeighted),
       fmtPlain(r.totalBase),r.bankSharePct.toFixed(4),(r.impliedRate*100).toFixed(4),
-      fmtPlain(r.bankAllocated),fmtPlain(r.yearEndBalance),fmtPlain(r.totalYearEndBalance),
+      fmtPlain(r.bankAllocated),r.profitCutoffKey||'',fmtPlain(r.yearEndBalance),fmtPlain(r.totalYearEndBalance),
       r.profitSharePct.toFixed(4),(r.profitRate*100).toFixed(4),fmtPlain(r.profitAllocated),
       fmtPlain(r.allocated)]);
   });
+  rows.push([],['Investment Events Breakdown — each event allocated separately by cutoff balance'],
+    ['Investment Month','Cutoff Month','Credit Date','Invested Amount','Profit Pool',
+     'Employee Cutoff Balance','All Members Cutoff Balance','Share %','Profit Rate %','Profit Share','Note']);
+  (emp.investmentEventRecs||[]).forEach(function(r){
+    rows.push([r.investMonth,r.cutoffMonth,r.creditDate,fmtPlain(r.investedAmount||0),
+      fmtPlain(r.profitPool),fmtPlain(r.baseBalance),fmtPlain(r.totalBase),
+      r.sharePct.toFixed(4),(r.profitRate*100).toFixed(4),fmtPlain(r.profitAllocated),r.note||'']);
+  });
+  rows.push(['Investment Events Profit Total (credited to settlement)','','','','','','','','',
+    fmtPlain(parts.investmentEventProfit||0),'']);
   rows.push([],['Equal Distribution Breakdown'],
     ['Distribution Date','Total Undisbursed','Member Count','Per-Head Share','Employee Share']);
   (emp.equalRecs||[]).forEach(function(r){
@@ -6623,7 +7073,7 @@ function demoNetIncomeYears(){
      DEMO-03 (<=12 মাস) CPF principal পাবে না, কিন্তু whole amount-এর
      Bank Interest ও Investment Profit দুটোই পাবে। */
   return [{id:++S.netYearSeq,fundYearEnd:2025,amount:15365,
-    invProfit:10000,bankInterest:5365,otherIncome:0,expenses:0,
+    invProfit:10000,bankInterest:5365,otherIncome:0,expenses:0,profitCutoffMonth:6,
     note:'ডেমো fund year — Bank Interest ৫,৩৬৫ + Investment Profit ১০,০০০ (কাল্পনিক)',demo:true}];
 }
 function demoEqualEvents(){
@@ -6640,12 +7090,14 @@ function loadSheets(sheets,sourceName,isDemo){
     S.rule13ServiceClause=true; /* confirmed fixed rule */
     S.creditConvention='monthEnd';S.expectedRate='';
     S.netIncomeYears=demoNetIncomeYears();
+    S.investmentEvents=[];
     S.equalEvents=demoEqualEvents();
   }else if(S.quick.demo){
     /* demo setup must never carry into the user's real file */
     S.quick={investmentDate:'',investmentAmount:'',interestDate:'',interestAmount:'',
              baseType:'total',demo:false};
     S.netIncomeYears=S.netIncomeYears.filter(function(x){return !x.demo;});
+    S.investmentEvents=S.investmentEvents.filter(function(x){return !x.demo;});
     S.equalEvents=S.equalEvents.filter(function(x){return !x.demo;});
     S.rule13ServiceClause=true; /* confirmed fixed rule */
   }
@@ -6655,7 +7107,7 @@ function loadSheets(sheets,sourceName,isDemo){
   $('settingsMsg').textContent='';
   if($('lastFilter')) $('lastFilter').value='all';
   S.profitEvents=[];
-  cancelEditNetYear();cancelEditEqual();
+  cancelEditNetYear();cancelEditInvestEvent();cancelEditEqual();
   $('searchInput').value='';
   /* choose initial sheet: month-named sheets -> combine all; else largest sheet */
   var monthNamed=sheets.filter(function(s){return parseMonthValue(s.name);}).length;
@@ -6737,8 +7189,8 @@ $('singleMeaning').addEventListener('change',function(){
   S.singleMeaning=this.value;processData(true);
 });
 $('evExportBtn').addEventListener('click',function(){
-  if(!S.netIncomeYears.length&&!S.equalEvents.length){
-    $('evMsg').innerHTML='<span class="err">Export করার মতো কোনো allocation নেই — Setup page-এ fund year (Bank Interest/Investment Profit) বা সমান বণ্টন বসান।</span>';return;
+  if(!S.netIncomeYears.length&&!S.investmentEvents.length&&!S.equalEvents.length){
+    $('evMsg').innerHTML='<span class="err">Export করার মতো কোনো allocation নেই — Setup page-এ fund year (Bank Interest/Investment Profit), Investment Event বা সমান বণ্টন বসান।</span>';return;
   }
   exportAllocationRegisterCSV();
 });
@@ -6774,6 +7226,7 @@ $('niAddBtn').addEventListener('click',function(){
     $('niMsg').innerHTML='<span class="err">'+esc(fundYearLabel(year))+' ইতিমধ্যে বসানো আছে — একই বছরের Bank Interest/Investment Profit দুইবার বসালে double counting হবে। বদলাতে চাইলে ওই বছরটি Edit করুন।</span>';return;
   }
   var rec={fundYearEnd:year,amount:round2(amount),
+    profitCutoffMonth:normalizeProfitCutoffMonth($('niProfitCutoff')?$('niProfitCutoff').value:6),
     invProfit:round2(parseFloat($('niInv').value)||0),
     bankInterest:round2(parseFloat($('niBank').value)||0),
     otherIncome:round2(parseFloat($('niOther').value)||0),
@@ -6784,16 +7237,59 @@ $('niAddBtn').addEventListener('click',function(){
     if(ny) Object.assign(ny,rec);
     cancelEditNetYear();
     applyQuickSetupChange();
-    $('niMsg').textContent='Fund year update হয়েছে — Bank Interest (whole amount, time-weighted) ও Investment Profit (year-end balance-এর অনুপাতে) নতুন করে হিসাব করা হয়েছে।';
+    $('niMsg').textContent='Fund year update হয়েছে — Bank Interest (whole amount, time-weighted) ও Investment Profit ('+profitCutoffLabel(year,rec.profitCutoffMonth)+' balance-এর অনুপাতে) নতুন করে হিসাব করা হয়েছে।';
   }else{
     rec.id=++S.netYearSeq;
     S.netIncomeYears.push(rec);
     cancelEditNetYear();
     applyQuickSetupChange();
-    $('niMsg').textContent=fundYearLabel(year)+' যোগ হয়েছে — Bank Interest pool '+fmt(bankAmt+otherAmt-expensesAmt)+' (খরচ '+fmt(expensesAmt)+' বাদে) whole amount-এর ওপর time-weighted এবং Investment Profit '+fmt(invAmt)+' year-end balance-এর অনুপাতে (tenure নির্বিশেষে) হিসাব হয়েছে।'+(amount<0?' সতর্কতা: এটি ক্ষতি (loss) — Rule 18 অনুযায়ী ফান্ড বহন করবে, loss allocation হয়েছে।':'');
+    $('niMsg').textContent=fundYearLabel(year)+' যোগ হয়েছে — Bank Interest pool '+fmt(bankAmt+otherAmt-expensesAmt)+' (খরচ '+fmt(expensesAmt)+' বাদে) whole amount-এর ওপর time-weighted এবং Investment Profit '+fmt(invAmt)+' '+profitCutoffLabel(year,rec.profitCutoffMonth)+' balance-এর অনুপাতে (tenure নির্বিশেষে) হিসাব হয়েছে।' +(rec.profitCutoffMonth!==6?' cutoff-এর পরের জমা এই বছরের মুনাফার হিসাবে আসেনি।':' জুনের জমাসহ হিসাব হয়েছে।')+(amount<0?' সতর্কতা: এটি ক্ষতি (loss) — Rule 18 অনুযায়ী ফান্ড বহন করবে, loss allocation হয়েছে।':'');
   }
 });
 $('niCancelBtn').addEventListener('click',function(){cancelEditNetYear();$('niMsg').textContent='';});
+/* Investment Events: repeated investments, each allocated separately
+   proportionate to the balance at its cutoff month-end (default cutoff
+   = the investment month itself, e.g. June invest -> June cutoff,
+   June contributions included) */
+$('ieInvestMonth').addEventListener('change',function(){
+  /* the investment month itself is the default cutoff, inclusive */
+  if(validMonthKey(this.value)) $('ieCutoffMonth').value=this.value;
+});
+$('ieAddBtn').addEventListener('click',function(){
+  var investMonth=$('ieInvestMonth').value;
+  var investedAmt=Math.max(0,parseFloat($('ieInvested').value)||0);
+  var profitAmt=parseFloat($('ieProfit').value)||0;
+  var cutoffMonth=$('ieCutoffMonth').value||(validMonthKey(investMonth)?investMonth:'');
+  if(!validMonthKey(investMonth)){
+    $('ieMsg').innerHTML='<span class="err">বিনিয়োগের মাস বসান (যেমন: জুন ২০২৬ হলে 2026-06)।</span>';return;
+  }
+  if(profitAmt===0){
+    $('ieMsg').innerHTML='<span class="err">বণ্টনযোগ্য মুনাফা/সুদের অঙ্ক বসান — শূন্য হতে পারবে না। ক্ষতি হলে ঋণাত্মক বসান (Rule 18)।</span>';return;
+  }
+  if(!validMonthKey(cutoffMonth)){
+    $('ieMsg').innerHTML='<span class="err">Cutoff মাস বসান — কোন মাস পর্যন্ত জমা ধরা হবে (default বিনিয়োগের মাসটাই, ওই মাসের জমাসহ)।</span>';return;
+  }
+  if(cutoffMonth>investMonth){
+    $('ieMsg').innerHTML='<span class="err">Cutoff মাস বিনিয়োগের মাসের পরে হতে পারবে না — বিনিয়োগের পরের জমা ওই বিনিয়োগের মুনাফা পেতে পারে না। যে মাসে বিনিয়োগ, সেই মাসই cutoff ধরুন (জুনে ইনভেস্ট হলে cutoff June, জুনের জমাসহ)।</span>';return;
+  }
+  var rec={investMonth:investMonth,investedAmount:round2(investedAmt),
+    profitAmount:round2(profitAmt),cutoffMonth:cutoffMonth,
+    note:$('ieNote').value.trim(),demo:!!S.isDemo};
+  if(S.editingInvestEventId!=null){
+    var ev=S.investmentEvents.filter(function(x){return x.id===S.editingInvestEventId;})[0];
+    if(ev) Object.assign(ev,rec);
+    cancelEditInvestEvent();
+    applyQuickSetupChange();
+    $('ieMsg').textContent='Investment Event update হয়েছে — '+investmentEventLabel(rec)+' অনুযায়ী মুনাফা নতুন করে ভাগ করা হয়েছে।';
+  }else{
+    rec.id=++S.investEventSeq;
+    S.investmentEvents.push(rec);
+    cancelEditInvestEvent();
+    applyQuickSetupChange();
+    $('ieMsg').textContent=investmentEventLabel(rec)+' যোগ হয়েছে — মুনাফা '+fmt(profitAmt)+' '+monthKeyLabel(cutoffMonth)+' পর্যন্ত balance-এর অনুপাতে সবার মধ্যে ভাগ হয়েছে (cutoff-এর পরের জমা এই event-এ আসেনি); credit হবে '+fmtDate(monthKeyEndISO(investMonth))+'।'+(profitAmt<0?' সতর্কতা: এটি ক্ষতি (loss) — Rule 18 অনুযায়ী loss allocation হয়েছে।':'');
+  }
+});
+$('ieCancelBtn').addEventListener('click',function(){cancelEditInvestEvent();$('ieMsg').textContent='';});
 $('eqAddBtn').addEventListener('click',function(){
   var date=$('eqDate').value;
   var amount=parseFloat($('eqAmount').value);
@@ -7121,6 +7617,7 @@ function snapshotState(){
     selectedKey:S.selectedKey,overrides:S.overrides,
     settlementDates:S.settlementDates,membershipOverrides:S.membershipOverrides,
     netIncomeYears:S.netIncomeYears.filter(function(x){return !x.demo;}),
+    investmentEvents:S.investmentEvents.filter(function(x){return !x.demo;}),
     equalEvents:S.equalEvents.filter(function(x){return !x.demo;}),
     baseType:S.quick.baseType,creditConvention:S.creditConvention,
     expectedRate:S.expectedRate,trustee1:S.trustee1,trustee2:S.trustee2,
@@ -7156,8 +7653,15 @@ function restoreState(st){
     S.settlementDates=st.settlementDates||{};
     S.membershipOverrides=st.membershipOverrides||{};
     S.netIncomeYears=(st.netIncomeYears||[]).filter(function(x){return x&&!x.demo;});
+    S.netIncomeYears.forEach(function(x){
+      x.profitCutoffMonth=normalizeProfitCutoffMonth(x.profitCutoffMonth);
+    });
+    S.investmentEvents=(st.investmentEvents||[]).map(function(x){
+      return normalizeInvestmentEvent(x);
+    }).filter(function(x){return x&&!x.demo&&x.profitAmount!==0;});
     S.equalEvents=(st.equalEvents||[]).filter(function(x){return x&&!x.demo;});
     S.netYearSeq=S.netIncomeYears.reduce(function(a,x){return Math.max(a,+x.id||0);},0);
+    S.investEventSeq=S.investmentEvents.reduce(function(a,x){return Math.max(a,+x.id||0);},0);
     S.equalSeq=S.equalEvents.reduce(function(a,x){return Math.max(a,+x.id||0);},0);
     S.quick.baseType=st.baseType==='own'?'own':'total';
     S.quick.demo=false;
@@ -7180,7 +7684,7 @@ function restoreState(st){
     if(cloudEl('quickIdInput')) cloudEl('quickIdInput').value='';
     if(cloudEl('searchInput')) cloudEl('searchInput').value='';
     resetListFilters();
-    cancelEditNetYear();cancelEditEqual();
+    cancelEditNetYear();cancelEditInvestEvent();cancelEditEqual();
     var sel=cloudEl('sheetSelect');
     if(sel){
       sel.innerHTML=S.sheets.map(function(s,i){
@@ -7481,7 +7985,7 @@ function scheduleSave(action){
     if(CLOUD.user) cloudNotice('ডেমো ডাটা Cloud-এ সেভ হয় না — আসল Excel আপলোড করলে sync হবে।');
     return;
   }
-  if(!localHasData()&&!S.netIncomeYears.length&&!S.equalEvents.length) return;
+  if(!localHasData()&&!S.netIncomeYears.length&&!S.investmentEvents.length&&!S.equalEvents.length) return;
   CLOUD.dirty=true;
   if(action) CLOUD.lastAction=action;
   if(!CLOUD.user||!cloudCanWrite()||CLOUD.conflictOpen) return;
