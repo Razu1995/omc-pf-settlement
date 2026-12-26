@@ -653,7 +653,7 @@
   <!-- STEP 1 : UPLOAD -->
   <section class="card" id="uploadCard">
     <div class="step-head"><span class="step-no">১</span><h2>Excel / CSV File আপলোড</h2></div>
-    <p class="step-sub">.xlsx বা .csv file দিন। দুই ধরনের layout-ই চলবে: (ক) প্রতি মাসের জন্য আলাদা row (long format), (খ) প্রতি কর্মীর এক row-তে মাস অনুযায়ী column (wide format — Jan-25, Jan 2025, 2025-01 ইত্যাদি)। <strong>PF / CPF / Total</strong> column-এর file-ও সরাসরি চলবে — PF = Employee (own), CPF = Employer (company), আর Total শুধু reference/check হিসেবে ধরা হবে, settlement-এ নয়। “Year,Month” column-এ “11,2025” ধরনের MM,YYYY মানও চেনা হবে। একাধিক sheet থাকলে নিচ থেকে sheet বেছে নেওয়া যাবে।</p>
+    <p class="step-sub">.xlsx বা .csv file দিন। দুই ধরনের layout-ই চলবে: (ক) প্রতি মাসের জন্য আলাদা row (long format), (খ) প্রতি কর্মীর এক row-তে মাস অনুযায়ী column (wide format — Jan-25, Jan 2025, 2025-01 ইত্যাদি)। <strong>PF / CPF / Total</strong> column-এর file-ও সরাসরি চলবে — PF = Employee (own), CPF = Employer (company), Total column settlement-এর PF/CPF principal হিসেবে ধরা হবে না (সেটি PF ও CPF থেকে Rule 13 দিয়ে হিসাব হয়), তবে <strong>Investment Event-এর মুনাফা ভাগের base হবে এই Excel Total column-এরই cumulative জমা</strong> — বিনিয়োগের মাস পর্যন্ত Excel Total জমা (আপনার Profit_calculation.xlsx-এর নিয়ম: Ratio = নিজের Total জমা ÷ সবার মোট Total জমা, Profit = pool × Ratio)। “Year,Month” column-এ “11,2025” ধরনের MM,YYYY মানও চেনা হবে। একাধিক sheet থাকলে নিচ থেকে sheet বেছে নেওয়া যাবে।</p>
     <div class="dropzone" id="dropzone">
       <div class="big">File এখানে drag &amp; drop করুন</div>
       <p>অথবা button চেপে file বেছে নিন (.xlsx / .csv)</p>
@@ -787,7 +787,7 @@
   </details>
   <section class="card hidden" id="setupCard">
     <div class="step-head"><span class="step-no">২</span><h2>Setup — একবার বসান <span class="demo-tag hidden" id="quickDemoTag">ডেমো setup — কাল্পনিক অঙ্ক</span></h2></div>
-    <p class="step-sub"><strong>PF = নিজের (Employee) contribution, CPF = Employer contribution।</strong> প্রতি fund year-এর (১ জুলাই–৩০ জুন) Net Income-এর <strong>দুটি আলাদা উপাদান একবার করে বসান</strong> — ID বদলালে আবার বসাতে হবে না: <strong>(১) Bank Interest</strong> — Rule 13-II/III/IV অনুযায়ী <strong>whole amount (PF+CPF)</strong>-এর ওপর, সব tier-এই (Membership ≤1 বছর ও service &lt;2 বছর বলে CPF principal বাদ গেলেও সুদ পুরো অঙ্কের ওপর, Death-এও); Calculation of Profit (ক)–(খ) অনুযায়ী নির্দিষ্ট হার নেই, <strong>time-weighted</strong> ভিত্তিতে ৩০ জুন জমা হয়। <strong>(২) Investment Profit</strong> — Rule 13-V অনুযায়ী <strong>সব সদস্যের প্রাপ্য, membership tenure নির্বিশেষে</strong>, <strong>cutoff মাস পর্যন্ত</strong> (default June = ৩০ জুন) প্রত্যেকের account balance-এর <strong>অনুপাতে</strong> বণ্টন হয়। <strong>বিনিয়োগ বারবার হলে</strong> নিচের <strong>Investment Events</strong> অংশে প্রতিটি বিনিয়োগ আলাদা event হিসেবে বসান — cutoff default <strong>বিনিয়োগের মাসটাই</strong> (যে মাসে বিনিয়োগ সেই মাস ধরতে হবে, আগের মাস নয়; জুনে ইনভেস্ট → cutoff June, জুনের জমাসহ)। <strong>Settlement Date এখানে নয়</strong> — সেটি সবার জন্য আলাদা, ID Settlement page-এ প্রতিটি কর্মীর নিজের তারিখ বসাতে হবে।</p>
+    <p class="step-sub"><strong>PF = নিজের (Employee) contribution, CPF = Employer contribution।</strong> প্রতি fund year-এর (১ জুলাই–৩০ জুন) Net Income-এর <strong>দুটি আলাদা উপাদান একবার করে বসান</strong> — ID বদলালে আবার বসাতে হবে না: <strong>(১) Bank Interest</strong> — Rule 13-II/III/IV অনুযায়ী <strong>whole amount (PF+CPF)</strong>-এর ওপর, সব tier-এই (Membership ≤1 বছর ও service &lt;2 বছর বলে CPF principal বাদ গেলেও সুদ পুরো অঙ্কের ওপর, Death-এও); Calculation of Profit (ক)–(খ) অনুযায়ী নির্দিষ্ট হার নেই, <strong>time-weighted</strong> ভিত্তিতে ৩০ জুন জমা হয়। <strong>(২) Investment Profit</strong> — Rule 13-V অনুযায়ী <strong>সব সদস্যের প্রাপ্য, membership tenure নির্বিশেষে</strong>, <strong>cutoff মাস পর্যন্ত</strong> (default June = ৩০ জুন) প্রত্যেকের account balance-এর <strong>অনুপাতে</strong> বণ্টন হয়। <strong>বিনিয়োগ বারবার হলে</strong> নিচের <strong>Investment Events</strong> অংশে প্রতিটি বিনিয়োগ আলাদা event হিসেবে বসান — cutoff default <strong>বিনিয়োগের মাসটাই</strong> (যে মাসে বিনিয়োগ সেই মাস ধরতে হবে, আগের মাস নয়; জুনে ইনভেস্ট → cutoff June, জুনের জমাসহ) এবং ভাগ হবে <strong>Excel-এর নিয়মে</strong>: base = <strong>বিনিয়োগের মাস পর্যন্ত Excel Total জমা</strong>, Ratio = নিজের base ÷ সবার মোট base, Profit = pool × Ratio (opening balance বা আগের credit হওয়া সুদ/মুনাফা এই base-এ যোগ হবে না)। <strong>Settlement Date এখানে নয়</strong> — সেটি সবার জন্য আলাদা, ID Settlement page-এ প্রতিটি কর্মীর নিজের তারিখ বসাতে হবে।</p>
     <div class="quick-setup">
       <h3>বার্ষিক Bank Interest ও Investment Profit — প্রতি fund year একবার বসান</h3>
       <p class="small muted" style="margin:0">Fund year = ১ জুলাই – পরের ৩০ জুন। যেমন “Fund Year ending 30 June 2026” মানে জুলাই ২০২৫ – জুন ২০২৬। ওই বছরের <strong>Bank Interest</strong> ও <strong>Investment Profit</strong> আলাদা ঘরে বসান — দুটির বণ্টনের নিয়ম আলাদা বলে মোট অঙ্ক একসঙ্গে বসালে চলবে না। <strong>Distributable Net Income = Bank Interest + Investment Profit + Other Income − Fund Expenses (Rule 19)</strong> — মোটের ঘরটি নিজে নিজে যোগ হয়ে দেখাবে। <strong>সতর্কতা (double counting):</strong> একই আয় দুই ঘরে বসাবেন না — যেমন Investment Profit-কে Bank Interest-এর মধ্যেও ধরে আবার আলাদা ঘরে বসালে দুইবার বণ্টন হবে। Other Income থাকলে তা Bank Interest-এর সঙ্গে time-weighted ভিত্তিতে বণ্টন হবে (Calculation of Profit-এর নিট আয় হিসেবে)। নির্ধারিত (implied) Bank Interest হার = Bank Interest pool ÷ সবার মোট time-weighted base — হিসাবের পর দেখানো হবে, নির্দিষ্ট হার বসানোর ঘর নেই।</p>
@@ -802,7 +802,7 @@
         </label>
         <label class="field">Investment Profit (৳)
           <input type="number" id="niInv" aria-label="Investment Profit amount" step="0.01" placeholder="যেমন: 200000">
-          <span class="hint">সব সদস্যের, tenure নির্বিশেষে — cutoff মাস পর্যন্ত account balance-এর অনুপাতে বণ্টন (Rule 13-V)। বারবার আলাদা আলাদা বিনিয়োগ হলে নিচের <strong>Investment Events</strong> অংশে প্রতিটি বিনিয়োগ আলাদা করে বসান — একই মুনাফা দুই জায়গায় বসাবেন না (double counting হবে)।</span>
+          <span class="hint">সব সদস্যের, tenure নির্বিশেষে — cutoff মাস পর্যন্ত account balance-এর অনুপাতে বণ্টন (Rule 13-V)। বারবার আলাদা আলাদা বিনিয়োগ হলে নিচের <strong>Investment Events</strong> অংশে প্রতিটি বিনিয়োগ আলাদা করে বসান — সেখানে ভাগ হবে Excel-এর নিয়মে (বিনিয়োগের মাস পর্যন্ত Excel Total জমার Ratio অনুযায়ী)। একই মুনাফা দুই জায়গায় বসাবেন না (double counting হবে)।</span>
         </label>
         <label class="field">Investment Profit হিসাব কোন মাস পর্যন্ত (cutoff মাস)
           <select id="niProfitCutoff" aria-label="Investment Profit হিসাব কোন মাস পর্যন্ত">
@@ -850,7 +850,7 @@
             <option value="total">PF + CPF — whole amount (Rule 13 অনুযায়ী)</option>
             <option value="own">শুধু PF (নিজের) — Rule 13-এর “whole amount”-এর সঙ্গে সাংঘর্ষিক</option>
           </select>
-          <span class="hint">Rule 13-II/III/IV: “Bank interest of whole amount” — সব tier-এই PF+CPF। Investment Profit সবসময়ই পুরো account (PF+CPF + opening + আগের জমা সুদ/মুনাফা)-এর অনুপাতে। Opening balance ১ জুলাইয়ের জমা ধরে পুরো ১২ মাসের weight পায়।</span>
+          <span class="hint">Rule 13-II/III/IV: “Bank interest of whole amount” — সব tier-এই PF+CPF। Fund year-এর Investment Profit পুরো account (PF+CPF + opening + আগের জমা সুদ/মুনাফা)-এর অনুপাতে; Investment Event-এর মুনাফা Excel-এর নিয়মে বিনিয়োগের মাস পর্যন্ত Excel Total জমার Ratio অনুযায়ী। Opening balance ১ জুলাইয়ের জমা ধরে পুরো ১২ মাসের weight পায়।</span>
           <span class="hint excluded" id="qBaseWarn" style="display:none">সতর্কতা: শুধু PF ভিত্তি Rule 13-এর “Bank interest of whole amount”-এর সঙ্গে সাংঘর্ষিক — Membership ১ বছরের কম হলেও সুদ PF+CPF পুরো অঙ্কের ওপর হওয়ার কথা। নিশ্চিত না হলে PF + CPF-এ ফিরে যান।</span>
         </label>
         <label class="field">Rule 13-I — নিশ্চিত নিয়ম (22 Dec 2026)
@@ -872,7 +872,7 @@
         </label>
       </div>
       <h3 style="margin-top:22px">Investment Events — বারবার বিনিয়োগের আলাদা আলাদা হিসাব</h3>
-      <p class="small muted" style="margin:0">বিনিয়োগ <strong>বারবার</strong> হলে প্রতিটি বিনিয়োগ এখানে <strong>আলাদা event</strong> হিসেবে বসান — যতবার বিনিয়োগ, ততটি event যোগ করা যাবে। প্রতিটি event-এর মুনাফা/সুদ <strong>আলাদাভাবে, আনুপাতিক হারে</strong> ভাগ হবে: ভাগের ভিত্তি = <strong>cutoff মাস পর্যন্ত</strong> প্রত্যেকের account balance (opening + cutoff পর্যন্ত PF+CPF জমা + তার আগে credit হওয়া সুদ/মুনাফা)। <strong>Cutoff মাস default বিনিয়োগের মাসটাই</strong> — <strong>যে মাসে বিনিয়োগ করবেন সেই মাস ধরতে হবে, আগের মাস নয়</strong>: যেমন <strong>জুন মাসে ইনভেস্ট করলে cutoff হবে June</strong>, অর্থাৎ জুন পর্যন্ত (জুনের জমাসহ) যাঁরা PF-এ টাকা জমা করেছেন তাঁদের balance-এর অনুপাতে সুদ ভাগ হবে। চাইলে cutoff মাস বদলে দেওয়া যাবে, তবে বিনিয়োগের মাসের পরে নয়। মুনাফা credit হবে বিনিয়োগের মাসের শেষে — Settlement Date তার আগে হলে ওই event-এর ভাগ payable-এ আসবে না। <strong>সতর্কতা (double counting):</strong> যে মুনাফা এখানে event হিসেবে বসাবেন, তা উপরের fund year-এর Investment Profit ঘরে আবার বসাবেন না; fund year-এর ঘরটি পুরনো/বার্ষিক হিসাবের জন্য আগের মতোই চলবে (default cutoff June)।</p>
+      <p class="small muted" style="margin:0">বিনিয়োগ <strong>বারবার</strong> হলে প্রতিটি বিনিয়োগ এখানে <strong>আলাদা event</strong> হিসেবে বসান — যতবার বিনিয়োগ, ততটি event যোগ করা যাবে। প্রতিটি event-এর মুনাফা/সুদ <strong>আলাদাভাবে, আপনার Excel-এর (Profit_calculation.xlsx) নিয়মে</strong> ভাগ হবে: <strong>base = বিনিয়োগের মাস পর্যন্ত Excel Total জমা</strong> (আপলোড করা file-এর Total column-এ cutoff মাস পর্যন্ত যত টাকা জমা হয়েছে — যাঁর Total-এ শুধু নিজের PF আছে তাঁর base শুধু PF-ই, যাঁর Total-এ PF+CPF আছে তাঁর base PF+CPF), <strong>Ratio = নিজের base ÷ সবার মোট base</strong>, <strong>Profit = বণ্টনযোগ্য মুনাফা × Ratio</strong>। Opening balance বা আগের credit হওয়া সুদ/মুনাফা এই base-এ যোগ হবে না; Total column না থাকলে ওই row-তে PF+CPF জমা ধরা হবে। <strong>Cutoff মাস default বিনিয়োগের মাসটাই</strong> — <strong>যে মাসে বিনিয়োগ করবেন সেই মাস ধরতে হবে, আগের মাস নয়</strong>: যেমন <strong>জুন মাসে ইনভেস্ট করলে cutoff হবে June</strong>, অর্থাৎ জুন পর্যন্ত (জুনের জমাসহ) যত টাকা Excel Total-এ জমা হয়েছে, সেই অঙ্কগুলো যোগ করে Ratio বের করে সেই Ratio-র ওপর মুনাফা ভাগ হবে — জুনের পরে যাঁদের জমা শুরু, তাঁরা এই event-এ আসবেন না। চাইলে cutoff মাস বদলে দেওয়া যাবে, তবে বিনিয়োগের মাসের পরে নয়। মুনাফা credit হবে বিনিয়োগের মাসের শেষে — Settlement Date তার আগে হলে ওই event-এর ভাগ payable-এ আসবে না। <strong>সতর্কতা (double counting):</strong> যে মুনাফা এখানে event হিসেবে বসাবেন, তা উপরের fund year-এর Investment Profit ঘরে আবার বসাবেন না; fund year-এর ঘরটি পুরনো/বার্ষিক হিসাবের জন্য আগের মতোই চলবে (default cutoff June)।</p>
       <div class="controls-grid">
         <label class="field">বিনিয়োগের মাস (Investment month)
           <input type="month" id="ieInvestMonth" aria-label="বিনিয়োগের মাস">
@@ -888,7 +888,7 @@
         </label>
         <label class="field">Cutoff মাস — কোন মাস পর্যন্ত জমা ধরা হবে
           <input type="month" id="ieCutoffMonth" aria-label="Cutoff মাস">
-          <span class="hint">বিনিয়োগের মাস বসালেই cutoff default ওই মাসটাই বসে যাবে (জুনে ইনভেস্ট → cutoff June, জুনের জমাসহ)। ওই মাস পর্যন্ত PF+CPF জমা ও আগের credit হওয়া সুদ/মুনাফাসহ balance-এর অনুপাতে ভাগ হবে; এর পরের জমা এই event-এ আসবে না। দরকার হলে cutoff বদলে দেওয়া যাবে।</span>
+          <span class="hint">বিনিয়োগের মাস বসালেই cutoff default ওই মাসটাই বসে যাবে (জুনে ইনভেস্ট → cutoff June, জুনের জমাসহ)। ওই মাস পর্যন্ত Excel Total জমাই হবে base (বিনিয়োগের মাস পর্যন্ত Excel Total জমা) — Ratio = নিজের base ÷ সবার মোট base, Profit = pool × Ratio; এর পরের জমা এই event-এ আসবে না। দরকার হলে cutoff বদলে দেওয়া যাবে।</span>
         </label>
         <label class="field">Note (ঐচ্ছিক)
           <input type="text" id="ieNote" aria-label="Investment event note" placeholder="যেমন: FDR — Dhaka Bank, জুন ২০২৬">
@@ -1096,7 +1096,7 @@
   <!-- PAGE 8 : EMPLOYEE LIST -->
   <section class="card hidden" id="listCard">
     <div class="step-head"><span class="step-no">৮</span><h2>কর্মীর তালিকা <span class="demo-tag hidden" id="demoTag">ডেমো ডেটা — কাল্পনিক কর্মী</span></h2></div>
-    <p class="step-sub">কোনো কর্মীর row-তে click করলেই <strong>Individual Settlement — বিস্তারিত page</strong>-এ (৪) তাঁর settlement খুলবে। Default payable Rule 13 অনুযায়ী PF ও CPF থেকে হিসাব করা — file-এর Total column থেকে নয়। Tier হিসাব হয় <strong>PF Membership time</strong> দিয়ে (PF Membership শুরু default প্রথম PF কর্তনের মাসের ১ তারিখ, হাতে বসালে সেই তারিখ; Settlement Date প্রত্যেকের নিজের), আর <strong>CPF প্রাপ্যতা</strong> Service Period ≥2 বছর (Rule 13-I + বিধি ২৬৩(১); প্রত্যাহারে বিধি ২৬৩(২) lock) <strong>অথবা</strong> service &lt;2 বছর ও Membership &gt;1 বছর (Trust Rule 13-II (বিধি ২৬৩(৩)-এর চেয়ে বেশি সুবিধাজনক — আইনি মতামত সাপেক্ষে বহাল)) — যেকোনো একটি হলেই CPFসহ পুরো টাকা; দুটোই কম হলে শুধু নিজের contribution (Rule 13-III + বিধি ২৬৩(৩))। প্রতিটি row-তে <strong>PF Membership Time</strong> ও তার ঠিক পাশে আলাদা কলামে <strong>Service Period</strong> (Join Date → ওই কর্মীর Settlement Date, বছর-মাস-দিনে; Settlement Date বদলালে নিজে থেকে বদলায়) এবং আলাদা কলামে CPF-এর ভিত্তি (ধারা) দেখানো হয়। Bank Interest (whole amount), Investment Profit (সবার, tenure নির্বিশেষে) ও সমান বণ্টনের ভাগও payable-এ ধরা আছে। <strong>সব Amount nearest টাকায় round করে দেখানো হয়</strong> (.৫০ বা তার বেশি হলে উপরের টাকা) — পয়সার ভগ্নাংশ দেখানো হয় না; যেমন 20000 বসালে সব জায়গায় <strong>৳ 20,000</strong>-ই দেখাবে। ভেতরের allocation হিসাব পয়সায় exact থাকে যাতে fund pool মেলে, আর CSV export-এ audit মেলানোর জন্য exact অঙ্ক থাকে। উপরের <strong>Filter panel</strong> থেকে Department, Section, Type, Service Period, PF Membership Time, CPF-এর ভিত্তি, Settlement-এর কারণ ও শেষ PF মাস অনুযায়ী তালিকা ছাঁকা যাবে — filter চালু থাকলে CSV Export-এ শুধু filter করা তালিকাই যাবে।</p>
+    <p class="step-sub">কোনো কর্মীর row-তে click করলেই <strong>Individual Settlement — বিস্তারিত page</strong>-এ (৪) তাঁর settlement খুলবে। Default payable-এর PF/CPF principal Rule 13 অনুযায়ী PF ও CPF থেকে হিসাব করা — file-এর Total column থেকে নয় (তবে Investment Event-এর মুনাফা ভাগের base ওই Total-এরই cumulative জমা: বিনিয়োগের মাস পর্যন্ত Excel Total জমা → Ratio → Profit)। Tier হিসাব হয় <strong>PF Membership time</strong> দিয়ে (PF Membership শুরু default প্রথম PF কর্তনের মাসের ১ তারিখ, হাতে বসালে সেই তারিখ; Settlement Date প্রত্যেকের নিজের), আর <strong>CPF প্রাপ্যতা</strong> Service Period ≥2 বছর (Rule 13-I + বিধি ২৬৩(১); প্রত্যাহারে বিধি ২৬৩(২) lock) <strong>অথবা</strong> service &lt;2 বছর ও Membership &gt;1 বছর (Trust Rule 13-II (বিধি ২৬৩(৩)-এর চেয়ে বেশি সুবিধাজনক — আইনি মতামত সাপেক্ষে বহাল)) — যেকোনো একটি হলেই CPFসহ পুরো টাকা; দুটোই কম হলে শুধু নিজের contribution (Rule 13-III + বিধি ২৬৩(৩))। প্রতিটি row-তে <strong>PF Membership Time</strong> ও তার ঠিক পাশে আলাদা কলামে <strong>Service Period</strong> (Join Date → ওই কর্মীর Settlement Date, বছর-মাস-দিনে; Settlement Date বদলালে নিজে থেকে বদলায়) এবং আলাদা কলামে CPF-এর ভিত্তি (ধারা) দেখানো হয়। Bank Interest (whole amount), Investment Profit (সবার, tenure নির্বিশেষে) ও সমান বণ্টনের ভাগও payable-এ ধরা আছে। <strong>সব Amount nearest টাকায় round করে দেখানো হয়</strong> (.৫০ বা তার বেশি হলে উপরের টাকা) — পয়সার ভগ্নাংশ দেখানো হয় না; যেমন 20000 বসালে সব জায়গায় <strong>৳ 20,000</strong>-ই দেখাবে। ভেতরের allocation হিসাব পয়সায় exact থাকে যাতে fund pool মেলে, আর CSV export-এ audit মেলানোর জন্য exact অঙ্ক থাকে। উপরের <strong>Filter panel</strong> থেকে Department, Section, Type, Service Period, PF Membership Time, CPF-এর ভিত্তি, Settlement-এর কারণ ও শেষ PF মাস অনুযায়ী তালিকা ছাঁকা যাবে — filter চালু থাকলে CSV Export-এ শুধু filter করা তালিকাই যাবে।</p>
     <div class="toolbar" style="margin-top:18px">
       <label class="field grow">খুঁজুন (ID / নাম / Department / Section / Type)
         <input type="search" id="searchInput" placeholder="যেমন: EMP-101 অথবা নামের অংশ">
@@ -1175,14 +1175,14 @@
   <div class="empty page-empty" data-page-empty>Excel file আপলোড করলে এখানে allocation register ও audit warning দেখা যাবে। নিচে PF Rules সবসময় পড়া যাবে।<div style="margin-top:12px"><button class="btn navy" type="button" data-goto="upload">← Upload page-এ যান</button></div></div>
   <section class="card hidden" id="auditCard">
     <div class="step-head"><span class="step-no">৯</span><h2>Audit Warning ও Data-quality যাচাই</h2></div>
-    <p class="step-sub" style="margin-left:0">Source file-এর Total column ও data-quality যাচাই। Settlement Total column থেকে নেওয়া হয় না — PF ও CPF থেকে Rule 13 দিয়ে হিসাব হয় (Membership &gt;1 বছর অথবা service ≥2 বছর হলে CPFসহ পুরো টাকা)।</p>
+    <p class="step-sub" style="margin-left:0">Source file-এর Total column ও data-quality যাচাই। Settlement-এর PF/CPF principal Total column থেকে নেওয়া হয় না — PF ও CPF থেকে Rule 13 দিয়ে হিসাব হয় (Membership &gt;1 বছর অথবা service ≥2 বছর হলে CPFসহ পুরো টাকা); তবে Investment Event-এর মুনাফা ভাগের base এই Total column-এরই cumulative জমা (বিনিয়োগের মাস পর্যন্ত Excel Total জমা)।</p>
     <div id="dataWarnings"></div>
     <div id="auditPanel"></div>
   </section>
   <!-- PAGE 9 : REGISTER -->
   <section class="card hidden" id="investCard">
     <div class="step-head"><span class="step-no">৯</span><h2>Allocation Register — Bank Interest, Investment Profit, সমান বণ্টন ও Tracking</h2></div>
-    <p class="step-sub">প্রতি fund year-এ দুটি আলাদা বণ্টন: <strong>Bank Interest</strong> whole amount (PF+CPF)-এর ওপর <strong>time-weighted</strong> (১ জুলাইয়ের opening balance পুরো ১২ মাসের weight, প্রতি মাসের জমা জমার তারিখ থেকে ৩০ জুন পর্যন্ত; convention Setup page-এ) এবং <strong>Investment Profit</strong> cutoff মাস পর্যন্ত (default June = ৩০ জুন) account balance-এর <strong>অনুপাতে</strong>, সব সদস্যের জন্য tenure নির্বিশেষে (Rule 13-V)। <strong>Investment Events</strong>-এর প্রতিটি বিনিয়োগও আলাদাভাবে, তার cutoff মাস পর্যন্ত balance-এর অনুপাতে বণ্টন হয় (cutoff default বিনিয়োগের মাসটাই, ওই মাসের জমাসহ)। প্রতিটি allocated মোটই নিজ নিজ pool-এর সঙ্গে পয়সায় পয়সায় মিলবে। অবণ্টিত অর্থের সমান বণ্টনও এখানে track থাকে। Fund year, Investment Event ও সমান বণ্টন যোগ/বদল Setup page থেকে করুন।</p>
+    <p class="step-sub">প্রতি fund year-এ দুটি আলাদা বণ্টন: <strong>Bank Interest</strong> whole amount (PF+CPF)-এর ওপর <strong>time-weighted</strong> (১ জুলাইয়ের opening balance পুরো ১২ মাসের weight, প্রতি মাসের জমা জমার তারিখ থেকে ৩০ জুন পর্যন্ত; convention Setup page-এ) এবং <strong>Investment Profit</strong> cutoff মাস পর্যন্ত (default June = ৩০ জুন) account balance-এর <strong>অনুপাতে</strong>, সব সদস্যের জন্য tenure নির্বিশেষে (Rule 13-V)। <strong>Investment Events</strong>-এর প্রতিটি বিনিয়োগও আলাদাভাবে Excel-এর নিয়মে বণ্টন হয়: base = <strong>বিনিয়োগের মাস পর্যন্ত Excel Total জমা</strong>, Ratio = নিজের base ÷ সবার মোট base, Profit = pool × Ratio (cutoff default বিনিয়োগের মাসটাই, ওই মাসের জমাসহ; opening/আগের সুদ-মুনাফা base-এ নয়)। প্রতিটি allocated মোটই নিজ নিজ pool-এর সঙ্গে পয়সায় পয়সায় মিলবে। অবণ্টিত অর্থের সমান বণ্টনও এখানে track থাকে। Fund year, Investment Event ও সমান বণ্টন যোগ/বদল Setup page থেকে করুন।</p>
     <div class="detail-actions" style="margin-top:0">
       <button class="btn" id="evExportBtn" type="button">Allocation Register CSV Export</button>
       <button class="btn" type="button" data-goto="setup">Setup page-এ Bank Interest / Investment Profit / সমান বণ্টন বসান →</button>
@@ -1228,7 +1228,7 @@
         </tbody>
       </table>
       </div>
-      <p class="small muted" style="margin:12px 0 0"><strong>CPF প্রাপ্যতার নিশ্চিত নিয়ম (22 Dec 2026) ও বিধি ২৬৩/২৬৪:</strong> <strong>Service Period (Join Date → Settlement Date) ২ বছর পূর্ণ বা তার বেশি হলে CPFসহ পুরো টাকা প্রাপ্য (Rule 13-I + বিধি ২৬৩(১); সদস্যপদ প্রত্যাহারে বিধি ২৬৩(২) অনুযায়ী CPF Payable lock)</strong> — ঠিক ২ বছর service ও Membership ঠিক ১২ মাস হলেও প্রাপ্য। Service &lt;2 বছর কিন্তু Membership &gt;1 বছর হলেও CPF প্রাপ্য (Trust Rule 13-II (বিধি ২৬৩(৩)-এর চেয়ে বেশি সুবিধাজনক — আইনি মতামত সাপেক্ষে বহাল))। শুধু Membership ≤1 বছর <strong>এবং</strong> service &lt;2 বছর — দুটোই কম হলেই শুধু নিজের contribution, CPF principal বাদ (Rule 13-III + বিধি ২৬৩(৩)); তখনও whole amount (PF+CPF)-এর Bank Interest ও Investment Profit প্রাপ্য। মৃত্যুতে (Rule 13-IV + বিধি ২৬৩(৩) শর্তাংশ ও ২৬৪) ও ফান্ড/প্রতিষ্ঠান বন্ধ হলে (Rule 27 + বিধি ২৬৩(৩) শর্তাংশ) tenure নির্বিশেষে CPF প্রাপ্য। PF Membership time গণনা হয় <strong>PF Membership শুরুর তারিখ থেকে</strong> ওই কর্মীর নিজের Settlement Date পর্যন্ত; Membership শুরু <strong>default হিসেবে যে মাস থেকে ওই কর্মীর PF কাটা শুরু হয়েছে সেই মাসের ১ তারিখ</strong>, আসল শুরুর তারিখ অন্য হলে ID Settlement page-এ হাতে বসানো যাবে। Service Period গণনা হয় Join Date থেকে Settlement Date পর্যন্ত — তাই Join Date ঠিক থাকা জরুরি; Join Date না থাকলে service যাচাই করা যাবে না বলে সতর্কতা দেখাবে। কোনো কর্মীর প্রথম PF মাস file-এর সবচেয়ে আগের মাসের সমান হলে আসল Membership তার আগেই শুরু হয়ে থাকতে পারে বলে সতর্কতা দেখানো হয়। Setup page-এ প্রতি fund year-এর Bank Interest ও Investment Profit আলাদা করে বসালেই প্রতিটি কর্মীর ভাগ হিসাব হয়ে payable-এ যোগ হবে। File-এ <strong>PF</strong> (own) ও <strong>CPF</strong> (employer) column থাকলে settlement সেই দুটি থেকেই হিসাব হয়; <strong>Total</strong> column শুধু reference/check — কিছু কর্মীর ক্ষেত্রে Total-এ CPF বাদ থাকতে পারে (Membership ≤1 বছর হলেও service ≥2 বছর হলে তাঁরাও CPF পাবেন, তাই source Total তাঁদের ক্ষেত্রেও কম দেখাতে পারে) বলে Total থেকে settlement copy করা হয় না। Settlement Date প্রতিটি কর্মীর জন্য আলাদা — default তাঁর নিজের শেষ PF মাসের শেষ দিন (file-এ Leaving date থাকলে সেটি)।</p>
+      <p class="small muted" style="margin:12px 0 0"><strong>CPF প্রাপ্যতার নিশ্চিত নিয়ম (22 Dec 2026) ও বিধি ২৬৩/২৬৪:</strong> <strong>Service Period (Join Date → Settlement Date) ২ বছর পূর্ণ বা তার বেশি হলে CPFসহ পুরো টাকা প্রাপ্য (Rule 13-I + বিধি ২৬৩(১); সদস্যপদ প্রত্যাহারে বিধি ২৬৩(২) অনুযায়ী CPF Payable lock)</strong> — ঠিক ২ বছর service ও Membership ঠিক ১২ মাস হলেও প্রাপ্য। Service &lt;2 বছর কিন্তু Membership &gt;1 বছর হলেও CPF প্রাপ্য (Trust Rule 13-II (বিধি ২৬৩(৩)-এর চেয়ে বেশি সুবিধাজনক — আইনি মতামত সাপেক্ষে বহাল))। শুধু Membership ≤1 বছর <strong>এবং</strong> service &lt;2 বছর — দুটোই কম হলেই শুধু নিজের contribution, CPF principal বাদ (Rule 13-III + বিধি ২৬৩(৩)); তখনও whole amount (PF+CPF)-এর Bank Interest ও Investment Profit প্রাপ্য। মৃত্যুতে (Rule 13-IV + বিধি ২৬৩(৩) শর্তাংশ ও ২৬৪) ও ফান্ড/প্রতিষ্ঠান বন্ধ হলে (Rule 27 + বিধি ২৬৩(৩) শর্তাংশ) tenure নির্বিশেষে CPF প্রাপ্য। PF Membership time গণনা হয় <strong>PF Membership শুরুর তারিখ থেকে</strong> ওই কর্মীর নিজের Settlement Date পর্যন্ত; Membership শুরু <strong>default হিসেবে যে মাস থেকে ওই কর্মীর PF কাটা শুরু হয়েছে সেই মাসের ১ তারিখ</strong>, আসল শুরুর তারিখ অন্য হলে ID Settlement page-এ হাতে বসানো যাবে। Service Period গণনা হয় Join Date থেকে Settlement Date পর্যন্ত — তাই Join Date ঠিক থাকা জরুরি; Join Date না থাকলে service যাচাই করা যাবে না বলে সতর্কতা দেখাবে। কোনো কর্মীর প্রথম PF মাস file-এর সবচেয়ে আগের মাসের সমান হলে আসল Membership তার আগেই শুরু হয়ে থাকতে পারে বলে সতর্কতা দেখানো হয়। Setup page-এ প্রতি fund year-এর Bank Interest ও Investment Profit আলাদা করে বসালেই প্রতিটি কর্মীর ভাগ হিসাব হয়ে payable-এ যোগ হবে। File-এ <strong>PF</strong> (own) ও <strong>CPF</strong> (employer) column থাকলে settlement সেই দুটি থেকেই হিসাব হয়; <strong>Total</strong> column থেকে settlement-এর PF/CPF principal copy করা হয় না — কিছু কর্মীর ক্ষেত্রে Total-এ CPF বাদ থাকতে পারে (Membership ≤1 বছর হলেও service ≥2 বছর হলে তাঁরাও CPF পাবেন, তাই source Total তাঁদের ক্ষেত্রেও কম দেখাতে পারে)। তবে <strong>Investment Event-এর মুনাফা ভাগে এই Total column-ই base</strong>: বিনিয়োগের মাস পর্যন্ত Excel Total জমা যোগ করে Ratio, তারপর Profit = pool × Ratio (আপনার Profit_calculation.xlsx-এর নিয়ম হুবহু)। Settlement Date প্রতিটি কর্মীর জন্য আলাদা — default তাঁর নিজের শেষ PF মাসের শেষ দিন (file-এ Leaving date থাকলে সেটি)।</p>
       <h3 style="margin:18px 0 6px;font-size:1rem">বাংলাদেশ শ্রম বিধিমালা — বিধি ২৬৩ ও ২৬৪ (তহবিলে জমা অর্থ পরিশোধ) ও software-এ প্রয়োগ</h3>
       <p class="small muted" style="margin:0 0 8px">Trust Rules-এর পাশাপাশি প্রতিটি হিসাব, Certificate, তালিকা ও CSV-তে CPF-এর ভিত্তিতে বিধি ২৬৩/২৬৪-এর উল্লেখ দেখানো হয় (Settlement Slip-এ Basis লাইন নেই)। <strong>কোনো বর্তমান প্রাপ্যতা কমানো হয়নি</strong> — বিধির সঙ্গে মিলিয়ে শুধু label ও একটি lock বসানো হয়েছে।</p>
       <div class="table-wrap" style="margin-top:8px"><table class="rules-table">
@@ -1249,14 +1249,14 @@
           <tr><td><strong>13-II</strong></td><td>Fund-এর Membership <strong>১ বছরের বেশি</strong> হলে: নিজের (Own) ও Company-র contribution, সঙ্গে <strong>whole amount-এর Bank Interest</strong>।</td><td>Service &lt;2 বছর কিন্তু Membership &gt;12 মাসে PF + CPF দুটোই payable; ভিত্তি হিসেবে “<strong>Trust Rule 13-II (বিধি ২৬৩(৩)-এর চেয়ে বেশি সুবিধাজনক — আইনি মতামত সাপেক্ষে বহাল) — Membership &gt;1 বছর, service &lt;2 বছর</strong>” দেখানো হয় (service ≥2 বছর হলে ভিত্তি Rule 13-I + বিধি ২৬৩(১)/(২))। Bank Interest PF+CPF পুরো অঙ্কের ওপর time-weighted ভিত্তিতে ৩০ জুন জমা হয়।</td></tr>
           <tr><td><strong>13-III</strong></td><td>Membership <strong>১ বছরের কম</strong> হলে: শুধু নিজের contribution, সঙ্গে <strong>whole amount-এর Bank Interest</strong>।</td><td>শুধু Membership ≤12 মাস <strong>এবং</strong> service &lt;2 বছর — দুটোই কম হলেই CPF principal বাদ (forfeited), ভিত্তি “<strong>Rule 13-III + বিধি ২৬৩(৩) — Membership ≤1 বছর ও service &lt;2 বছর</strong>”। Membership ≤12 মাস হলেও service ≥2 বছর হলে 13-I অনুযায়ী CPF প্রাপ্য (উপরে দেখুন); Membership ঠিক ১২ মাস ও service ≥2 বছর হলেও প্রাপ্য। CPF বাদ গেলেও Bank Interest তখনও <strong>PF+CPF পুরো অঙ্কের ওপরই</strong> হিসাব হয় এবং Investment Profit-ও প্রাপ্য।</td></tr>
           <tr><td><strong>13-IV</strong></td><td>Fund-এর কোনো সদস্যের <strong>মৃত্যু</strong> হলে: নিজের ও Company-র contribution, সঙ্গে whole amount-এর Bank Interest — <strong>membership tenure নির্বিশেষে</strong>।</td><td>Death case tick দিলে Membership time যাই হোক PF + CPF + whole amount-এর Bank Interest প্রযোজ্য, ভিত্তি “<strong>Rule 13-IV + বিধি ২৬৩(৩) শর্তাংশ ও ২৬৪ (মনোনীত/পরিবার)</strong>”; অসম্পূর্ণ বছরের সুদ/মুনাফা Trustee-নির্ধারিত ঘরে বসানো যায় (Calculation of Profit গ)।</td></tr>
-          <tr><td><strong>13-V</strong></td><td>Provident Fund-এর <strong>সব সদস্যই</strong> investment থেকে মুনাফা (profit) থাকলে তা পাবেন, <strong>membership tenure নির্বিশেষে</strong>। এই মুনাফা বছরের শেষে প্রত্যেক সদস্যের account-এর <strong>অনুপাতে (proportionate)</strong> বণ্টন হবে।</td><td>Investment Profit Bank Interest থেকে <strong>আলাদা entitlement</strong>: প্রতি fund year-এ Setup-এ আলাদা অঙ্ক বসাতে হয়; বণ্টন হয় cutoff মাস পর্যন্ত account balance-এর (opening balance + cutoff পর্যন্ত PF+CPF জমা + আগের credit হওয়া Bank Interest/Investment Profit; fund year-এ default cutoff June = ৩০ জুনের balance) অনুপাতে। বিনিয়োগ বারবার হলে Setup-এর Investment Events-এ প্রতিটি বিনিয়োগ আলাদা event হিসেবে বসানো যায় — cutoff default বিনিয়োগের মাসটাই (যে মাসে বিনিয়োগ সেই মাস ধরতে হবে, আগের মাস নয়; জুনে ইনভেস্ট হলে জুনের জমাসহ হিসাব), চাইলে cutoff বদলানো যায়। &lt;1 বছর ও Death tier-এও default-এ ধরা থাকে — কোনো tier-এই tenure-এর কারণে বাদ যায় না।</td></tr>
+          <tr><td><strong>13-V</strong></td><td>Provident Fund-এর <strong>সব সদস্যই</strong> investment থেকে মুনাফা (profit) থাকলে তা পাবেন, <strong>membership tenure নির্বিশেষে</strong>। এই মুনাফা বছরের শেষে প্রত্যেক সদস্যের account-এর <strong>অনুপাতে (proportionate)</strong> বণ্টন হবে।</td><td>Investment Profit Bank Interest থেকে <strong>আলাদা entitlement</strong>: প্রতি fund year-এ Setup-এ আলাদা অঙ্ক বসাতে হয়; বণ্টন হয় cutoff মাস পর্যন্ত account balance-এর (opening balance + cutoff পর্যন্ত PF+CPF জমা + আগের credit হওয়া Bank Interest/Investment Profit; fund year-এ default cutoff June = ৩০ জুনের balance) অনুপাতে। বিনিয়োগ বারবার হলে Setup-এর Investment Events-এ প্রতিটি বিনিয়োগ আলাদা event হিসেবে বসানো যায় — সেখানে ভাগ হয় <strong>Excel-এর নিয়মে</strong>: base = <strong>বিনিয়োগের মাস পর্যন্ত Excel Total জমা</strong> (আপলোড করা Total column-এর cumulative অঙ্ক, যেমন আছে তেমনই — কারো ক্ষেত্রে শুধু PF, কারো ক্ষেত্রে PF+CPF), Ratio = নিজের base ÷ সবার মোট base, Profit = pool × Ratio; opening balance বা আগের credit হওয়া সুদ/মুনাফা এই base-এ যোগ হয় না, Total column না থাকলে PF+CPF জমা fallback। Cutoff default বিনিয়োগের মাসটাই (যে মাসে বিনিয়োগ সেই মাস ধরতে হবে, আগের মাস নয়; জুনে ইনভেস্ট হলে জুনের জমাসহ হিসাব), চাইলে cutoff বদলানো যায়। &lt;1 বছর ও Death tier-এও default-এ ধরা থাকে — কোনো tier-এই tenure-এর কারণে বাদ যায় না।</td></tr>
         </tbody></table></div>
       <h3 style="margin:18px 0 6px;font-size:1rem">Calculation of Profit (মুনাফা গণনা) — নিয়মের সারসংক্ষেপ ও software-এ প্রয়োগ</h3>
       <div class="table-wrap" style="margin-top:8px"><table class="rules-table">
         <thead><tr><th>ধারা</th><th>নিয়ম (বাংলা সারসংক্ষেপ)</th><th>Software-এ যেভাবে প্রয়োগ হয়েছে</th></tr></thead>
         <tbody>
           <tr><td><strong>(ক)</strong></td><td>সদস্যদের জমার ওপর কোনো নির্দিষ্ট হারে সুদ নয়। প্রতি বছরের ৩০ জুন ফান্ডের নিট আয় (Net Income) নির্ধারণ করে সেই অনুযায়ী সদস্যদের হিসাবে সুদ জমা হবে।</td><td>Setup page-এ প্রতি fund year-এর Net Income-এর উপাদান আলাদা করে বসাতে হয়: Bank Interest (+ Other Income) ও Investment Profit; Distributable Net Income = Bank Interest + Investment Profit + Other Income − Fund Expenses (Rule 19), নিজে নিজে দেখায়। একই আয় দুই ঘরে বসালে double counting হবে বলে সতর্কতা থাকে। Bank Interest-এর নির্ধারিত (implied) হার = Bank Interest pool ÷ মোট time-weighted base।</td></tr>
-          <tr><td><strong>(খ)</strong></td><td>নির্ধারিত হারে প্রতি ৩০ জুন প্রত্যেক সদস্যের হিসাবে সুদ জমা হবে — প্রতিটি জমা যে তারিখে হিসাবে এসেছে, সেখান থেকে ৩০ জুন পর্যন্ত সময়ের জন্য।</td><td>Bank Interest-এর time-weighted বণ্টন (whole amount PF+CPF): ১ জুলাইয়ের opening balance ও আগের বছরের জমা সুদ/মুনাফা পুরো ১২ মাসের weight পায়; প্রতি মাসের PF+CPF জমা জমার তারিখ থেকে ৩০ জুন পর্যন্ত মাস অনুযায়ী weight পায়। Investment Profit এর থেকে আলাদা — Rule 13-V অনুযায়ী cutoff মাস পর্যন্ত account balance-এর অনুপাতে (default June; Investment Event-এ cutoff default বিনিয়োগের মাসটাই, ওই মাসের জমাসহ), tenure নির্বিশেষে। File-এ শুধু মাস থাকায় convention বেছে নেওয়া যায় — “মাসের শেষে জমা” (default: July = ১১ মাস, …, June = ০) অথবা “মাসের শুরুতে জমা” (July = ১২, …, June = ১)। ৩০ জুনের পরের জমা পরের fund year-এর। এক বছরের জমা সুদ পরের বছরে opening balance-এ যোগ হয়ে পুরো weight পায় (compounding)।</td></tr>
+          <tr><td><strong>(খ)</strong></td><td>নির্ধারিত হারে প্রতি ৩০ জুন প্রত্যেক সদস্যের হিসাবে সুদ জমা হবে — প্রতিটি জমা যে তারিখে হিসাবে এসেছে, সেখান থেকে ৩০ জুন পর্যন্ত সময়ের জন্য।</td><td>Bank Interest-এর time-weighted বণ্টন (whole amount PF+CPF): ১ জুলাইয়ের opening balance ও আগের বছরের জমা সুদ/মুনাফা পুরো ১২ মাসের weight পায়; প্রতি মাসের PF+CPF জমা জমার তারিখ থেকে ৩০ জুন পর্যন্ত মাস অনুযায়ী weight পায়। Investment Profit এর থেকে আলাদা — fund year-এ Rule 13-V অনুযায়ী cutoff মাস পর্যন্ত account balance-এর অনুপাতে (default June), tenure নির্বিশেষে; Investment Event-এ Excel-এর নিয়মে বিনিয়োগের মাস পর্যন্ত Excel Total জমার Ratio অনুযায়ী (cutoff default বিনিয়োগের মাসটাই, ওই মাসের জমাসহ)। File-এ শুধু মাস থাকায় convention বেছে নেওয়া যায় — “মাসের শেষে জমা” (default: July = ১১ মাস, …, June = ০) অথবা “মাসের শুরুতে জমা” (July = ১২, …, June = ১)। ৩০ জুনের পরের জমা পরের fund year-এর। এক বছরের জমা সুদ পরের বছরে opening balance-এ যোগ হয়ে পুরো weight পায় (compounding)।</td></tr>
           <tr><td><strong>(গ)</strong></td><td>সংশ্লিষ্ট বছরের নিট আয় নির্ধারণের আগেই কোনো সদস্য মারা গেলে বা চাকরি শেষ হলে, ওই বছর/অংশের সুদ Trustee-রা নির্ধারণ করবেন এবং তা-ই সঠিক বলে গণ্য হবে।</td><td>Individual Settlement page-এ “Trustee-নির্ধারিত সুদ (অসম্পূর্ণ বছর)” ঘর আছে — বসালে তা ওই অসম্পূর্ণ বছরের হিসাব করা ভাগের বদলে প্রযোজ্য হয়। না বসালে সতর্কতা দেখায় এবং চাইলে সর্বশেষ নির্ধারিত হার দিয়ে “আনুমানিক (Trustee অনুমোদন সাপেক্ষ)” estimate payable-এ ধরা যায়। Death case-এও একই ঘর।</td></tr>
           <tr><td><strong>(ঘ)</strong></td><td>কর্মচারী ও নিয়োগকর্তার জমা অর্থ final settlement-এর পরও বিতরণ না হলে তা ফান্ডের আয় হিসেবে গণ্য হবে এবং সদস্যদের মধ্যে সমানভাবে বণ্টন হবে।</td><td>Setup page-এ “অবণ্টিত/ফেরতযোগ্য অর্থ (Fund Income)” বসালে মাথাপিছু সমান ভাগ হিসাব হয়ে প্রতিটি সদস্যের settlement-এ “সমান বণ্টনের ভাগ” হিসেবে আসে। Membership ≤12 মাস ও service &lt;2 বছর বলে বাদ যাওয়া CPF সম্ভাব্য fund income হিসেবে তথ্য আকারে দেখানো হয়, কিন্তু software নিজে থেকে তা বণ্টন করে না — বণ্টন শুধু বসানো/নিশ্চিত অঙ্ক থেকেই হয়।</td></tr>
         </tbody></table></div>
@@ -1288,7 +1288,7 @@
       <p class="small muted" style="margin:0 0 8px">Advance 80% ও 61 কিস্তি, ১/৩ মজুরির সীমা, tax-এর পর Net Payable, nominee share, 50% বিনিয়োগ সীমা, eligibility তারিখ ও winding up-এ CPF — software-এর নিজের হিসাব দিয়ে যাচাই করা।</p>
       <div id="fullRulesTests"></div>
       <h3 style="margin:18px 0 6px;font-size:1rem">Rule 13 ও Calculation of Profit — হিসাব যাচাই (live উদাহরণ)</h3>
-      <p class="small muted" style="margin:0 0 8px">নিচের উদাহরণগুলো এই software-এর নিজের হিসাব দিয়েই তৈরি — whole amount-এর ওপর time-weighted Bank Interest, cutoff মাস পর্যন্ত balance-এর অনুপাতে Investment Profit (13-V, জুনে ইনভেস্টে জুনের জমাসহ) ও একাধিক Investment Event-এর আলাদা বণ্টন, Membership ≤1 বছর ও service &lt;2 বছরে CPF বাদ কিন্তু সুদ/মুনাফা প্রাপ্য (13-III), service ঠিক ২ বছর পূর্ণ হলে Membership &lt;1 বছরেও CPF প্রাপ্য (13-I), boundary case (service ২৩ মাস ২৯ দিনে বাদ, Membership ঠিক ১২ মাস + service ≥2 বছরে প্রাপ্য), opening balance, compounding, Trustee override ও সমান বণ্টন যাচাই করা হয়েছে।</p>
+      <p class="small muted" style="margin:0 0 8px">নিচের উদাহরণগুলো এই software-এর নিজের হিসাব দিয়েই তৈরি — whole amount-এর ওপর time-weighted Bank Interest, cutoff মাস পর্যন্ত balance-এর অনুপাতে fund year-এর Investment Profit (13-V, জুনে ইনভেস্টে জুনের জমাসহ), Excel-এর নিয়মে একাধিক Investment Event-এর আলাদা বণ্টন (বিনিয়োগের মাস পর্যন্ত Excel Total জমা → Ratio → Profit; জুন ২০২৬-এর pool ৳84,048, 515 জন, মোট base ৳48,87,526, ID 0000007-এর Ratio 0.7448% ও Profit 625.95 হুবহু মিলিয়ে), Membership ≤1 বছর ও service &lt;2 বছরে CPF বাদ কিন্তু সুদ/মুনাফা প্রাপ্য (13-III), service ঠিক ২ বছর পূর্ণ হলে Membership &lt;1 বছরেও CPF প্রাপ্য (13-I), boundary case (service ২৩ মাস ২৯ দিনে বাদ, Membership ঠিক ১২ মাস + service ≥2 বছরে প্রাপ্য), opening balance, compounding, Trustee override ও সমান বণ্টন যাচাই করা হয়েছে।</p>
       <div id="profitTests"></div>
       <h3 style="margin:18px 0 6px;font-size:1rem">Boundary যাচাই — Membership ও Service দুটো দিয়েই CPF-এর ভিত্তি (live হিসাব)</h3>
       <p class="small muted" style="margin:0 0 8px">নিচের উদাহরণগুলো এই software-এর নিজের হিসাব দিয়েই তৈরি — Membership Time, Service Period ও CPF-এর ভিত্তি (Rule 13-I / 13-II / 13-III) একসঙ্গে দেখানো হয়েছে: service ঠিক ২৪ মাস + Membership ৬ মাসে CPF প্রাপ্য, service ২৩ মাস ২৯ দিন + Membership ৬ মাসে শুধু নিজের contribution, service ≥২৪ মাস + Membership ঠিক ১২ মাসে CPF প্রাপ্য, Membership &gt;১২ মাসে service যাই হোক CPF প্রাপ্য।</p>
@@ -1667,7 +1667,7 @@ var FIELDS=[
   {key:'empPF',     label:'PF — নিজের (Employee) contribution',kw:['employee contribution','employee pf','own contribution','member contribution','employee share','own pf','employee provident','কর্মীর জমা']},
   {key:'employerPF',label:'CPF — Employer contribution',kw:['employer contribution','employer pf','company contribution','company pf','employer share','company share','cpf','প্রতিষ্ঠানের জমা']},
   {key:'singlePF',  label:'PF Amount (একটি column)', kw:['total pf amount','total pf','pf amount','provident fund amount','provident fund','pf deduction','pf','amount']},
-  {key:'sourceTotal',label:'Source Total (শুধু reference/check — settlement-এ নয়)',kw:['grand total','total amount','total','সর্বমোট']},
+  {key:'sourceTotal',label:'Excel Total (Investment Event-এর base — বিনিয়োগের মাস পর্যন্ত Total জমা; settlement principal-এ নয়)',kw:['grand total','total amount','total','সর্বমোট']},
   {key:'interest',  label:'Bank Interest',          kw:['bank interest','interest amount','interest','সুদ']},
   {key:'profit',    label:'Investment Profit',      kw:['investment profit','profit amount','profit','মুনাফা']},
   {key:'basic',     label:'Basic Salary',           kw:['basic salary','basic pay','basic','মূল বেতন']},
@@ -1688,7 +1688,9 @@ function autoMap(headers){
     mapping[field]=col; usedField[field]=1; usedCol[col]=1;
   }
   /* Exact OMC-style headers first: PF = employee (own), CPF = company/employer,
-     Total = source reference/check column only — never a contribution amount.
+     Total = uploaded Excel Total column: never a settlement-principal
+     contribution amount, but it IS the Investment Event base source
+     (cumulative Total through the investment month, Excel method).
      A lone "PF" column with no employer column stays a single PF amount
      (its meaning is chosen in Step 1), so PF is claimed as own only when an
      employer/CPF column is also present. */
@@ -1710,7 +1712,8 @@ function autoMap(headers){
       if(usedCol[ci]) return;
       var nh=normHeader(h);
       if(!nh) return;
-      /* a bare "Total" column is reference-only: no contribution field may claim it */
+      /* a bare "Total" column is the Excel Total (Investment Event base
+         source): no contribution field may claim it as PF/CPF principal */
       if(nh==='total'&&f.key!=='sourceTotal') return;
       var best=0;
       f.kw.forEach(function(k){
@@ -1727,7 +1730,7 @@ function autoMap(headers){
   pairs.sort(function(a,b){return b.score-a.score;});
   pairs.forEach(function(p){claim(p.field,p.col);});
   /* If own+employer are both mapped, a leftover single-PF mapping would
-     double-count: drop it (the source Total is already reference-only). */
+     double-count: drop it (the Excel Total is not PF/CPF principal). */
   if(mapping.empPF>=0&&mapping.employerPF>=0) mapping.singlePF=-1;
   return mapping;
 }
@@ -1792,8 +1795,10 @@ var S={
   netIncomeYears:[],        /* [{id,fundYearEnd,amount(=bank+inv+other),invProfit,bankInterest,otherIncome,expenses,profitCutoffMonth(1-12,default 6=June),note,demo}] */
   editingNetYearId:null,netYearSeq:0,
   investmentEvents:[],      /* [{id,investMonth:'YYYY-MM',investedAmount(optional),profitAmount,cutoffMonth:'YYYY-MM',note,demo}]
-                               repeated investments: each event's profit is allocated separately,
-                               proportionate to the balance standing at its cutoff month-end */
+                               repeated investments: each event's profit is allocated separately
+                               by the user's Excel method — Ratio = cumulative uploaded Excel
+                               "Total" column through the cutoff month (default: investment
+                               month itself, inclusive) / sum of all such bases */
   editingInvestEventId:null,investEventSeq:0,
   rule13ServiceClause:true, /* Rule 13-I CONFIRMED RULE (22 Dec 2026), fixed — not a setting:
                                service period (Join -> Settlement) of 2 years completed or more
@@ -1917,8 +1922,9 @@ function processSheet(rows,headerIdx,mapping,sheetName,empMap,stats){
       var intAmt=parseAmount(val(row,'interest'));
       var profAmt=parseAmount(val(row,'profit'));
       /* column sums over data rows (grand-total row excluded above) for
-         reconciliation against the file's own total row; the source Total
-         column is summed for audit only, never used as a contribution */
+         reconciliation against the file's own total row; the Excel Total
+         column is summed for audit and kept per row as the Investment
+         Event base source, never used as PF/CPF principal */
       if(empAmt!=null) stats.columnSums.own+=empAmt;
       if(emprAmt!=null) stats.columnSums.employer+=emprAmt;
       if(singleAmt!=null) stats.columnSums.single+=singleAmt;
@@ -2024,9 +2030,10 @@ function finalizeEmployee(emp,ctx){
   emp.employerTotal=round2(emp.entries.reduce(function(a,e){return a+e.employer;},0));
   emp.interestTotal=round2(emp.entries.reduce(function(a,e){return a+e.interest;},0));
   emp.profitTotal=round2(emp.entries.reduce(function(a,e){return a+e.profit;},0));
-  /* source Total column audit (reference only — never used in settlement):
-     rows where Total = own (PF) only while an employer (CPF) amount exists
-     mean the source excluded the employer share for that row */
+  /* Excel Total column audit (never settlement principal; it is the
+     Investment Event base source, taken as uploaded): rows where
+     Total = own (PF) only while an employer (CPF) amount exists mean
+     the source excluded the employer share for that row */
   emp.sourceTotalTotal=0; emp.cpfExcluded=0; emp.cpfExcludedRows=0;
   emp.sourceTotalOtherRows=0; emp.sourceTotalRows=0;
   emp.entries.forEach(function(e){
@@ -2507,16 +2514,25 @@ function profitCutoffLabel(endYear,cutoffMonth){
 function profitBaseBalance(emp,endYear,priorCredited,cutoffMonth){
   return balanceUpToMonth(emp,profitCutoffKey(endYear,cutoffMonth),priorCredited);
 }
-/* ---- Investment Events (repeated investments) ----
+/* ---- Investment Events (repeated investments) — Excel method ----
    Each event: invested in a month, a profit/interest amount to
    distribute, and a cutoff month (default: the investment month
    itself, inclusive — e.g. invested in June, cutoff June, so deposits
    up to and including June share that profit).
-   The profit is credited at the investment month-end and allocated
-   proportionate to each member's balance at the cutoff month-end
-   (opening + PF+CPF credited up to cutoff + interest/profit credited
-   on or before the cutoff). Cutoff may not be after the investment
-   month: deposits made after the investment cannot share its profit. */
+   Allocation follows the user's Profit_calculation.xlsx exactly:
+     B (base) = cumulative uploaded Excel "Total" column through the
+                cutoff/investment month inclusive
+     Ratio    = B / SUM(B over all employees with deposits by cutoff)
+     Profit   = pool * Ratio
+   (e.g. June 2026: pool 84,048, SUM(B) 4,887,526 over 515 employees;
+   ID 0000007 B 36,400 -> Ratio 0.7448% -> Profit 625.95, shown 626.)
+   The Total column is taken as uploaded — for some employees it holds
+   own PF only, for others PF+CPF; that is the user's stated rule.
+   Opening balance and prior credited interest/profit are NOT added to
+   an Investment Event base. Only when a row has no Total value does
+   that row fall back to PF+CPF. Cutoff may not be after the
+   investment month: deposits made after the investment cannot share
+   its profit, and employees with no deposits by the cutoff get none. */
 function validMonthKey(key){return /^\d{4}-(0[1-9]|1[0-2])$/.test(String(key||''));}
 function monthKeyEndISO(key){
   var mo=eventMonthObj(key);
@@ -2538,6 +2554,35 @@ function sortedInvestmentEvents(){
 }
 function investmentEventLabel(ev){
   return 'Investment '+monthKeyLabel(ev.investMonth)+' (cutoff '+monthKeyLabel(ev.cutoffMonth)+' পর্যন্ত)';
+}
+var INVESTMENT_EVENT_BASE_LABEL='বিনিয়োগের মাস পর্যন্ত Excel Total জমা';
+function investmentEventBaseLabel(cutoffMonth,investMonth,baseSource){
+  var label=(cutoffMonth&&investMonth&&cutoffMonth!==investMonth)
+    ?'cutoff মাস পর্যন্ত Excel Total জমা':INVESTMENT_EVENT_BASE_LABEL;
+  if(baseSource==='pfCpfFallback')
+    label+=' (Total column না থাকায় PF+CPF জমা)';
+  else if(baseSource==='mixed')
+    label+=' (Total না থাকা row-তে PF+CPF জমা)';
+  return label;
+}
+/* One employee's Investment Event base (Excel column B): cumulative
+   uploaded Total through the cutoff month inclusive; PF+CPF only for
+   rows where the Total value is absent. No opening balance, no prior
+   credited interest/profit. */
+function investmentEventBase(emp,cutoffMonth){
+  var base=0,usedSourceTotal=false,usedFallback=false,seen=false;
+  (emp.entries||[]).forEach(function(e){
+    if(!e.month||e.month.key>cutoffMonth) return;
+    seen=true;
+    if(e.sourceTotal!=null){base+=e.sourceTotal;usedSourceTotal=true;}
+    else{
+      var amt=(e.own||0)+(e.employer||0);
+      base+=amt;if(amt) usedFallback=true;
+    }
+  });
+  return {baseBalance:round2(Math.max(0,base)),
+    baseSource:!seen?'none'
+      :(usedSourceTotal?(usedFallback?'mixed':'excelTotal'):'pfCpfFallback')};
 }
 /* Largest-remainder allocation of a pool by weights; ties to paisa. */
 function allocateByWeights(amount,items){ /* items:[{key,weight}] */
@@ -2630,10 +2675,11 @@ function computeAllocations(){
          (compounding). Bank Interest (+Other) time-weighted on whole
          amount; fund-year Investment Profit proportionate to the
          balance at its cutoff month-end (default June = year-end,
-         Rule 13-V); each Investment Event's profit proportionate to
-         the balance at ITS cutoff month-end, credited at the
-         investment month-end. The default cutoff is the investment
-         month itself, so a June investment includes June contributions. --- */
+         Rule 13-V); each Investment Event's profit by the Excel
+         method (Ratio = cumulative uploaded Total through its cutoff
+         month / total of all bases), credited at the investment
+         month-end. The default cutoff is the investment month itself,
+         so a June investment includes June contributions. --- */
   var timeline=sortedNetYears().map(function(ny){
     return {kind:'fy',ny:ny,creditDate:ny.fundYearEnd+'-06-30',seq:0};
   }).concat(sortedInvestmentEvents().map(function(ev){
@@ -2650,12 +2696,16 @@ function computeAllocations(){
       if(!validMonthKey(ev.cutoffMonth)||ev.cutoffMonth>ev.investMonth)
         ev.cutoffMonth=ev.investMonth;
       ev.creditDate=item.creditDate;
-      var cutoffEnd=monthKeyEndISO(ev.cutoffMonth);
       var evBases=S.employees.map(function(e){
-        var prior=creditedSum(e,function(c){return c.date<=cutoffEnd;});
-        return {emp:e,priorCredited:prior,
-                baseBalance:Math.max(0,balanceUpToMonth(e,ev.cutoffMonth,prior))};
+        var b=investmentEventBase(e,ev.cutoffMonth);
+        return {emp:e,baseBalance:b.baseBalance,baseSource:b.baseSource};
       });
+      var eligibleBases=evBases.filter(function(b){return b.baseBalance>0;});
+      ev.baseSource=!eligibleBases.length?'excelTotal'
+        :(eligibleBases.every(function(b){return b.baseSource==='excelTotal';})?'excelTotal'
+        :(eligibleBases.every(function(b){return b.baseSource==='pfCpfFallback';})
+          ?'pfCpfFallback':'mixed'));
+      ev.baseLabel=investmentEventBaseLabel(ev.cutoffMonth,ev.investMonth,ev.baseSource);
       var evAlloc=allocateByWeights(ev.profitAmount,evBases.map(function(b){
         return {key:b.emp.key,weight:b.baseBalance};
       }));
@@ -2670,6 +2720,8 @@ function computeAllocations(){
           cutoffMonth:ev.cutoffMonth,creditDate:ev.creditDate,
           investedAmount:ev.investedAmount,profitPool:ev.profitAmount,
           baseBalance:b.baseBalance,totalBase:evAlloc.totalWeight,
+          baseSource:b.baseSource,
+          baseLabel:investmentEventBaseLabel(ev.cutoffMonth,ev.investMonth,b.baseSource),
           sharePct:evAlloc.totalWeight>0&&b.baseBalance>0
             ?b.baseBalance/evAlloc.totalWeight*100:0,
           profitAllocated:profitAllocated,profitRate:ev.profitRate,
@@ -2895,7 +2947,8 @@ function quickPoolState(kind){ /* legacy stub: pools are annual Net Income now *
 function profitRuleTests(){
   function mkEmp(entries,opening){
     return {entries:entries.map(function(x){
-      return {month:monthObj(x[0],x[1]),own:x[2],employer:x[3]||0};
+      return {month:monthObj(x[0],x[1]),own:x[2],employer:x[3]||0,
+        sourceTotal:(x.length>4?x[4]:null)};
     }),openingOwn:opening||0,openingEmployer:0,netIncomeRecs:[],equalRecs:[]};
   }
   var tests=[];
@@ -3033,27 +3086,65 @@ function profitRuleTests(){
       allocJun.allocatedTotal===3000&&allocMay.allocatedTotal===2000&&
       allocJun.unallocated===0&&allocMay.unallocated===0});
   /* 14) Two investment events, different cutoffs, allocated
-        independently; the first event's credit stands in the second
-        event's cutoff balance (compounding); totals tie to pools. */
-  var eEvA=mkEmp([[2026,5,5000,5000],[2026,6,5000,5000]]);          /* May+Jun */
-  var eEvB=mkEmp([[2026,5,5000,5000],[2026,10,5000,5000]]);         /* May+Oct */
-  var ev1BaseA=balanceUpToMonth(eEvA,'2026-06',0),ev1BaseB=balanceUpToMonth(eEvB,'2026-06',0);
-  var ev1=allocateByWeights(3000,[{key:'A',weight:ev1BaseA},{key:'B',weight:ev1BaseB}]);
-  var ev2BaseA=balanceUpToMonth(eEvA,'2026-11',ev1.byKey.A);
-  var ev2BaseB=balanceUpToMonth(eEvB,'2026-11',ev1.byKey.B);
+        independently by the Excel method: base = cumulative uploaded
+        Total through the cutoff month. The first event's profit is
+        NOT added to the second event's base (Total জমা only). */
+  var eEvA=mkEmp([[2026,5,5000,5000,10000],[2026,6,5000,5000,10000]]); /* May+Jun Total */
+  var eEvB=mkEmp([[2026,5,5000,5000,10000],[2026,10,5000,5000,10000]]); /* May+Oct Total */
+  var eEvLate=mkEmp([[2026,7,5000,5000,10000]]); /* starts after June cutoff */
+  var ev1BaseA=investmentEventBase(eEvA,'2026-06').baseBalance;
+  var ev1BaseB=investmentEventBase(eEvB,'2026-06').baseBalance;
+  var ev1BaseLate=investmentEventBase(eEvLate,'2026-06').baseBalance;
+  var ev1=allocateByWeights(3000,[{key:'A',weight:ev1BaseA},{key:'B',weight:ev1BaseB},
+    {key:'L',weight:ev1BaseLate}]);
+  var ev2BaseA=investmentEventBase(eEvA,'2026-11').baseBalance;
+  var ev2BaseB=investmentEventBase(eEvB,'2026-11').baseBalance;
   var ev2=allocateByWeights(4300,[{key:'A',weight:ev2BaseA},{key:'B',weight:ev2BaseB}]);
-  tests.push({name:'একাধিক Investment Event: আলাদা cutoff-এ আলাদা বণ্টন, মোট pool-এর সঙ্গে tie-out',
-    detail:'Event 1 (জুন ২০২৬-এ ইনভেস্ট, cutoff June): base A '+fmt(ev1BaseA)+' (জুনের জমাসহ), B '+fmt(ev1BaseB)+
-      ' — pool ৳3,000 → A '+fmt(ev1.byKey.A)+', B '+fmt(ev1.byKey.B)+'। '+
+  /* Total column absent -> PF+CPF fallback for that row */
+  var eEvNoTotal=mkEmp([[2026,6,4000,4000]]);
+  var evFallback=investmentEventBase(eEvNoTotal,'2026-06');
+  tests.push({name:'একাধিক Investment Event (Excel নিয়ম): আলাদা cutoff-এ আলাদা বণ্টন, মোট pool-এর সঙ্গে tie-out',
+    detail:'Base = '+INVESTMENT_EVENT_BASE_LABEL+' (cutoff default বিনিয়োগের মাসটাই)। '+
+      'Event 1 (জুন ২০২৬-এ ইনভেস্ট, cutoff June): base A '+fmt(ev1BaseA)+' (জুনের Total জমাসহ), B '+fmt(ev1BaseB)+
+      ', জুনের পরে শুরু করা কর্মীর base '+fmt(ev1BaseLate)+' (এই event-এ বাদ) — pool ৳3,000 → A '+fmt(ev1.byKey.A)+', B '+fmt(ev1.byKey.B)+'। '+
       'Event 2 (ডিসেম্বর ২০২৬-এ ইনভেস্ট, হাতে বেছে নেওয়া cutoff November): base A '+fmt(ev2BaseA)+
-      ' (জমা ৳20,000 + Event 1-এর ভাগ '+fmt(ev1.byKey.A)+'), B '+fmt(ev2BaseB)+
-      ' (May+October জমা ৳20,000 + Event 1-এর ভাগ '+fmt(ev1.byKey.B)+') — pool ৳4,300 → A '+fmt(ev2.byKey.A)+', B '+fmt(ev2.byKey.B)+'। '+
-      'দুই event মিলিয়ে A '+fmt(round2(ev1.byKey.A+ev2.byKey.A))+', B '+fmt(round2(ev1.byKey.B+ev2.byKey.B))+
-      '; allocated মোট '+fmt(round2(ev1.allocatedTotal+ev2.allocatedTotal))+' = দুই pool-এর যোগফল ৳7,300',
-    pass:ev1BaseA===20000&&ev1BaseB===10000&&ev1.byKey.A===2000&&ev1.byKey.B===1000&&
-      ev2BaseA===22000&&ev2BaseB===21000&&ev2.byKey.A===2200&&ev2.byKey.B===2100&&
+      ', B '+fmt(ev2BaseB)+' — Event 1-এর মুনাফা base-এ যোগ হয়নি, শুধু Excel Total জমা — pool ৳4,300 → A '+fmt(ev2.byKey.A)+', B '+fmt(ev2.byKey.B)+'। '+
+      'Total column না থাকলে ওই row-তে PF+CPF জমা fallback (base '+fmt(evFallback.baseBalance)+')। '+
+      'দুই event-এর allocated মোট '+fmt(round2(ev1.allocatedTotal+ev2.allocatedTotal))+' = দুই pool-এর যোগফল ৳7,300',
+    pass:ev1BaseA===20000&&ev1BaseB===10000&&ev1BaseLate===0&&
+      ev1.byKey.A===2000&&ev1.byKey.B===1000&&!ev1.byKey.L&&
+      ev2BaseA===20000&&ev2BaseB===20000&&ev2.byKey.A===2150&&ev2.byKey.B===2150&&
+      evFallback.baseBalance===8000&&evFallback.baseSource==='pfCpfFallback'&&
       ev1.allocatedTotal===3000&&ev2.allocatedTotal===4300&&
       ev1.unallocated===0&&ev2.unallocated===0});
+  /* 15) User's Profit_calculation.xlsx, matched exactly: June 2026
+        investment, pool 84,048, 515 employees, SUM(B)=4,887,526 where
+        B = cumulative Excel Total through June 2026. Example
+        ID 0000007: B 36,400 -> Ratio 0.7448% -> Profit 625.95 (626). */
+  var eExcel=mkEmp([[2026,5,10000,10000,20000],[2026,6,8200,8200,16400],
+    [2026,7,50000,50000,99999]],77777); /* July + opening must stay out */
+  var excelBase=investmentEventBase(eExcel,'2026-06');
+  var excelBases=[excelBase.baseBalance],excelRest=4887526-excelBase.baseBalance;
+  for(var xi=0;xi<514;xi++){
+    var xv=Math.floor(excelRest/(514-xi));
+    excelBases.push(xv);excelRest-=xv;
+  }
+  var excelAlloc=allocateByWeights(84048,excelBases.map(function(v,i){
+    return {key:'e'+i,weight:v};
+  }));
+  var excelRatio=excelBase.baseBalance/excelAlloc.totalWeight*100;
+  tests.push({name:'Excel-এর হিসাবের সঙ্গে হুবহু মিল (Profit_calculation.xlsx): জুন ২০২৬, pool ৳84,048',
+    detail:'Base = '+INVESTMENT_EVENT_BASE_LABEL+'; Ratio = base ÷ সবার মোট base; Profit = pool × Ratio। '+
+      'যোগ্য '+excelBases.filter(function(v){return v>0;}).length+' জন, মোট base '+fmt(excelAlloc.totalWeight)+
+      ' (Excel-এর SUM(B) ৳48,87,526)। উদাহরণ ID 0000007: base '+fmt(excelBase.baseBalance)+
+      ' → Ratio '+excelRatio.toFixed(4)+'% → Profit '+fmtPlain(excelAlloc.byKey.e0)+
+      ' (দেখানো হয় '+fmt(excelAlloc.byKey.e0)+')। July-এর জমা ও opening balance base-এ আসেনি। '+
+      'Allocated মোট '+fmt(excelAlloc.allocatedTotal)+' = pool ৳84,048 (unallocated '+fmt(excelAlloc.unallocated)+')',
+    pass:excelBase.baseBalance===36400&&excelBase.baseSource==='excelTotal'&&
+      excelBases.length===515&&excelAlloc.totalWeight===4887526&&
+      excelRatio.toFixed(4)==='0.7448'&&excelAlloc.byKey.e0===625.95&&
+      fmt(excelAlloc.byKey.e0)==='৳ 626'&&
+      excelAlloc.allocatedTotal===84048&&excelAlloc.unallocated===0});
   return tests;
 }
 function renderProfitTests(){
@@ -3420,7 +3511,7 @@ function cancelEditNetYear(){
 function renderInvestmentEventList(){
   var box=$('ieListBox'); if(!box) return;
   if(!S.investmentEvents.length){
-    box.innerHTML='<div class="empty">এখনো কোনো Investment Event বসানো হয়নি — বিনিয়োগ হলে উপরে বিনিয়োগের মাস, বণ্টনযোগ্য মুনাফা/সুদ বসিয়ে যোগ করুন (cutoff default বিনিয়োগের মাসটাই, ওই মাসের জমাসহ)। বারবার বিনিয়োগ হলে প্রতিটির জন্য আলাদা event যোগ করুন।</div>';
+    box.innerHTML='<div class="empty">এখনো কোনো Investment Event বসানো হয়নি — বিনিয়োগ হলে উপরে বিনিয়োগের মাস, বণ্টনযোগ্য মুনাফা/সুদ বসিয়ে যোগ করুন (cutoff default বিনিয়োগের মাসটাই, ওই মাসের জমাসহ; base = বিনিয়োগের মাস পর্যন্ত Excel Total জমা, Ratio অনুযায়ী ভাগ)। বারবার বিনিয়োগ হলে প্রতিটির জন্য আলাদা event যোগ করুন।</div>';
     return;
   }
   var rows=sortedInvestmentEvents().map(function(ev){
@@ -3429,8 +3520,8 @@ function renderInvestmentEventList(){
       (ev.demo?'<br><span class="muted small">ডেমো — কাল্পনিক অঙ্ক</span>':'')+'</td>'+
       '<td data-label="বিনিয়োগের অঙ্ক" class="r num">'+(ev.investedAmount?fmt(ev.investedAmount):'—')+'</td>'+
       '<td data-label="মুনাফা pool" class="r num"><strong>'+fmt(ev.profitAmount||0)+'</strong>'+
-      '<br><span class="muted small">'+esc(monthKeyLabel(ev.cutoffMonth))+' পর্যন্ত balance-এর অনুপাতে · মোট balance '+fmt(ev.totalBase||0)+' · যোগ্য '+(ev.eligibleCount||0)+' জন</span>'+
-      '<br><span class="muted small">profit rate <strong>'+((ev.profitRate||0)*100).toFixed(4)+'%</strong> of cutoff balance · credit '+fmtDate(ev.creditDate)+'</span>'+
+      '<br><span class="muted small">base = '+esc(ev.baseLabel||investmentEventBaseLabel(ev.cutoffMonth,ev.investMonth,ev.baseSource))+' · মোট base '+fmt(ev.totalBase||0)+' · যোগ্য '+(ev.eligibleCount||0)+' জন</span>'+
+      '<br><span class="muted small">Ratio = নিজের base ÷ মোট base · Profit = pool × Ratio · profit rate <strong>'+((ev.profitRate||0)*100).toFixed(4)+'%</strong> of base · credit '+fmtDate(ev.creditDate)+'</span>'+
       ((ev.profitAmount||0)<0?'<br><span class="diff-bad small">ক্ষতি — loss allocation (Rule 18)</span>':'')+'</td>'+
       '<td data-label="Allocated" class="r num">'+fmt(ev.allocatedTotal||0)+
       (Math.abs(ev.unallocated||0)<0.005?' <span class="diff-ok small">✓ pool-এর সঙ্গে মিলেছে</span>'
@@ -3441,7 +3532,7 @@ function renderInvestmentEventList(){
   var totalPool=round2(S.investmentEvents.reduce(function(a,x){return a+(x.profitAmount||0);},0));
   var totalAlloc=round2(S.investmentEvents.reduce(function(a,x){return a+(x.allocatedTotal||0);},0));
   box.innerHTML='<div class="table-wrap"><table class="data register"><thead><tr>'+
-    '<th>Investment Event (cutoff পর্যন্ত জমা)</th><th class="r">বিনিয়োগের অঙ্ক</th>'+
+    '<th>Investment Event (base = বিনিয়োগের মাস পর্যন্ত Excel Total জমা)</th><th class="r">বিনিয়োগের অঙ্ক</th>'+
     '<th class="r">বণ্টনযোগ্য মুনাফা/সুদ pool</th><th class="r">Allocated মোট (tie-out)</th><th>Action</th></tr></thead>'+
     '<tbody>'+rows+'</tbody>'+
     '<tfoot><tr><td data-label="মোট"><strong>সব Investment Event মোট ('+S.investmentEvents.length+'টি)</strong></td><td></td>'+
@@ -3449,7 +3540,7 @@ function renderInvestmentEventList(){
     '<td data-label="Allocated" class="r num"><strong>'+fmt(totalAlloc)+'</strong>'+
     (Math.abs(totalPool-totalAlloc)<0.005?' <span class="diff-ok small">✓</span>'
       :' <span class="diff-bad small">unallocated '+fmt(round2(totalPool-totalAlloc))+'</span>')+'</td><td></td></tr></tfoot></table></div>'+
-    '<p class="small muted" style="margin:8px 0 0">প্রতিটি event আলাদাভাবে ভাগ হয়: ভাগ = pool × cutoff মাস পর্যন্ত নিজের balance ÷ সবার মোট cutoff balance। cutoff default বিনিয়োগের মাসটাই (জুনে ইনভেস্ট → cutoff June, জুনের জমাসহ); cutoff-এর পরের জমা ওই event-এ আসে না। বিস্তারিত Register page-এ।</p>';
+    '<p class="small muted" style="margin:8px 0 0">প্রতিটি event আলাদাভাবে Excel-এর নিয়মে ভাগ হয়: base = বিনিয়োগের মাস পর্যন্ত Excel Total জমা, Ratio = নিজের base ÷ সবার মোট base, Profit = pool × Ratio। cutoff default বিনিয়োগের মাসটাই (জুনে ইনভেস্ট → cutoff June, জুনের জমাসহ); cutoff-এর পরের জমা ওই event-এ আসে না, opening/আগের সুদ-মুনাফাও base-এ আসে না। বিস্তারিত Register page-এ।</p>';
   box.querySelectorAll('[data-ie-edit]').forEach(function(btn){
     btn.addEventListener('click',function(){startEditInvestEvent(+btn.getAttribute('data-ie-edit'));});
   });
@@ -3571,8 +3662,8 @@ function renderQuick(){
     var tieEv=Math.abs(ev.unallocated||0)<0.005;
     return '<tr><td><strong>'+esc(investmentEventLabel(ev))+'</strong>'+
       (ev.investedAmount?' — বিনিয়োগ '+fmt(ev.investedAmount):'')+
-      ' · মুনাফা pool '+fmt(ev.profitAmount||0)+' ('+esc(monthKeyLabel(ev.cutoffMonth))+
-      ' পর্যন্ত balance-এর অনুপাতে · মোট balance '+fmt(ev.totalBase||0)+' · যোগ্য '+(ev.eligibleCount||0)+' জন · credit '+fmtDate(ev.creditDate)+')'+
+      ' · মুনাফা pool '+fmt(ev.profitAmount||0)+' (base = '+esc(ev.baseLabel||investmentEventBaseLabel(ev.cutoffMonth,ev.investMonth,ev.baseSource))+
+      ' · মোট base '+fmt(ev.totalBase||0)+' · যোগ্য '+(ev.eligibleCount||0)+' জন · Ratio অনুযায়ী ভাগ · credit '+fmtDate(ev.creditDate)+')'+
       (tieEv?' · <span class="diff-ok">allocated মোট pool-এর সঙ্গে পয়সায় মিলেছে ✓</span>'
             :' · <span class="diff-bad">unallocated '+fmt(ev.unallocated)+'</span>')+
       '</td><td class="num">'+fmt(ev.allocatedTotal||0)+' / '+fmt(ev.profitAmount||0)+'</td></tr>';
@@ -3660,17 +3751,18 @@ function netIncomeBreakdownHTML(emp,ov,calc){
         (r.note?'<br><span class="muted small">'+esc(r.note)+'</span>':'')+
         (creditedEv?'':'<br><span class="muted small">Settlement-এর পরে credit — ধরা হয়নি</span>')+'</td>'+
         '<td data-label="Cutoff মাস">'+esc(monthKeyLabel(r.cutoffMonth))+' পর্যন্ত</td>'+
-        '<td data-label="Cutoff balance" class="r num">'+fmt(r.baseBalance)+'</td>'+
-        '<td data-label="Share" class="r num">'+r.sharePct.toFixed(4)+'%</td>'+
+        '<td data-label="বিনিয়োগের মাস পর্যন্ত Excel Total জমা" class="r num">'+fmt(r.baseBalance)+
+        '<br><span class="muted small">মোট base '+fmt(r.totalBase)+'</span></td>'+
+        '<td data-label="Ratio" class="r num">'+r.sharePct.toFixed(4)+'%</td>'+
         '<td data-label="মুনাফার ভাগ" class="r num"><strong>'+fmt(r.profitAllocated)+'</strong></td></tr>';
     }).join('');
     html+='<h3 style="margin:16px 0 4px;font-size:.98rem">Investment Events — প্রতিটি বিনিয়োগের আলাদা ভাগ</h3>'+
       '<div class="table-wrap"><table class="data register"><thead><tr><th>বিনিয়োগের মাস</th><th>Cutoff মাস</th>'+
-      '<th class="r">Cutoff পর্যন্ত balance</th><th class="r">Share</th><th class="r">মুনাফা/সুদের ভাগ</th></tr></thead>'+
+      '<th class="r">বিনিয়োগের মাস পর্যন্ত Excel Total জমা (base)</th><th class="r">Ratio</th><th class="r">মুনাফা/সুদের ভাগ</th></tr></thead>'+
       '<tbody>'+irows+'</tbody>'+
       '<tfoot><tr><td data-label="মোট" colspan="4"><strong>Settlement পর্যন্ত credit হওয়া Investment Event মোট</strong></td>'+
       '<td data-label="মুনাফার ভাগ" class="r num"><strong>'+fmt(parts.investmentEventProfit||0)+'</strong></td></tr></tfoot></table></div>'+
-      '<p class="small muted" style="margin:8px 0 0">প্রতিটি event-এর ভাগ = pool × cutoff মাস পর্যন্ত নিজের balance ÷ সবার মোট cutoff balance। cutoff default বিনিয়োগের মাসটাই — জুনে ইনভেস্টে cutoff June, জুনের জমাসহ হিসাব হয়। Fund year ও Investment Event মিলিয়ে মোট Investment Profit: <strong>'+fmt(parts.investmentProfit)+'</strong> — Slip-এর Interest মোটে এই পুরো অঙ্কই ধরা হয়।</p>';
+      '<p class="small muted" style="margin:8px 0 0">প্রতিটি event Excel-এর নিয়মে ভাগ হয়: base = বিনিয়োগের মাস পর্যন্ত Excel Total জমা, Ratio = নিজের base ÷ সবার মোট base, Profit = pool × Ratio। cutoff default বিনিয়োগের মাসটাই — জুনে ইনভেস্টে cutoff June, জুনের জমাসহ হিসাব হয়; opening/আগের সুদ-মুনাফা base-এ নয়। Fund year ও Investment Event মিলিয়ে মোট Investment Profit: <strong>'+fmt(parts.investmentProfit)+'</strong> — Slip-এর Interest মোটে এই পুরো অঙ্কই ধরা হয়।</p>';
   }
   if((emp.equalRecs||[]).length){
     var erows=emp.equalRecs.map(function(r){
@@ -4084,7 +4176,7 @@ function renderMapping(){
     notes.push('<strong>'+esc(headerLabel(S.headers,S.mapping.empPF))+'</strong> = Employee (own) contribution এবং <strong>'+
       esc(headerLabel(S.headers,S.mapping.employerPF))+'</strong> = Employer (company) contribution হিসেবে ধরা হয়েছে।');
   if(S.mapping.sourceTotal>=0)
-    notes.push('<strong>'+esc(headerLabel(S.headers,S.mapping.sourceTotal))+'</strong> column-টি শুধু reference/check হিসেবে ধরা হয়েছে — settlement-এর অঙ্ক এখান থেকে নেওয়া হয় না; PF ও CPF থেকে Rule 13 অনুযায়ী নতুন করে হিসাব করা হয়। বিস্তারিত audit Register ও Rules page-এ দেখুন।');
+    notes.push('<strong>'+esc(headerLabel(S.headers,S.mapping.sourceTotal))+'</strong> column-টি settlement-এর PF/CPF principal হিসেবে ধরা হয়নি — সেটি PF ও CPF থেকে Rule 13 অনুযায়ী হিসাব হয়। তবে <strong>Investment Event-এর মুনাফা ভাগের base এই Total column-এরই cumulative জমা</strong> (বিনিয়োগের মাস পর্যন্ত Excel Total জমা → Ratio → Profit, Excel-এর নিয়ম)। বিস্তারিত audit Register ও Rules page-এ দেখুন।');
   if(S.mapping.membership>=0)
     notes.push('<strong>'+esc(headerLabel(S.headers,S.mapping.membership))+'</strong> column-টি শুধু reference হিসেবে রাখা হয়েছে — PF Membership শুরু default হিসেবে প্রথম PF কর্তনের মাসের ১ তারিখ ধরা হয়; অন্য তারিখ হলে ID Settlement page-এ হাতে বসান।');
   if(S.mapping.id<0&&S.mapping.name<0)
@@ -4183,8 +4275,9 @@ function renderInvestRegister(){
       html+='<p class="small" style="margin:12px 0 8px"><strong>'+esc(investmentEventLabel(ev))+'</strong>'+
         (ev.investedAmount?' · বিনিয়োগ '+fmt(ev.investedAmount):'')+
         (ev.note?' · '+esc(ev.note):'')+
-        '<br>মুনাফা pool '+fmt(ev.profitAmount||0)+' · '+esc(monthKeyLabel(ev.cutoffMonth))+
-        ' পর্যন্ত balance-এর অনুপাতে · মোট balance '+fmt(ev.totalBase||0)+
+        '<br>মুনাফা pool '+fmt(ev.profitAmount||0)+' · base = '+esc(ev.baseLabel||investmentEventBaseLabel(ev.cutoffMonth,ev.investMonth,ev.baseSource))+
+        ' · মোট base '+fmt(ev.totalBase||0)+
+        ' · Ratio = নিজের base ÷ মোট base · Profit = pool × Ratio'+
         ' · profit rate <strong>'+((ev.profitRate||0)*100).toFixed(4)+'%</strong> · যোগ্য '+(ev.eligibleCount||0)+
         ' জন · credit '+fmtDate(ev.creditDate)+' · allocated '+fmt(ev.allocatedTotal||0)+
         (Math.abs(ev.unallocated||0)<0.005?' <span class="diff-ok">✓ pool-এর সঙ্গে পয়সায় মিলেছে</span>'
@@ -4194,15 +4287,15 @@ function renderInvestRegister(){
         if(!r) return '';
         return '<tr><td data-label="কর্মী"><strong>'+esc(e.name||'—')+'</strong>'+
           (e.id?'<br><span class="muted small">ID: '+esc(e.id)+'</span>':'')+'</td>'+
-          '<td data-label="Cutoff balance" class="r num">'+fmt(r.baseBalance)+'</td>'+
-          '<td data-label="Share" class="r num">'+r.sharePct.toFixed(4)+'%</td>'+
+          '<td data-label="বিনিয়োগের মাস পর্যন্ত Excel Total জমা" class="r num">'+fmt(r.baseBalance)+'</td>'+
+          '<td data-label="Ratio" class="r num">'+r.sharePct.toFixed(4)+'%</td>'+
           '<td data-label="মুনাফার ভাগ" class="r num"><strong>'+fmt(r.profitAllocated)+'</strong></td></tr>';
       }).join('');
       html+='<div class="table-wrap"><table class="data register"><thead><tr><th>কর্মী</th>'+
-        '<th class="r">Cutoff balance ('+esc(monthKeyLabel(ev.cutoffMonth))+' পর্যন্ত)</th>'+
-        '<th class="r">Share</th><th class="r">মুনাফা/সুদের ভাগ</th></tr></thead><tbody>'+irows+'</tbody>'+
-        '<tfoot><tr><td data-label="মোট"><strong>মোট ('+S.employees.length+' জন)</strong></td>'+
-        '<td data-label="মোট cutoff balance" class="r num"><strong>'+fmt(ev.totalBase||0)+'</strong></td><td></td>'+
+        '<th class="r">বিনিয়োগের মাস পর্যন্ত Excel Total জমা (base, '+esc(monthKeyLabel(ev.cutoffMonth))+' পর্যন্ত)</th>'+
+        '<th class="r">Ratio</th><th class="r">মুনাফা/সুদের ভাগ (Profit)</th></tr></thead><tbody>'+irows+'</tbody>'+
+        '<tfoot><tr><td data-label="মোট"><strong>মোট (যোগ্য '+(ev.eligibleCount||0)+' জন)</strong></td>'+
+        '<td data-label="মোট base" class="r num"><strong>'+fmt(ev.totalBase||0)+'</strong></td><td></td>'+
         '<td data-label="মুনাফার ভাগ" class="r num"><strong>'+fmt(ev.allocatedTotal||0)+'</strong></td></tr></tfoot></table></div>';
     });
   }
@@ -4274,14 +4367,14 @@ function renderAuditPanel(){
     ['CPF মোট (Employer / company contribution)',fmt(a.cpfTotal)]
   ];
   if(a.hasSourceTotal){
-    rows.push(['Source Total column-এর যোগফল (শুধু reference)',fmt(a.sourceTotalSum)]);
-    rows.push(['পার্থক্য (PF + CPF − Source Total)',
+    rows.push(['Excel Total column-এর যোগফল (Investment Event-এর base-এর উৎস)',fmt(a.sourceTotalSum)]);
+    rows.push(['পার্থক্য (PF + CPF − Excel Total)',
       '<span class="'+(Math.abs(a.diffPfCpfMinusSource)<0.005?'diff-ok':'diff-bad')+'">'+
       fmt(a.diffPfCpfMinusSource)+'</span>']);
-    rows.push(['যেসব কর্মীর Source Total-এ CPF বাদ আছে',String(a.employeesExcludingCpf)+' জন']);
+    rows.push(['যেসব কর্মীর Excel Total-এ CPF বাদ আছে (Investment Event base-এও শুধু PF থাকবে)',String(a.employeesExcludingCpf)+' জন']);
     rows.push(['বাদ পড়া CPF-এর মোট অঙ্ক',fmt(a.cpfExcluded)]);
     if(a.sourceTotalOtherRows)
-      rows.push(['Source Total PF+CPF বা শুধু PF — কোনোটার সঙ্গেই মেলে না এমন row',String(a.sourceTotalOtherRows)+'টি']);
+      rows.push(['Excel Total PF+CPF বা শুধু PF — কোনোটার সঙ্গেই মেলে না এমন row',String(a.sourceTotalOtherRows)+'টি']);
   }
   if(a.grandTotalRows){
     rows.push(['File-এর grand-total row (কর্মী থেকে বাদ, reconciliation-এর জন্য রাখা)',String(a.grandTotalRows)+'টি']);
@@ -4295,14 +4388,14 @@ function renderAuditPanel(){
   }
   var warn='';
   if(a.hasSourceTotal&&a.employeesExcludingCpf>0){
-    warn='<p class="audit-warn">সতর্কতা: Source Total column-টি eligibility অনুযায়ী filter করা বলে মনে হচ্ছে — '+
+    warn='<p class="audit-warn">সতর্কতা: Excel Total column-টি eligibility অনুযায়ী filter করা বলে মনে হচ্ছে — '+
       a.employeesExcludingCpf+' জন কর্মীর ক্ষেত্রে Total-এ শুধু PF (own) আছে, CPF (employer) বাদ ('+fmt(a.cpfExcluded)+')। '+
       'কিন্তু নিশ্চিত নিয়ম (22 Dec 2026) অনুযায়ী Membership <strong>&gt;1 বছর</strong> (Rule 13-II) <strong>অথবা Service Period ≥2 বছর</strong> (Rule 13-I) — যেকোনো একটি হলেই employer contribution পাওয়ার কথা। অর্থাৎ Membership ১ বছরের কম হলেও service ২ বছর পূর্ণ/বেশি এমন কর্মীরাও এখন CPF পাবেন, তাই source Total তাঁদের ক্ষেত্রেও Rule 13 settlement-এর চেয়ে কম দেখাতে পারে। '+
-      'এজন্য settlement Total column থেকে copy না করে PF ও CPF থেকে Membership Time ও Service Period দুটো দিয়েই নতুন করে হিসাব করা হয়েছে।</p>';
+      'এজন্য settlement-এর PF/CPF principal Total column থেকে copy না করে PF ও CPF থেকে Membership Time ও Service Period দুটো দিয়েই নতুন করে হিসাব করা হয়েছে। তবে Investment Event-এর মুনাফা ভাগে আপনার Excel-এর নিয়ম অনুযায়ী এই Total column-এর cumulative জমাই base হবে (বিনিয়োগের মাস পর্যন্ত Excel Total জমা → Ratio → Profit) — যাঁর Total-এ শুধু PF আছে, তাঁর base শুধু PF-ই থাকবে।</p>';
   }else if(a.hasSourceTotal){
-    warn='<p class="audit-warn">Source Total column PF + CPF-এর সঙ্গে মিলেছে। তবু settlement Total থেকে না নিয়ে PF ও CPF থেকে Rule 13 অনুযায়ী হিসাব করা হয়েছে, যাতে Membership ≤1 বছর ও service &lt;2 বছর হলে employer অংশ ঠিকমতো বাদ যায়, আর service ≥2 বছর হলে CPFসহ পুরো টাকা আসে।</p>';
+    warn='<p class="audit-warn">Excel Total column PF + CPF-এর সঙ্গে মিলেছে। তবু settlement-এর PF/CPF principal Total থেকে না নিয়ে PF ও CPF থেকে Rule 13 অনুযায়ী হিসাব করা হয়েছে, যাতে Membership ≤1 বছর ও service &lt;2 বছর হলে employer অংশ ঠিকমতো বাদ যায়, আর service ≥2 বছর হলে CPFসহ পুরো টাকা আসে। Investment Event-এর মুনাফা ভাগে এই Total-এর cumulative জমাই base (বিনিয়োগের মাস পর্যন্ত Excel Total জমা → Ratio → Profit)।</p>';
   }
-  box.innerHTML='<div class="audit-panel"><strong>Data-quality / Audit — Source Total column যাচাই</strong>'+
+  box.innerHTML='<div class="audit-panel"><strong>Data-quality / Audit — Excel Total column যাচাই (Investment Event base-এর উৎস)</strong>'+
     '<table>'+rows.map(function(r){
       return '<tr><td>'+esc(r[0])+'</td><td class="num">'+r[1]+'</td></tr>';
     }).join('')+'</table>'+warn+'</div>'+fullRulesAuditHTML();
@@ -4316,7 +4409,7 @@ function renderSummary(){
     {l:'PF — নিজের contribution (মোট)',v:fmt(sumEmployees(function(e){return e.ownTotal;})),s:'Employee ৭% (file-এর অঙ্ক; opening balance বাদে)'},
     {l:'CPF — Employer contribution (মোট)',v:fmt(sumEmployees(function(e){return e.employerTotal;})),s:'Employer ৭% (file-এর অঙ্ক; opening balance বাদে)'},
     {l:'Bank Interest (মোট জমা, whole amount)',v:fmt(sumEmployees(function(e){return e.bankInterestTotal||0;})),s:S.netIncomeYears.length?S.netIncomeYears.length+'টি fund year থেকে PF+CPF-এর ওপর time-weighted বণ্টন'+(sumEmployees(function(e){return e.interestTotal;})?' · file-এর interest আরও '+fmt(sumEmployees(function(e){return e.interestTotal;})):''):'Setup page-এ fund year বসানো হয়নি'},
-    {l:'Investment Profit (মোট জমা, Rule 13-V)',v:fmt(sumEmployees(function(e){return e.investmentProfitTotal||0;})),s:(S.netIncomeYears.length||S.investmentEvents.length)?'সব সদস্যের, tenure নির্বিশেষে — cutoff মাস পর্যন্ত balance-এর অনুপাতে'+(S.investmentEvents.length?' · '+S.investmentEvents.length+'টি Investment Eventসহ':''):'Setup page-এ fund year/Investment Event বসানো হয়নি'},
+    {l:'Investment Profit (মোট জমা, Rule 13-V)',v:fmt(sumEmployees(function(e){return e.investmentProfitTotal||0;})),s:(S.netIncomeYears.length||S.investmentEvents.length)?'সব সদস্যের, tenure নির্বিশেষে — fund year-এ cutoff balance-এর অনুপাতে, Investment Event-এ বিনিয়োগের মাস পর্যন্ত Excel Total জমার Ratio অনুযায়ী'+(S.investmentEvents.length?' · '+S.investmentEvents.length+'টি Investment Eventসহ':''):'Setup page-এ fund year/Investment Event বসানো হয়নি'},
     {l:'সমান বণ্টনের ভাগ (মোট)',v:fmt(sumEmployees(function(e){return e.equalShareTotal||0;})),s:S.equalEvents.length?S.equalEvents.length+'টি সমান বণ্টন থেকে মাথাপিছু ভাগ':'কোনো সমান বণ্টন বসানো হয়নি'},
     {l:'Default payable (মোট, round করা)',v:fmtTaka(sumEmployees(function(e){return e.defaultIsBalance?0:e.defaultPayable;})),
      s:'Rule 13 অনুযায়ী final settlement (separation/মৃত্যু), প্রত্যেকের নিজের Settlement Date ধরে, Bank Interest, Investment Profit ও সমান বণ্টনের ভাগসহ; প্রত্যেকের মোট payable nearest টাকায় round করা'+
@@ -4331,7 +4424,7 @@ function renderSummary(){
   }).join('');
   var diff=round2(st.fileTotal-st.allocatedTotal);
   var rows=[
-    ['File-এর মোট contribution amount (PF + CPF + interest/profit; source Total column বাদে)',fmt(st.fileTotal)],
+    ['File-এর মোট contribution amount (PF + CPF + interest/profit; Excel Total column বাদে)',fmt(st.fileTotal)],
     ['কর্মীদের মধ্যে allocated amount',fmt(st.allocatedTotal)],
     ['পার্থক্য (reconciliation difference)',
       '<span class="'+(Math.abs(diff)<0.005?'diff-ok':'diff-bad')+'">'+fmt(diff)+
@@ -4527,13 +4620,13 @@ function renderEmployees(){
         (e.openingOwn?'<br><span class="muted small">+ opening '+fmt(e.openingOwn)+'</span>':'')+'</td>'+
       '<td data-label="CPF (Employer)" class="r num">'+fmt(e.employerTotal)+
         (e.openingEmployer?'<br><span class="muted small">+ opening '+fmt(e.openingEmployer)+'</span>':'')+
-        (e.cpfExcludedRows?'<br><span class="muted small">source Total-এ CPF বাদ: '+fmt(e.cpfExcluded)+'</span>':'')+'</td>'+
+        (e.cpfExcludedRows?'<br><span class="muted small">Excel Total-এ CPF বাদ: '+fmt(e.cpfExcluded)+'</span>':'')+'</td>'+
       '<td data-label="Bank Interest (whole amount)" class="r num">'+fmt(e.bankInterestTotal||0)+
         ((e.netIncomeRecs||[]).length?'<br><span class="muted small">'+e.netIncomeRecs.map(function(r){return '30 Jun '+r.fundYearEnd+': '+fmt(r.bankAllocated);}).join('<br>')+'</span>':'')+
         (e.interestTotal?'<br><span class="muted small">file/manual: '+fmt(e.interestTotal)+'</span>':'')+'</td>'+
       '<td data-label="Investment Profit (13-V)" class="r num">'+fmt(e.investmentProfitTotal||0)+
         ((e.netIncomeRecs||[]).length?'<br><span class="muted small">'+e.netIncomeRecs.map(function(r){return '30 Jun '+r.fundYearEnd+' (cutoff '+(r.profitCutoffLabel||'Jun পর্যন্ত')+'): '+fmt(r.profitAllocated);}).join('<br>')+'</span>':'')+
-        ((e.investmentEventRecs||[]).length?'<br><span class="muted small">'+e.investmentEventRecs.map(function(r){return 'Event '+monthKeyLabel(r.investMonth)+' (cutoff '+monthKeyLabel(r.cutoffMonth)+' পর্যন্ত): '+fmt(r.profitAllocated);}).join('<br>')+'</span>':'')+'</td>'+
+        ((e.investmentEventRecs||[]).length?'<br><span class="muted small">'+e.investmentEventRecs.map(function(r){return 'Event '+monthKeyLabel(r.investMonth)+' (base '+fmt(r.baseBalance)+' ÷ মোট '+fmt(r.totalBase)+' · Ratio '+r.sharePct.toFixed(4)+'%): '+fmt(r.profitAllocated);}).join('<br>')+'</span>':'')+'</td>'+
       '<td data-label="সমান বণ্টনের ভাগ" class="r num">'+fmt(e.equalShareTotal||0)+
         (e.profitTotal?'<br><span class="muted small">file-এর profit (reference): '+fmt(e.profitTotal)+'</span>':'')+'</td>'+
       '<td data-label="Settlement-এর কারণ">'+esc(REASON_LABEL[e.defaultReason||'separation'])+
@@ -4687,7 +4780,7 @@ function detailWarnings(emp,ov,calc){
   if(!S.isDemo&&S.fileEarliestMonth&&!(ov.openingOwn||ov.openingEmployer))
     w.push('এই ফাইলে '+S.fileEarliestMonth.label+' থেকে তথ্য আছে এবং opening balance বসানো হয়নি — এর আগের PF থাকলে Own/Employer opening balance বসিয়ে দিন, নইলে settlement শুধু এই ফাইলের অঙ্কে হবে।');
   if(emp.cpfExcludedRows)
-    w.push('File-এর source Total column-এ এই কর্মীর '+emp.cpfExcludedRows+'টি row-তে CPF (employer) বাদ আছে ('+fmt(emp.cpfExcluded)+') — settlement Total থেকে না নিয়ে PF ও CPF থেকে Rule 13 অনুযায়ী হিসাব করা হয়েছে।');
+    w.push('File-এর Excel Total column-এ এই কর্মীর '+emp.cpfExcludedRows+'টি row-তে CPF (employer) বাদ আছে ('+fmt(emp.cpfExcluded)+') — settlement-এর PF/CPF principal Total থেকে না নিয়ে PF ও CPF থেকে Rule 13 অনুযায়ী হিসাব করা হয়েছে; তবে Investment Event-এর base হবে এই Total জমাই (বিনিয়োগের মাস পর্যন্ত Excel Total জমা), অর্থাৎ ওই row-গুলোতে base-এ শুধু PF থাকবে — Excel-এর নিয়ম অনুযায়ী।');
   if(ov.joining&&ov.membership&&ov.membership<ov.joining.slice(0,7)+'-01') w.push('PF Membership শুরুর তারিখ Join Date-এর মাসেরও আগের — date দুটি যাচাই করুন (Membership শুরু Join Date থেকে ধরা হয় না; Join Date Service Period-এর জন্য)।');
   if(ov.joining&&ov.leaving&&ov.leaving<ov.joining) w.push('Settlement Date, Join Date-এর আগের — date দুটি যাচাই করুন।');
   if(!S.isDemo&&effectiveMembership(emp).source==='default'&&membershipAtFileStart(emp))
@@ -4779,7 +4872,7 @@ function renderDetail(){
     (emp.lastBeforeLatest&&emp.lastMonth?'<div class="item"><div class="l">শেষ PF</div><div class="v"><span class="last-flag">শেষ PF: '+esc(emp.lastMonth.label)+'</span></div></div>':'')+
     (emp.basic!=null?'<div class="item"><div class="l">Basic Salary (সর্বশেষ)</div><div class="v num">'+fmt(emp.basic)+'</div></div>':'')+
     (emp.gross!=null?'<div class="item"><div class="l">Gross Salary (সর্বশেষ)</div><div class="v num">'+fmt(emp.gross)+'</div></div>':'')+
-    (emp.sourceTotalRows?'<div class="item"><div class="l">Source Total (reference)</div><div class="v num">'+fmt(emp.sourceTotalTotal)+
+    (emp.sourceTotalRows?'<div class="item"><div class="l">Excel Total (Investment Event base-এর উৎস)</div><div class="v num">'+fmt(emp.sourceTotalTotal)+
       (emp.cpfExcludedRows?' <span class="muted small">(CPF বাদ: '+fmt(emp.cpfExcluded)+')</span>':'')+'</div></div>':'')+
   '</div>'+
   '<div class="detail-grid">'+
@@ -5048,7 +5141,7 @@ function updateDetailSummary(){
   $('incInterestAmt').textContent=fmt(totalInterestOf(emp,ov));
   if($('incProfitAmt')) $('incProfitAmt').textContent=fmt(parts.investmentProfit);
   if($('incProfitHint')) $('incProfitHint').textContent=
-    'সব সদস্যের প্রাপ্য, membership tenure নির্বিশেষে · cutoff মাস পর্যন্ত balance-এর অনুপাতে (fund year default cutoff June; Investment Event-এ cutoff default বিনিয়োগের মাসটাই, ওই মাসের জমাসহ) · '+(pfStopped?'credit হওয়া':'Settlement পর্যন্ত credit হওয়া')+' Investment Profit '+fmt(parts.investmentProfit)+
+    'সব সদস্যের প্রাপ্য, membership tenure নির্বিশেষে · fund year-এ cutoff মাস পর্যন্ত balance-এর অনুপাতে (default June), Investment Event-এ Excel-এর নিয়মে বিনিয়োগের মাস পর্যন্ত Excel Total জমার Ratio অনুযায়ী (cutoff default বিনিয়োগের মাসটাই, ওই মাসের জমাসহ) · '+(pfStopped?'credit হওয়া':'Settlement পর্যন্ত credit হওয়া')+' Investment Profit '+fmt(parts.investmentProfit)+
     ((parts.investmentEventProfit||0)?' (fund year '+fmt(parts.fundYearProfit||0)+' + Investment Events '+fmt(parts.investmentEventProfit)+')':'');
   $('incTrusteeAmt').textContent=fmt(parts.trustee);
   $('incTrusteeHint').textContent=pfStopped
@@ -5097,7 +5190,7 @@ function updateDetailSummary(){
     return ov.leaving&&ov.leaving>=r.creditDate;
   }).map(function(r){
     return line('Investment Profit — Investment Event '+monthKeyLabel(r.investMonth),r.profitAllocated,ov.include.profit,
-      'cutoff '+monthKeyLabel(r.cutoffMonth)+' পর্যন্ত balance '+fmt(r.baseBalance)+' · share '+r.sharePct.toFixed(4)+'%');
+      'base (বিনিয়োগের মাস পর্যন্ত Excel Total জমা) '+fmt(r.baseBalance)+' ÷ মোট base '+fmt(r.totalBase)+' · Ratio '+r.sharePct.toFixed(4)+'%');
   }).join('');
   $('breakdownBox').innerHTML='<table class="break">'+
     line('PF — নিজের contribution',emp.ownTotal,true,emp.contributionMonths+' মাস')+
@@ -5132,7 +5225,7 @@ function updateDetailSummary(){
     '<p class="small muted" style="margin:8px 0 0">সব Amount পুরো টাকায় round করে দেখানো হয়েছে — ভগ্নাংশ নয়। প্রতিটি line আলাদাভাবে round হওয়ায় line-গুলোর যোগফল মোটের চেয়ে ১–২ টাকা এদিক-ওদিক দেখাতে পারে; মোট অঙ্কটিই প্রযোজ্য।</p>';
   $('allocBreakdownBox').innerHTML=netIncomeBreakdownHTML(emp,ov,calc)+
     (emp.profitTotal?'<p class="small" style="margin:8px 0 0">File-এর Investment Profit column (reference মাত্র, settlement-এ ধরা হয়নি): <strong>'+fmt(emp.profitTotal)+'</strong></p>':'')+
-    (emp.sourceTotalRows?'<p class="small" style="margin:8px 0 0">File-এর source Total (reference মাত্র, settlement-এ ধরা হয়নি): <strong>'+fmt(emp.sourceTotalTotal)+'</strong>'+
+    (emp.sourceTotalRows?'<p class="small" style="margin:8px 0 0">File-এর Excel Total মোট (settlement principal-এ ধরা হয়নি; Investment Event-এর base হয় বিনিয়োগের মাস পর্যন্ত এই Total জমা): <strong>'+fmt(emp.sourceTotalTotal)+'</strong>'+
       (emp.cpfExcludedRows?' — এর মধ্যে CPF বাদ আছে '+fmt(emp.cpfExcluded):'')+'</p>':'');
   $('ruleCite').innerHTML=calc.reason==='memberResign'
     ?'<strong>Membership প্রত্যাহার (Rule 7), চাকরি চলমান — এটি separation/final settlement নয়।</strong> '+esc(MEMBER_RESIGN_NOTICE)+
@@ -5144,7 +5237,7 @@ function updateDetailSummary(){
      '<br><span class="muted">হিসাবে জমা: PF + CPF + credit হওয়া Bank Interest (whole amount) + Investment Profit (13-V) + সমান বণ্টনের ভাগ। চাকরি চলমান অবস্থায় withdrawal শুধু Trustee/withdrawal rules অনুযায়ী।</span>'
     :'<strong>প্রযোজ্য Rule:</strong> '+esc(ruleAppliedText(calc.tier,calc.tenure))+
     '<br><strong>'+esc(MEMBERSHIP_NOTE)+'</strong>'+
-    '<br><span class="muted">Contribution: Employee ৭% + Employer ৭% of Basic Salary · PF Membership শুরু default প্রথম PF কর্তনের মাস থেকে (হাতে বদলানো যায়) · Bank Interest whole amount (PF+CPF)-এর ওপর time-weighted, নির্দিষ্ট হার নেই · Investment Profit সব সদস্যের, tenure নির্বিশেষে, cutoff মাস পর্যন্ত balance-এর অনুপাতে (13-V; Investment Event-এ cutoff default বিনিয়োগের মাসটাই) · অসম্পূর্ণ বছরে Trustee নির্ধারণ · অবণ্টিত অর্থ সমান বণ্টন · Service Period: '+esc(calc.tenure.serviceDisplay)+'</span>'+fullRuleCiteExtra(emp,ov,calc);
+    '<br><span class="muted">Contribution: Employee ৭% + Employer ৭% of Basic Salary · PF Membership শুরু default প্রথম PF কর্তনের মাস থেকে (হাতে বদলানো যায়) · Bank Interest whole amount (PF+CPF)-এর ওপর time-weighted, নির্দিষ্ট হার নেই · Investment Profit সব সদস্যের, tenure নির্বিশেষে — fund year-এ cutoff balance-এর অনুপাতে (13-V), Investment Event-এ বিনিয়োগের মাস পর্যন্ত Excel Total জমার Ratio অনুযায়ী (cutoff default বিনিয়োগের মাসটাই) · অসম্পূর্ণ বছরে Trustee নির্ধারণ · অবণ্টিত অর্থ সমান বণ্টন · Service Period: '+esc(calc.tenure.serviceDisplay)+'</span>'+fullRuleCiteExtra(emp,ov,calc);
   renderCertificatePage(emp,ov,calc);
   renderFullRulesComputed(emp,ov,calc);
   var w=detailWarnings(emp,ov,calc);
@@ -6735,14 +6828,15 @@ function exportBulkCSV(){
         ' (cutoff '+(y.profitCutoffLabel||'Jun পর্যন্ত')+')';}))
     .concat(investEvents.map(function(ev){
       return 'Investment Event Profit '+monthKeyLabel(ev.investMonth)+
-        ' (cutoff '+monthKeyLabel(ev.cutoffMonth)+' পর্যন্ত)';}))
+        ' (Excel method: base = cumulative Excel Total through '+monthKeyLabel(ev.cutoffMonth)+
+        ', Ratio = base/total base, Profit = pool x Ratio)';}))
     .concat(['Investment Events Profit Total (all events)'])
     .concat(['Bank Interest Credited to Settlement','Bank Interest File/Manual','Manual Adjustment',
     'Investment Profit Credited to Settlement (Rule 13-V)',
     'Trustee-Determined Interest/Profit (partial year)','Trustee Note','Estimated Interest/Profit Included (Trustee approval pending)',
     'Equal Distribution Share (Fund Income)',
     'File Investment Profit (reference only)',
-    'Source Total (reference only, not used in settlement)','CPF Excluded in Source Total',
+    'Excel Total (Investment Event base source; not settlement principal)','CPF Excluded in Excel Total',
     'CPF Included','Bank Interest Included','Investment Profit Included','Trustee Included','Equal Share Included',
     'Exact Total Payable (before rounding)','Rounding Adjustment','Total Payable (Rounded to Nearest Taka)','Excluded Amount',
     'Account Balance Standing (PF stopped, not payable)','Trustee-Approved Withdrawal','Balance After Withdrawal',
@@ -6824,7 +6918,7 @@ function exportAllocationRegisterCSV(){
   var rows=[['PF Allocation Register — Rule 13 Bank Interest (whole amount) ও Investment Profit (13-V) ও সমান বণ্টন'],
     ['Source File',S.sourceName||''],['Export Date',new Date().toISOString().slice(0,10)],
     ['Bank Interest Basis',S.quick.baseType==='own'?'PF only (conflicts with Rule 13 whole amount)':'PF+CPF whole amount (Rule 13)'],
-    ['Investment Profit Basis','Cutoff-month account balance proportionate (fund year default cutoff June = year-end; Investment Event default cutoff = investment month itself, inclusive), all members irrespective of tenure (Rule 13-V)'],
+    ['Investment Profit Basis','Fund year: cutoff-month account balance proportionate (default cutoff June = year-end), all members irrespective of tenure (Rule 13-V). Investment Events: Excel method — base = cumulative uploaded Excel Total column through the cutoff month (default cutoff = investment month itself, inclusive; no opening balance or prior credited interest/profit in the base; PF+CPF fallback only where a Total value is absent), Ratio = base / total base, Profit = pool x Ratio'],
     ['Rule 13-I Confirmed Rule (22 Dec 2026)',RULE13I_CONFIRMED],
     ['Credit-Date Convention',conventionLabel(S.creditConvention)],[]];
   sortedNetYears().forEach(function(ny){
@@ -6866,13 +6960,14 @@ function exportAllocationRegisterCSV(){
        'Credit Date',ev.creditDate||monthKeyEndISO(ev.investMonth)],
       ['Invested Amount (tracking)',fmtPlain(ev.investedAmount||0)],
       ['Profit Pool to Distribute',fmtPlain(ev.profitAmount||0)],
-      ['Total Cutoff Balance (all members)',fmtPlain(ev.totalBase||0)],
-      ['Profit Rate % of Cutoff Balance',((ev.profitRate||0)*100).toFixed(4)],
+      ['Base (বিনিয়োগের মাস পর্যন্ত Excel Total জমা)',ev.baseLabel||investmentEventBaseLabel(ev.cutoffMonth,ev.investMonth,ev.baseSource)],
+      ['Total Base — SUM(B) (all eligible members)',fmtPlain(ev.totalBase||0)],
+      ['Profit Rate % of Base',((ev.profitRate||0)*100).toFixed(4)],
       ['Eligible Members',ev.eligibleCount||0],
       ['Allocated Total',fmtPlain(ev.allocatedTotal||0)],
       ['Unallocated',fmtPlain(ev.unallocated||0)],
       ['Note',ev.note||''],[],
-      ['Employee ID','Employee Name','Department','Cutoff Balance','Share %','Profit Share']);
+      ['Employee ID','Employee Name','Department','Base B (বিনিয়োগের মাস পর্যন্ত Excel Total জমা)','Ratio % (B / SUM(B))','Profit (pool x Ratio)']);
     S.employees.forEach(function(e){
       var r=(e.investmentEventRecs||[]).filter(function(x){return x.eventId===ev.id;})[0];
       if(!r) return;
@@ -6929,7 +7024,7 @@ function exportLedgerCSV(emp,ov){
     ['CPF Entitlement Clause',calc.tenure.entitlementClause],
     ['Rule Applied',ruleAppliedText(calc.tier,calc.tenure)],[],
     ['Month','PF Own Contribution','CPF Employer Contribution','Bank Interest (file)','Investment Profit (file)',
-     'Source Total (reference only)','Running Own','Running Employer','Running Total','Source Sheet','Source Row']];
+     'Excel Total (Investment Event base source)','Running Own','Running Employer','Running Total','Source Sheet','Source Row']];
   var runOwn=0,runEmployer=0;
   emp.entries.forEach(function(e){
     runOwn=round2(runOwn+e.own);runEmployer=round2(runEmployer+e.employer);
@@ -6957,7 +7052,8 @@ function exportLedgerCSV(emp,ov){
   (emp.investmentEventRecs||[]).forEach(function(r){
     var creditedEv=ov.leaving&&ov.leaving>=r.creditDate;
     rows.push(['Investment Profit — Investment Event '+monthKeyLabel(r.investMonth)+
-      ' (cutoff '+monthKeyLabel(r.cutoffMonth)+' পর্যন্ত, credit '+r.creditDate+')',
+      ' (Excel method: base '+fmtPlain(r.baseBalance)+' / total base '+fmtPlain(r.totalBase)+
+      ' = Ratio '+r.sharePct.toFixed(4)+'%, cutoff '+monthKeyLabel(r.cutoffMonth)+' পর্যন্ত, credit '+r.creditDate+')',
       fmtPlain(r.profitAllocated),creditedEv?(ov.include.profit?'Included':'Excluded'):'Not credited by settlement']);
   });
   rows.push(
@@ -6983,8 +7079,8 @@ function exportLedgerCSV(emp,ov){
     ['Forfeiture (Rule 22)',ov.forfeiture?'Yes '+(ov.forfeitureNote||''):'No'],
     ['Winding Up (Rule 27)',S.windingUp?'Yes':'No'],
     ['File Investment Profit (reference only, not counted)',fmtPlain(emp.profitTotal),'Reference'],
-    ['Source Total (reference only, not counted)',fmtPlain(emp.sourceTotalTotal||0),'Reference'],
-    ['CPF Excluded in Source Total',fmtPlain(emp.cpfExcluded||0),'Reference'],
+    ['Excel Total (Investment Event base source; not settlement principal)',fmtPlain(emp.sourceTotalTotal||0),'Reference'],
+    ['CPF Excluded in Excel Total',fmtPlain(emp.cpfExcluded||0),'Reference'],
     calc.isBalance
       ?['Account Balance Standing — হিসাবে জমা মোট (এখন payable নয়)',fmtPlain(calc.balance)]
       :['Exact Total Payable (before rounding)',fmtPlain(calc.exactPayable)],
@@ -7010,9 +7106,9 @@ function exportLedgerCSV(emp,ov){
       r.profitSharePct.toFixed(4),(r.profitRate*100).toFixed(4),fmtPlain(r.profitAllocated),
       fmtPlain(r.allocated)]);
   });
-  rows.push([],['Investment Events Breakdown — each event allocated separately by cutoff balance'],
+  rows.push([],['Investment Events Breakdown — Excel method: base = বিনিয়োগের মাস পর্যন্ত Excel Total জমা, Ratio = base / total base, Profit = pool x Ratio'],
     ['Investment Month','Cutoff Month','Credit Date','Invested Amount','Profit Pool',
-     'Employee Cutoff Balance','All Members Cutoff Balance','Share %','Profit Rate %','Profit Share','Note']);
+     'Employee Base B (Excel Total জমা)','Total Base SUM(B)','Ratio %','Profit Rate %','Profit Share','Note']);
   (emp.investmentEventRecs||[]).forEach(function(r){
     rows.push([r.investMonth,r.cutoffMonth,r.creditDate,fmtPlain(r.investedAmount||0),
       fmtPlain(r.profitPool),fmtPlain(r.baseBalance),fmtPlain(r.totalBase),
@@ -7248,9 +7344,10 @@ $('niAddBtn').addEventListener('click',function(){
 });
 $('niCancelBtn').addEventListener('click',function(){cancelEditNetYear();$('niMsg').textContent='';});
 /* Investment Events: repeated investments, each allocated separately
-   proportionate to the balance at its cutoff month-end (default cutoff
-   = the investment month itself, e.g. June invest -> June cutoff,
-   June contributions included) */
+   by the Excel method — base = cumulative uploaded Total through the
+   cutoff month (default cutoff = the investment month itself, e.g.
+   June invest -> June cutoff, June contributions included),
+   Ratio = base / total base, Profit = pool * Ratio */
 $('ieInvestMonth').addEventListener('change',function(){
   /* the investment month itself is the default cutoff, inclusive */
   if(validMonthKey(this.value)) $('ieCutoffMonth').value=this.value;
@@ -7280,13 +7377,13 @@ $('ieAddBtn').addEventListener('click',function(){
     if(ev) Object.assign(ev,rec);
     cancelEditInvestEvent();
     applyQuickSetupChange();
-    $('ieMsg').textContent='Investment Event update হয়েছে — '+investmentEventLabel(rec)+' অনুযায়ী মুনাফা নতুন করে ভাগ করা হয়েছে।';
+    $('ieMsg').textContent='Investment Event update হয়েছে — '+investmentEventLabel(rec)+' অনুযায়ী Excel-এর নিয়মে (বিনিয়োগের মাস পর্যন্ত Excel Total জমা → Ratio → Profit) মুনাফা নতুন করে ভাগ করা হয়েছে।';
   }else{
     rec.id=++S.investEventSeq;
     S.investmentEvents.push(rec);
     cancelEditInvestEvent();
     applyQuickSetupChange();
-    $('ieMsg').textContent=investmentEventLabel(rec)+' যোগ হয়েছে — মুনাফা '+fmt(profitAmt)+' '+monthKeyLabel(cutoffMonth)+' পর্যন্ত balance-এর অনুপাতে সবার মধ্যে ভাগ হয়েছে (cutoff-এর পরের জমা এই event-এ আসেনি); credit হবে '+fmtDate(monthKeyEndISO(investMonth))+'।'+(profitAmt<0?' সতর্কতা: এটি ক্ষতি (loss) — Rule 18 অনুযায়ী loss allocation হয়েছে।':'');
+    $('ieMsg').textContent=investmentEventLabel(rec)+' যোগ হয়েছে — মুনাফা '+fmt(profitAmt)+' Excel-এর নিয়মে ভাগ হয়েছে: base = বিনিয়োগের মাস পর্যন্ত Excel Total জমা ('+monthKeyLabel(cutoffMonth)+' পর্যন্ত), Ratio = নিজের base ÷ সবার মোট base, Profit = pool × Ratio (cutoff-এর পরের জমা এই event-এ আসেনি); credit হবে '+fmtDate(monthKeyEndISO(investMonth))+'।'+(profitAmt<0?' সতর্কতা: এটি ক্ষতি (loss) — Rule 18 অনুযায়ী loss allocation হয়েছে।':'');
   }
 });
 $('ieCancelBtn').addEventListener('click',function(){cancelEditInvestEvent();$('ieMsg').textContent='';});
@@ -7458,7 +7555,8 @@ renderProfitTests();
 showPage('upload');
 $('templateBtn').addEventListener('click',function(){
   /* same column layout as the OMC PF export: PF = own, CPF = employer,
-     Total = reference only, "Year,Month" values are MM,YYYY */
+     Total = Excel Total (Investment Event base source, not settlement
+     principal), "Year,Month" values are MM,YYYY */
   var rows=[['SL','Id','Name','Type','Department','Section','Designation','Join Date','Basic','Gross','Year,Month','PF','CPF','Total'],
     [1,'0000101','Example Employee (মুছে ফেলুন)','Staff','Stitching','Line 1','Executive','01/01/2024',40000,80000,'01,2025',2800,2800,5600],
     [2,'0000101','Example Employee (মুছে ফেলুন)','Staff','Stitching','Line 1','Executive','01/01/2024',40000,80000,'02,2025',2800,2800,5600],
