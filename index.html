@@ -943,6 +943,12 @@
           </select>
           <span class="hint" id="quickReasonHint">Separation হলে Rule 13 অনুযায়ী final settlement; মৃত্যু হলে Membership time নির্বিশেষে CPF + whole amount-এর Bank Interest + Investment Profit (Rule 13-IV ও V)। PF বন্ধ করে চাকরি চলমান থাকলে final settlement হবে না — account balance statement দেখাবে।</span>
         </label>
+        <div class="field"><span style="font-weight:600;font-size:.9rem">Resign / PF Account Off (Print Slip)</span>
+          <label class="check-row" style="margin:0"><input type="checkbox" id="quickResignFlag" aria-label="Resign — টিক দিলে Resign, না দিলে PF Account Off">
+            <span class="grow"><strong>Resign</strong><br>
+            <span class="muted small" id="quickResignState">টিক নেই — <strong>PF Account Off (PF Close)</strong>: Print Slip-এ শুধু PF Close Date আসবে, Resign Date আসবে না।</span></span></label>
+          <span class="hint">এই কর্মীর জন্য আলাদা করে সেভ থাকবে। টিক দিলে Print Slip-এ <strong>Resign Date ও PF Close Date দুটোই</strong> এবং Settlement Reason-এ <strong>Resign</strong> আসবে; টিক না দিলে (default) শুধু <strong>PF Close Date</strong> ও Settlement Reason-এ <strong>PF Close</strong> আসবে। হিসাব বা প্রাপ্যতায় কোনো পরিবর্তন হবে না।</span>
+        </div>
       </div>
       <div class="reason-notice hidden" id="quickReasonNotice" role="note"></div>
       <div id="quickSuggestions"></div>
@@ -992,7 +998,7 @@
     <p class="small muted" style="margin:8px 0 0">নিচের Slip-টি <strong>Final Settlement Form — Provident Fund (PF)</strong> format-এ (আপনার Word form অনুযায়ী) — কর্মীর তথ্য ও সব অঙ্ক হিসাব থেকে নিজে নিজে বসবে। আনুষ্ঠানিক <strong>Trustee Certificate আলাদা page-এ (৭)</strong>, তার format সম্পূর্ণ আলাদা। <strong>Print / PDF:</strong> উপরের <strong>Print Slip</strong> button চাপুন (অথবা browser থেকে <strong>Ctrl+P</strong> দিন) — শুধু নিচের Form-টিই A4-এর <strong>১ page</strong>-এ ছাপা হবে, বাকি page নয়। Button-এ print dialog না এলে Slip HTML ডাউনলোড করে সেখান থেকে print করুন — সেটিও একই form, A4-এর ১ page। Print-এর উপরে/নিচে browser-এর <strong>তারিখ, title, URL ও page number</strong> দেখালে print dialog-এর <strong>More settings → Headers and footers</strong> option-টির tick তুলে দিন — ওটা browser-এর setting, software থেকে বন্ধ করা যায় না; একবার বন্ধ করলে পরের print-গুলোতেও বন্ধ থাকবে।</p>
     <div class="panel" id="slipPayPanel" style="margin-top:14px">
       <h3>Payment তথ্য — Print Slip-এ ছাপা হবে</h3>
-      <p class="small muted" style="margin:0">Payment Mode, Bank Name, Account Title ও <strong>Account Number একবার বসালে সেভ থাকবে</strong> (Cloud Sync চালু থাকলে Cloud-এও সেভ ও sync হবে; Settings Export-এও যাবে)। <strong>Account Number software-এ আগে থেকে বসানো নেই — এখানে নিজে বসিয়ে দিন।</strong> Cheque No, Payment Date ও PF Close / Resign Date এই কর্মীর জন্য আলাদা।</p>
+      <p class="small muted" style="margin:0">Payment Mode, Bank Name, Account Title ও <strong>Account Number একবার বসালে সেভ থাকবে</strong> (Cloud Sync চালু থাকলে Cloud-এও সেভ ও sync হবে; Settings Export-এও যাবে)। <strong>Account Number software-এ আগে থেকে বসানো নেই — এখানে নিজে বসিয়ে দিন।</strong> Cheque No, Payment Date ও PF Close Date এই কর্মীর জন্য আলাদা। <strong>Resign টিক</strong> ID Settlement page-এ দিলে Slip-এ Resign Date-ও ছাপা হবে; টিক না থাকলে শুধু PF Close Date ছাপা হবে।</p>
       <div class="controls-grid">
         <label class="field">Payment Mode<input type="text" id="slipPayMode" aria-label="Payment Mode" placeholder="Cheque"></label>
         <label class="field">Bank Name<input type="text" id="slipPayBank" aria-label="Bank Name" placeholder="Dhaka Bank PLC"></label>
@@ -1000,7 +1006,7 @@
         <label class="field">Account Number<input type="text" id="slipPayAccountNumber" aria-label="Account Number" placeholder="Account number বসান" autocomplete="off"><span class="hint">একবার বসালেই সেভ থাকবে — প্রতিবার বসাতে হবে না।</span></label>
         <label class="field">Cheque No (if applicable) — এই কর্মীর<input type="text" id="slipChequeNo" aria-label="Cheque No" placeholder="Cheque নম্বর বসান"></label>
         <label class="field">Payment Date — এই কর্মীর<input type="date" id="slipPaymentDate" aria-label="Payment Date"></label>
-        <label class="field">PF Close / Resign Date (Settlement Date)<input type="date" id="slipCloseDate" aria-label="PF Close Resign Date"><span class="hint">বদলালে এই কর্মীর Settlement Date-ই বদলাবে — Membership/Service Period ও হিসাব নতুন করে হবে।</span></label>
+        <label class="field"><span id="slipCloseDateLabel">PF Close Date (Settlement Date)</span><input type="date" id="slipCloseDate" aria-label="PF Close Date"><span class="hint">বদলালে এই কর্মীর Settlement Date-ই বদলাবে — Membership/Service Period ও হিসাব নতুন করে হবে।</span></label>
       </div>
     </div>
     <section id="slipSection" aria-label="Printable settlement slip"></section>
@@ -2121,6 +2127,13 @@ function reasonOf(ov){
     return ov.reason;
   return (ov&&ov.death)?'death':'separation';
 }
+/* Resign tick (per employee, presentation/record flag only — never
+   changes calculation, entitlement or the settlement-reason logic):
+   ticked = Resign (slip shows Resign Date + PF Close Date, reason
+   "Resign"); unticked (default for everyone) = PF Account Off /
+   PF Close (slip shows only PF Close Date, reason "PF Close"). */
+function resignFlagOf(ov){return !!(ov&&ov.resignFlag);}
+function resignStateLabel(ov){return resignFlagOf(ov)?'Resign':'PF Account Off';}
 function setReason(ov,reason){
   ov.reason=(reason==='death'||reason==='pfStopped'||reason==='memberResign')?reason:'separation';
   ov.death=ov.reason==='death'; /* kept in sync for older code/settings */
@@ -2921,7 +2934,7 @@ function ensureOverride(emp){
     ov={joining:emp.joining||'',membership:effM.date||'',
         membershipEdited:effM.source==='manual',membershipSource:effM.source,
         leaving:effectiveSettlementDate(emp)||'',
-        death:false,reason:'separation',withdrawal:'',
+        death:false,reason:'separation',resignFlag:false,withdrawal:'',
         interest:emp.interestTotal,profitAdj:0,
         trusteeInterest:'',trusteeNote:'',includeEstimate:false,
         openingOwn:emp.openingOwn||0,openingEmployer:emp.openingEmployer||0,
@@ -2944,6 +2957,7 @@ function ensureOverride(emp){
     if(ov.includeEstimate===undefined) ov.includeEstimate=false;
     if(ov.reason===undefined) ov.reason=ov.death?'death':'separation';
     if(ov.withdrawal===undefined) ov.withdrawal='';
+    if(ov.resignFlag===undefined) ov.resignFlag=false;
   }
   return ensureFullOverride(ov,emp);
 }
@@ -3023,6 +3037,8 @@ function syncQuickEmployeeInputs(){
     $('quickMembershipReset').classList.add('hidden');
     $('quickReason').value='separation';
     $('quickReasonNotice').classList.add('hidden');
+    if($('quickResignFlag')){$('quickResignFlag').checked=false;$('quickResignFlag').disabled=true;}
+    if($('quickResignState')) $('quickResignState').innerHTML='ID বসালে এই কর্মীর অবস্থা এখানে আসবে — default <strong>PF Account Off (PF Close)</strong>।';
     return;
   }
   var ov=ensureOverride(emp);
@@ -3054,6 +3070,14 @@ function syncQuickEmployeeInputs(){
     $('quickReasonNotice').innerHTML='<strong>PF বন্ধ, চাকরি চলমান — এটি final settlement নয়।</strong> '+esc(PF_STOPPED_NOTICE);
   if(reason==='memberResign')
     $('quickReasonNotice').innerHTML='<strong>Membership প্রত্যাহার (Rule 7) — Trustee certificate সাপেক্ষ।</strong> '+esc(MEMBER_RESIGN_NOTICE);
+  if($('quickResignFlag')){
+    $('quickResignFlag').disabled=false;
+    if(document.activeElement!==$('quickResignFlag'))
+      $('quickResignFlag').checked=resignFlagOf(ov);
+  }
+  if($('quickResignState')) $('quickResignState').innerHTML=resignFlagOf(ov)
+    ?'টিক দেওয়া আছে — <strong>Resign</strong>: Print Slip-এ Resign Date ও PF Close Date দুটোই আসবে।'
+    :'টিক নেই — <strong>PF Account Off (PF Close)</strong>: Print Slip-এ শুধু PF Close Date আসবে, Resign Date আসবে না।';
 }
 function conventionLabel(c){
   return c==='monthStart'?'মাসের শুরুতে জমা (July = ১২ মাস, …, June = ১ মাস)'
@@ -3348,6 +3372,7 @@ function renderQuickResult(){
     '<span class="who">'+esc(emp.name||'—')+' <span class="muted">· ID '+esc(emp.id||'—')+'</span></span>'+
     (emp.dept?'<span class="muted">'+esc(emp.dept)+(emp.section?' · '+esc(emp.section):'')+'</span>':'')+
     '<span>Settlement-এর কারণ: <strong>'+esc(REASON_LABEL[calc.reason])+'</strong></span>'+
+    '<span>Resign / PF Account Off: <strong>'+esc(resignStateLabel(ov))+'</strong></span>'+
     '<span>PF Membership Time: <strong>'+esc(t.display)+'</strong></span>'+
     '<span>Service Period: <strong>'+esc(t.serviceDisplay)+'</strong></span>'+
     '<span>CPF-এর ভিত্তি: <strong>'+esc(t.entitlementClause)+'</strong></span>'+
@@ -3456,7 +3481,7 @@ function exportSettings(){
         certPayee:ov.certPayee,certPayRef:ov.certPayRef,certPayDate:ov.certPayDate,
         certCpfPayable:ov.certCpfPayable,certRuleRef:ov.certRuleRef,
         certOtherDed:ov.certOtherDed,certOtherDedLabel:ov.certOtherDedLabel,
-        certWitness:ov.certWitness,slipChequeNo:ov.slipChequeNo,
+        certWitness:ov.certWitness,resignFlag:!!ov.resignFlag,slipChequeNo:ov.slipChequeNo,
         slipPaymentDate:ov.slipPaymentDate};}
   });
   var data={app:'PF Settlement Software',version:5,
@@ -3609,7 +3634,7 @@ async function importSettings(file){
          'certNo','certDate','certAppDate','certApprovalDate','certApprovalRef',
          'certEffectiveDate','certPayMode','certPayee','certPayRef','certPayDate',
          'certCpfPayable','certRuleRef','certOtherDed','certOtherDedLabel','certWitness',
-         'slipChequeNo','slipPaymentDate']
+         'resignFlag','slipChequeNo','slipPaymentDate']
         .forEach(function(k){if(fv[k]!==undefined) ovF[k]=fv[k];});
         if(Array.isArray(fv.nominees)) ovF.nominees=fv.nominees;
       }
@@ -4336,6 +4361,8 @@ function renderDetail(){
     '<div class="item"><div class="l">PF Membership শুরু</div><div class="v">'+esc(membershipDisplay(emp))+'</div></div>'+
     '<div class="item"><div class="l">Settlement Date (এই কর্মীর)</div><div class="v">'+fmtDate(ov.leaving)+
       ' <span class="muted small">('+esc(settlementDateSource(emp))+')</span></div></div>'+
+    '<div class="item"><div class="l">Resign / PF Account Off</div><div class="v">'+esc(resignStateLabel(ov))+
+      ' <span class="muted small">('+(resignFlagOf(ov)?'Slip-এ Resign Date + PF Close Date':'Slip-এ শুধু PF Close Date')+')</span></div></div>'+
     (function(){var ei=eligibilityInfo(emp,ov);return '<div class="item"><div class="l">Eligibility (৬ মাস পূর্ণ, Rules 6/30)</div><div class="v">'+fmtDate(ei.eligibility)+
       ' <span class="muted small">· প্রথম PF: '+(emp.firstPFMonth?esc(emp.firstPFMonth.label):'—')+
       (ei.early?' · <span class="last-flag">eligibility-র আগেই PF শুরু</span>':'')+
@@ -4541,6 +4568,7 @@ function updateDetailSummary(){
     '<span>Service Period: <strong>'+esc(t.serviceDisplay)+'</strong></span>'+
     '<span>CPF-এর ভিত্তি: <strong>'+esc(t.entitlementClause)+'</strong></span>'+
     '<span>Settlement-এর কারণ: <strong>'+esc(REASON_LABEL[calc.reason])+'</strong></span>'+
+    '<span>Resign / PF Account Off: <strong>'+esc(resignStateLabel(ov))+'</strong></span>'+
     (pfStopped?'<span class="tier pfStopped">Balance statement — এখন payable নয়</span>'
       :'<span class="tier '+calc.tier+'">'+esc(TIER_LABEL[calc.tier])+'</span>')+
     '<button class="btn small-btn change-id" type="button" data-goto="id">ID / তারিখ বদলাতে ID Settlement page-এ যান →</button></div>';
@@ -4765,6 +4793,7 @@ function ensureFullOverride(ov,emp){
   if(ov.certOtherDed===undefined) ov.certOtherDed='';
   if(ov.certOtherDedLabel===undefined) ov.certOtherDedLabel='';
   if(ov.certWitness===undefined) ov.certWitness='';
+  if(ov.resignFlag===undefined) ov.resignFlag=false; /* default: PF Account Off / PF Close */
   if(ov.slipChequeNo===undefined) ov.slipChequeNo='';
   if(ov.slipPaymentDate===undefined) ov.slipPaymentDate='';
   return ov;
@@ -5631,6 +5660,8 @@ function syncSlipPayInputs(){
   set('slipChequeNo',ov?ov.slipChequeNo:'',!emp);
   set('slipPaymentDate',ov?ov.slipPaymentDate:'',!emp);
   set('slipCloseDate',ov?(ov.leaving||''):'',!emp);
+  if($('slipCloseDateLabel')) $('slipCloseDateLabel').textContent=
+    (ov&&resignFlagOf(ov))?'PF Close / Resign Date (Settlement Date)':'PF Close Date (Settlement Date)';
 }
 function bindFullSetup(){
   function on(id,fn){var el=$(id); if(el){el.addEventListener('input',fn);el.addEventListener('change',fn);}}
@@ -5748,6 +5779,11 @@ function fullRulesTests(){
     /২৬৩\(৩\)/.test(basisLabel('ownOnly'))&&
     /২৬৪/.test(basisLabel('death'))&&/২৬৩\(৩\) শর্তাংশ/.test(basisLabel('winding')),
     basisLabel('service','separation')+' | '+basisLabel('membership'));
+  var resignDef=ensureFullOverride({},null),resignOn=ensureFullOverride({resignFlag:true},null);
+  check('Resign টিক: default PF Account Off (PF Close), টিক দিলে Resign; সেভ করা টিক থাকবে',
+    resignDef.resignFlag===false&&resignStateLabel(resignDef)==='PF Account Off'&&
+    resignOn.resignFlag===true&&resignStateLabel(resignOn)==='Resign',
+    'default '+resignStateLabel(resignDef)+' · ticked '+resignStateLabel(resignOn));
   var certOn=certAmountsPure({own:10000,cpf:10000,cpfPayable:true,bankInterest:500,
     investmentProfit:300,equalShare:200,advance:1000,tax:500,otherDed:0});
   var certOff=certAmountsPure({own:10000,cpf:10000,cpfPayable:false,bankInterest:500,
@@ -6027,9 +6063,14 @@ function slipInnerHTML(emp,ov,calc,standalone){
     return '<div class="row"><span class="k">'+esc(k)+':</span>'+
       '<span class="v">'+esc(v||'—')+'</span></div>';
   }
-  var reasonEN={separation:'Separation (final settlement)',
-    death:'Death (Rule 13-IV)',pfStopped:'PF stopped, employment continues',
-    memberResign:'Membership withdrawal (Rule 7)'}[calc.reason]||calc.reason;
+  /* Printed Settlement Reason: for the ordinary final settlement the
+     Resign tick decides — ticked "Resign", unticked (default)
+     "PF Close". Death / PF-stopped / membership-withdrawal keep their
+     specific reason; the tick never changes reason logic or amounts. */
+  var reasonEN=calc.reason==='separation'
+    ?(resignFlagOf(ov)?'Resign':'PF Close')
+    :({death:'Death (Rule 13-IV)',pfStopped:'PF stopped, employment continues',
+    memberResign:'Membership withdrawal (Rule 7)'}[calc.reason]||calc.reason);
   var deathNote='';
   if(death){
     var nv=nomineeValidation(ov);
@@ -6077,7 +6118,7 @@ function slipInnerHTML(emp,ov,calc,standalone){
     info('Section',emp.section)+info('PF Start Date',ov.membership?fmtDate(ov.membership):'')+
     info('Date of Joining',joining?fmtDate(joining):'')+
     info('PF Close Date',closeDate?fmtDate(closeDate):'')+
-    info('Resign Date',pfStopped?'—':(closeDate?fmtDate(closeDate):''))+
+    (resignFlagOf(ov)?info('Resign Date',closeDate?fmtDate(closeDate):''):'' )+
     info('Total PF Membership Period',periodEN(ov.membership,closeDate))+
     info('Total Service Period',periodEN(joining,closeDate))+
     info('Settlement Reason',reasonEN)+
@@ -6229,7 +6270,7 @@ function exportBulkCSV(){
   var years=sortedNetYears().map(function(y){return y.fundYearEnd;});
   var rows=[['Employee ID','Name','Type','Department','Section','Designation','Join Date','PF Membership Start Date',
     'PF Membership Start Source','Default Membership Start (first PF deduction month)','Leaving Date (file)','Settlement Date Used (per employee)',
-    'Settlement Date Source','Settlement Reason','Death Case','Payable / Balance Flag','First PF Deduction Month','Last PF Month','Last PF Before File Latest Month',
+    'Settlement Date Source','Settlement Reason','Resign / PF Account Off','Death Case','Payable / Balance Flag','First PF Deduction Month','Last PF Month','Last PF Before File Latest Month',
     'Contribution Months','PF Membership Time','Service Period (Join to Settlement)','Rule Basis (Trust Rule + বিধি ২৬৩/২৬৪)','বিধি ২৬৩(২) CPF Lock (Membership Withdrawal, Service >=2 Years)','Rule 13-I Confirmed Rule (22 Dec 2026)','Rule Tier','CPF Entitlement Clause',
     'PF Own Contribution','CPF Employer Contribution',
     'PF Opening Balance','CPF Opening Balance']
@@ -6265,6 +6306,7 @@ function exportBulkCSV(){
       effectiveMembership(e).source==='manual'?'Manual (typed)':'Default (first PF deduction month)',
       e.defaultMembershipDate||'',e.leaving||'',effectiveSettlementDate(e)||'',
       settlementDateSource(e),REASON_LABEL[e.defaultReason||'separation'],
+      resignStateLabel(ovB),
       (ovB&&ovB.death)?'Yes':'No',
       pfStopped?'Balance — not payable':'Payable (final settlement)',
       e.firstPFMonth?e.firstPFMonth.key:'',e.lastMonth?e.lastMonth.key:'',
@@ -6383,6 +6425,7 @@ function exportLedgerCSV(emp,ov){
     ['Settlement Date (per employee)',ov.leaving||''],
     ['Settlement Date Source',settlementDateSource(emp)],
     ['Settlement Reason',REASON_LABEL[calc.reason]],
+    ['Resign / PF Account Off',resignStateLabel(ov)],
     ['Payable / Balance Flag',calc.isBalance?'Balance — not payable (PF stopped, employment continues)':'Payable (final settlement)'],
     ['PF Membership Time',calc.tenure.display],
     ['Service Period (Join to Settlement)',calc.tenure.serviceDisplay],
@@ -6767,6 +6810,12 @@ $('quickReason').addEventListener('change',function(){
   ov.includeTouched=false;ov.include=null;ov.lastTier=null;
   refreshDefaultPayable(emp);
   renderQuick();renderSummary();renderEmployees();renderDetail();
+});
+$('quickResignFlag').addEventListener('change',function(){
+  var emp=S.employees.filter(function(e){return e.key===S.quickMatchedKey;})[0];
+  if(!emp){this.checked=false;return;}
+  ensureOverride(emp).resignFlag=!!this.checked;
+  renderQuick();renderDetail();
 });
 $('settingsExportBtn').addEventListener('click',exportSettings);
 $('settingsImportBtn').addEventListener('click',function(){$('settingsFileInput').click();});
@@ -7555,6 +7604,7 @@ function cloudActionFor(el){
   if(id==='quickSettlementDate'||id==='dLeaving') return 'Settlement Date পরিবর্তন';
   if(id==='quickMembershipDate'||id==='dMembership') return 'PF Membership শুরুর তারিখ পরিবর্তন';
   if(id==='quickReason'||id==='dReason') return 'Settlement-এর কারণ পরিবর্তন';
+  if(id==='quickResignFlag') return 'Resign / PF Account Off টিক পরিবর্তন';
   if(id==='certCpfPayable') return 'Trustee Certificate CPF সিদ্ধান্ত পরিবর্তন';
   if(id.indexOf('cert')===0) return 'Trustee Certificate তথ্য পরিবর্তন';
   if(id.indexOf('slipPay')===0||id==='slipChequeNo'||id==='slipPaymentDate') return 'Settlement Slip payment তথ্য পরিবর্তন';
