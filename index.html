@@ -359,35 +359,59 @@
   .ledger-summary{background:var(--surface2);border:1px solid var(--line);border-radius:12px;
     padding:12px 16px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:6px 22px}
   .ledger-summary .who{font-weight:700}
-  /* Settlement Slip = compact office calculation voucher (page ৬).
-     Deliberately unlike the Trustee Certificate (page ৭): navy voucher
-     bar, left-aligned, calculation lines only — no certificate frame,
-     certification text, declaration, acknowledgement or seal. */
-  #slipSection{background:#fff;color:#16283a;border:1px solid #b9c9d8;border-top:6px solid #0d3557;
-    border-radius:6px;box-shadow:var(--shadow);padding:22px 24px;margin-top:18px;
-    min-width:0;max-width:100%;overflow-wrap:break-word}
-  #slipSection .voucher-head{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:flex-start;
-    justify-content:space-between;border-bottom:2px solid #0d3557;padding-bottom:12px;margin-bottom:14px}
-  #slipSection .voucher-head .co{font-size:1.25rem;font-weight:700;color:#0d3557;line-height:1.25}
-  #slipSection .voucher-head .fund{color:#42586c;font-size:.9rem;font-weight:600}
-  #slipSection .voucher-head .docbox{text-align:right}
-  #slipSection .voucher-head .doc{display:inline-block;background:#0d3557;color:#fff;font-weight:700;
-    letter-spacing:.05em;text-transform:uppercase;font-size:.92rem;padding:5px 14px;border-radius:4px}
-  #slipSection .voucher-head .vdate{color:#42586c;font-size:.88rem;margin-top:6px}
-  #slipSection .voucher-note{border:1px dashed #8aa3b8;background:#f4f7fa;border-radius:6px;
-    padding:9px 12px;font-size:.9rem;margin:0 0 12px}
-  #slipSection table.calc td:last-child,#slipSection table.calc th:last-child{width:190px}
-  #slipSection tr.sub td{color:#42586c;font-size:.86rem;padding:4px 9px}
-  #slipSection tr.gross td{font-weight:700;background:#f4f7fa}
-  #slipSection tr.net td{background:#0d3557;color:#fff;font-weight:700;font-size:1.05rem}
-  #slipSection tr.words td{background:#e7eef5}
-  #slipSection .excluded-line{color:#8a5200}
-  #slipSection table{width:100%;max-width:100%;border-collapse:collapse;font-size:.92rem;margin:12px 0}
-  #slipSection th,#slipSection td{border:1px solid #b9c9d8;padding:7px 9px;text-align:left;vertical-align:top}
-  #slipSection th{background:#e7eef5}
-  #slipSection td.r,#slipSection th.r{text-align:right;white-space:nowrap}
-  #slipSection .sign-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:56px;text-align:center}
-  #slipSection .sign-row .line{border-top:1px solid #16283a;padding-top:6px;font-weight:600}
+  /* Settlement Slip (page ৬) = the user's Word form
+     "PF_Final_Settlement_Form_Final.docx": OMC header with logo,
+     Employee Information, PF Contribution Statement (A) /
+     Adjustment (B) table, payment block, declaration and the
+     five-role signature row. Deliberately unlike the Trustee
+     Certificate (page ৭). Prints on exactly 1 A4 page. */
+  #slipSection{background:#fff;color:#111;border:1px solid #b9c9d8;
+    border-radius:6px;box-shadow:var(--shadow);padding:26px 36px;margin-top:18px;
+    min-width:0;max-width:100%;overflow-wrap:break-word;
+    font-family:"Times New Roman",Times,"Noto Serif Bengali","Hind Siliguri",serif;
+    font-size:1.02rem;line-height:1.45}
+  #slipSection .form-head{position:relative;text-align:center;
+    border-bottom:1.5px solid #2f5597;padding-bottom:10px}
+  #slipSection .form-logo{position:absolute;left:0;top:4px;width:118px;height:auto}
+  #slipSection .form-co{font-size:1.65rem;font-weight:700;line-height:1.2}
+  #slipSection .form-addr{font-size:1rem}
+  #slipSection .form-title{font-family:Arial,Helvetica,sans-serif;font-size:1.35rem;line-height:1.3;margin-top:2px}
+  #slipSection .form-sub{font-family:Arial,Helvetica,sans-serif;font-size:1.18rem;line-height:1.3}
+  #slipSection .form-h{text-align:center;font-family:Arial,Helvetica,sans-serif;
+    font-weight:700;font-size:1.12rem;margin:16px 0 10px}
+  #slipSection .emp-info{display:grid;grid-template-columns:1fr 1fr;gap:3px 40px}
+  #slipSection .emp-info .row{display:flex;gap:8px;min-width:0}
+  #slipSection .emp-info .k{flex:none}
+  #slipSection .emp-info .v{font-weight:700;min-width:0;overflow-wrap:anywhere}
+  #slipSection table.form-table{width:94%;margin:16px auto 6px;border-collapse:collapse;
+    font-size:.99rem;table-layout:fixed}
+  #slipSection table.form-table th,#slipSection table.form-table td{
+    border:1px solid #333;padding:3px 9px;text-align:left;vertical-align:top}
+  #slipSection table.form-table td.r,#slipSection table.form-table th.r{
+    text-align:right;width:40%;white-space:nowrap;font-variant-numeric:tabular-nums}
+  #slipSection table.form-table th.r{text-align:center;font-weight:400}
+  #slipSection tr.head td{font-weight:700}
+  #slipSection tr.sub td{font-size:.86rem;color:#222;padding:2px 9px 2px 26px}
+  #slipSection tr.sub td.r{padding-left:9px}
+  #slipSection tr.total-row td{font-weight:700}
+  #slipSection tr.net td{font-weight:700;font-size:1.05rem}
+  #slipSection tr.words td{font-style:italic;font-size:.94rem}
+  #slipSection .excluded-note{color:#8a5200;font-size:.88em}
+  #slipSection .payment{margin-top:14px;display:grid;gap:3px}
+  #slipSection .pay-row{display:grid;grid-template-columns:225px 14px minmax(0,1fr)}
+  #slipSection .pay-row .v{font-weight:700;overflow-wrap:anywhere}
+  #slipSection .pay-row .v.acct-title{font-size:.92rem}
+  #slipSection .basis-line{font-size:.79rem;color:#444;margin-top:10px;
+    font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif;line-height:1.5}
+  #slipSection .declaration{margin-top:18px}
+  #slipSection .sig-block{margin-top:24px;line-height:1.95}
+  #slipSection .sig-line{display:inline-block;min-width:250px;border-bottom:1px solid #111}
+  #slipSection .sign-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+    gap:20px;margin-top:46px}
+  #slipSection .sign-grid .cell{border-top:1px solid #111;padding-top:5px;min-width:0}
+  #slipSection .sign-grid .role{font-weight:700}
+  #slipSection .sign-grid .who{font-size:.9rem;overflow-wrap:anywhere}
+  #slipSection .trustee-cert{margin-top:22px}
   /* Trustee Certificate (page ৭, Rule 7) — exactly the Word format
      delivered earlier (pf-membership-withdrawal-trustee-certificate.docx):
      centred navy header, numbered sections, grid tables with shaded
@@ -430,7 +454,7 @@
     text-align:right;color:#5b6f82;font-size:.82rem}
   @media(max-width:640px){#certSection .cert-signs{grid-template-columns:minmax(0,1fr);gap:18px}
     #certSection{padding:18px 14px}
-    #slipSection .voucher-head .docbox{text-align:left}}
+    #slipSection .form-logo{width:96px}}
   @media(max-width:640px){
     .wrap{padding:12px 10px 48px}
     section.card,details.card{padding:16px 14px}
@@ -479,14 +503,24 @@
     table.mini.boundary td{display:block;border:none;padding:5px 0;text-align:right;overflow-wrap:anywhere}
     table.mini.boundary td::before{float:left;max-width:45%;margin-right:16px;text-align:left}
     table.mini.boundary td::before{content:attr(data-label);font-weight:600;color:var(--muted);text-align:left}
-    #slipSection{padding:16px 12px}
-    #slipSection .sign-row{gap:12px}
+    #slipSection{padding:18px 14px;font-size:.95rem}
+    #slipSection .form-logo{position:static;display:block;margin:0 auto 6px;width:104px}
+    #slipSection .form-co{font-size:1.35rem}
+    #slipSection .form-title{font-size:1.15rem}
+    #slipSection .emp-info{grid-template-columns:minmax(0,1fr);gap:2px}
+    #slipSection table.form-table{width:100%;font-size:.9rem}
+    #slipSection table.form-table td.r,#slipSection table.form-table th.r{width:36%}
+    #slipSection .pay-row{grid-template-columns:158px 12px minmax(0,1fr)}
+    #slipSection .sign-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;margin-top:36px}
+    #slipSection .sig-line{min-width:180px}
     /* slip/certificate tables must fit the phone: fixed layout shares the
        width out instead of crushing the first column off-page */
-    #slipSection table,#certSection table{font-size:.76rem;table-layout:fixed;width:100%}
-    #slipSection th,#slipSection td,#certSection th,#certSection td{padding:5px 6px;overflow-wrap:anywhere}
-    #slipSection td.r,#slipSection th.r,#certSection td.r,#certSection th.r{white-space:normal}
-    #slipSection table.calc td:last-child,#slipSection table.calc th:last-child{width:34%}
+    #certSection table{font-size:.76rem;table-layout:fixed;width:100%}
+    #certSection th,#certSection td{padding:5px 6px;overflow-wrap:anywhere}
+    #certSection td.r,#certSection th.r{white-space:normal}
+    #slipSection table.form-table{font-size:.9rem}
+    #slipSection table.form-table th,#slipSection table.form-table td{padding:3px 7px;overflow-wrap:anywhere}
+    #slipSection table.form-table td.r{white-space:nowrap}
     .rules-table{font-size:.8rem;table-layout:fixed}
     .rules-table th,.rules-table td{padding:7px 8px;word-break:break-word}
     .rules-table th:nth-child(1){width:20%}.rules-table th:nth-child(2){width:24%}
@@ -546,16 +580,29 @@
     #certSection .cert-page-foot{margin-top:10px;font-size:8pt}
     #certSection .cert-signs{margin-top:34px;gap:36px}
     #certSection .cert-signs .sigmeta{margin-top:4px;line-height:1.6}
-    /* --- Settlement Slip: compact voucher, 1 A4 page --- */
-    #slipSection{font-size:8.8pt;line-height:1.33}
-    #slipSection table{font-size:8.7pt;margin:6px 0}
-    #slipSection th,#slipSection td{padding:2.3px 7px}
-    #slipSection tr.sub td{padding:2.5px 7px}
-    #slipSection .sign-row{margin-top:20px;break-inside:avoid;page-break-inside:avoid}
-    #slipSection h3{margin:10px 0 2px!important}
-    #slipSection .voucher-note{padding:6px 9px;margin-bottom:8px}
-    #slipSection .voucher-head{padding-bottom:8px;margin-bottom:9px}
-    #slipSection tr{break-inside:avoid;page-break-inside:avoid}
+    /* --- Settlement Slip: Final Settlement Form, exactly 1 A4 page --- */
+    #slipSection{font-size:10.6pt;line-height:1.36;border:none;border-radius:0}
+    #slipSection .form-head{padding-bottom:7px}
+    #slipSection .form-logo{width:104px;top:2px}
+    #slipSection .form-co{font-size:19pt}
+    #slipSection .form-addr{font-size:10.5pt}
+    #slipSection .form-title{font-size:15pt}
+    #slipSection .form-sub{font-size:13pt}
+    #slipSection .form-h{font-size:12pt;margin:11px 0 7px}
+    #slipSection .emp-info{gap:1px 36px}
+    #slipSection table.form-table{font-size:10.3pt;margin:9px auto 3px}
+    #slipSection table.form-table th,#slipSection table.form-table td{padding:2.4px 8px}
+    #slipSection tr.sub td{font-size:8.8pt;padding:1.6px 8px 1.6px 24px}
+    #slipSection tr.net td{font-size:11pt}
+    #slipSection tr.words td{font-size:9.6pt}
+    #slipSection .payment{margin-top:10px;gap:2px}
+    #slipSection .basis-line{font-size:7.8pt;margin-top:7px}
+    #slipSection .declaration{margin-top:10px}
+    #slipSection .sig-block{margin-top:12px;line-height:1.7}
+    #slipSection .sign-grid{margin-top:24px;gap:16px}
+    #slipSection .trustee-cert{margin-top:12px}
+    #slipSection tr,#slipSection .sign-grid,#slipSection .sig-block{
+      break-inside:avoid;page-break-inside:avoid}
     @page{size:A4;margin:10mm 14mm}
   }
 </style>
@@ -825,7 +872,7 @@
       <div class="form-msg" id="eqMsg" aria-live="polite"></div>
       <div id="eqListBox" style="margin-top:12px"></div>
       <h3 style="margin-top:22px">Trustee Certificate, Winding Up ও Investment Limit — Rules 24, 27, 17</h3>
-      <p class="small muted" style="margin:0">প্রদেয় অঙ্ক <strong>দুইজন Trustee-র স্বাক্ষরিত certificate</strong> দিয়ে নির্ধারিত হবে (Rule 24) — Trustee Certificate একটি <strong>আলাদা page (৭)</strong>, Settlement Slip (৬) শুধু হিসাবের voucher; দুটির format সম্পূর্ণ আলাদা। Trustee-দের নাম এখানে বসান (কোনো নাম আগে থেকে বসানো নেই)। <strong>Settlement-এর কারণ “Membership প্রত্যাহার (Rule 7)” হলে Trustee Certificate page-এ</strong> Certificate No., তারিখ, আবেদন/অনুমোদন, payment ও CPF Payable/Not payable সিদ্ধান্ত বসিয়ে formal certificate ছাপা যাবে; Settlement Slip page-এ তখনও শুধু হিসাবের slip-ই আসবে।</p>
+      <p class="small muted" style="margin:0">প্রদেয় অঙ্ক <strong>দুইজন Trustee-র স্বাক্ষরিত certificate</strong> দিয়ে নির্ধারিত হবে (Rule 24) — Trustee Certificate একটি <strong>আলাদা page (৭)</strong>, Settlement Slip (৬) হলো Final Settlement Form (Word form format); দুটির format সম্পূর্ণ আলাদা। Trustee-দের নাম এখানে বসান (কোনো নাম আগে থেকে বসানো নেই)। <strong>Settlement-এর কারণ “Membership প্রত্যাহার (Rule 7)” হলে Trustee Certificate page-এ</strong> Certificate No., তারিখ, আবেদন/অনুমোদন, payment ও CPF Payable/Not payable সিদ্ধান্ত বসিয়ে formal certificate ছাপা যাবে; Settlement Slip page-এ তখনও Final Settlement Form-ই আসবে।</p>
       <div class="controls-grid">
         <label class="field">Trustee 1-এর নাম<input type="text" id="trustee1Input" aria-label="Trustee 1-এর নাম" placeholder="নাম বসান"></label>
         <label class="field">Trustee 2-এর নাম<input type="text" id="trustee2Input" aria-label="Trustee 2-এর নাম" placeholder="নাম বসান"></label>
@@ -911,7 +958,7 @@
   <section class="card hidden" id="detailCard">
     <div class="step-head"><span class="step-no">৪</span><h2>Individual Settlement — বিস্তারিত</h2></div>
     <div id="detailEmpHeader"></div>
-    <p class="step-sub">Join Date (Service Period হিসাবের জন্য — ২ বছর পূর্ণ হলে Rule 13-I অনুযায়ী CPF প্রাপ্য), PF Membership শুরুর তারিখ (default প্রথম PF কর্তনের মাস থেকে, হাতে বদলানো যায়), এই কর্মীর নিজের Settlement Date, opening balance, Trustee-নির্ধারিত সুদ (অসম্পূর্ণ বছর), file/manual bank interest ও manual adjustment এখানে ঠিক করা যাবে। Setup page-এর প্রতি fund year থেকে Bank Interest-এর time-weighted ভাগ (whole amount PF+CPF), Investment Profit-এর আনুপাতিক ভাগ (tenure নির্বিশেষে) ও সমান বণ্টনের ভাগ নিজে নিজে আসবে। File-এর মাসগুলোর আগের PF থাকলে Own ও Employer opening balance বসিয়ে দিন — settlement-এ যোগ হবে এবং ১ জুলাইয়ের opening balance হিসেবে পুরো ১২ মাসের weight পাবে। কোন খাতে টাকা পাবেন তা Rule 13 অনুযায়ী default tick করা থাকে — প্রয়োজনে বদলে নেওয়া যায়। Month-wise ledger, Settlement Slip (হিসাবের voucher) ও Trustee Certificate (আলাদা formal document) উপরের মূল navigation-এর আলাদা page-এ (৫, ৬ ও ৭) দেখুন।</p>
+    <p class="step-sub">Join Date (Service Period হিসাবের জন্য — ২ বছর পূর্ণ হলে Rule 13-I অনুযায়ী CPF প্রাপ্য), PF Membership শুরুর তারিখ (default প্রথম PF কর্তনের মাস থেকে, হাতে বদলানো যায়), এই কর্মীর নিজের Settlement Date, opening balance, Trustee-নির্ধারিত সুদ (অসম্পূর্ণ বছর), file/manual bank interest ও manual adjustment এখানে ঠিক করা যাবে। Setup page-এর প্রতি fund year থেকে Bank Interest-এর time-weighted ভাগ (whole amount PF+CPF), Investment Profit-এর আনুপাতিক ভাগ (tenure নির্বিশেষে) ও সমান বণ্টনের ভাগ নিজে নিজে আসবে। File-এর মাসগুলোর আগের PF থাকলে Own ও Employer opening balance বসিয়ে দিন — settlement-এ যোগ হবে এবং ১ জুলাইয়ের opening balance হিসেবে পুরো ১২ মাসের weight পাবে। কোন খাতে টাকা পাবেন তা Rule 13 অনুযায়ী default tick করা থাকে — প্রয়োজনে বদলে নেওয়া যায়। Month-wise ledger, Settlement Slip (Final Settlement Form) ও Trustee Certificate (আলাদা formal document) উপরের মূল navigation-এর আলাদা page-এ (৫, ৬ ও ৭) দেখুন।</p>
     <div id="detailBox"></div>
   </section>
   <div class="page-nav-row"><button class="btn" type="button" data-goto="id">← আগের page: ID Settlement</button><button class="btn primary" type="button" data-goto="ledger">পরের page: Month-wise PF Ledger →</button></div>
@@ -942,7 +989,20 @@
         <button class="btn navy" id="slipDownloadBtn" type="button">Slip HTML ডাউনলোড</button>
       </span>
     </div>
-    <p class="small muted" style="margin:8px 0 0">এটি শুধু <strong>হিসাবের slip (voucher)</strong> — সব settlement কারণেই এই page-এ slip আসবে। আনুষ্ঠানিক <strong>Trustee Certificate আলাদা page-এ (৭)</strong>, তার format সম্পূর্ণ আলাদা। <strong>Print / PDF:</strong> উপরের <strong>Print Slip</strong> button চাপুন (অথবা browser থেকে <strong>Ctrl+P</strong> দিন) — শুধু নিচের Slip-টিই A4-এ ছাপা হবে, বাকি page নয়। Button-এ print dialog না এলে Slip HTML ডাউনলোড করে সেখান থেকে print করুন।</p>
+    <p class="small muted" style="margin:8px 0 0">নিচের Slip-টি <strong>Final Settlement Form — Provident Fund (PF)</strong> format-এ (আপনার Word form অনুযায়ী) — কর্মীর তথ্য ও সব অঙ্ক হিসাব থেকে নিজে নিজে বসবে। আনুষ্ঠানিক <strong>Trustee Certificate আলাদা page-এ (৭)</strong>, তার format সম্পূর্ণ আলাদা। <strong>Print / PDF:</strong> উপরের <strong>Print Slip</strong> button চাপুন (অথবা browser থেকে <strong>Ctrl+P</strong> দিন) — শুধু নিচের Form-টিই A4-এর <strong>১ page</strong>-এ ছাপা হবে, বাকি page নয়। Button-এ print dialog না এলে Slip HTML ডাউনলোড করে সেখান থেকে print করুন — সেটিও একই form, A4-এর ১ page।</p>
+    <div class="panel" id="slipPayPanel" style="margin-top:14px">
+      <h3>Payment তথ্য — Print Slip-এ ছাপা হবে</h3>
+      <p class="small muted" style="margin:0">Payment Mode, Bank Name, Account Title ও <strong>Account Number একবার বসালে সেভ থাকবে</strong> (Cloud Sync চালু থাকলে Cloud-এও সেভ ও sync হবে; Settings Export-এও যাবে)। <strong>Account Number software-এ আগে থেকে বসানো নেই — এখানে নিজে বসিয়ে দিন।</strong> Cheque No, Payment Date ও PF Close / Resign Date এই কর্মীর জন্য আলাদা।</p>
+      <div class="controls-grid">
+        <label class="field">Payment Mode<input type="text" id="slipPayMode" aria-label="Payment Mode" placeholder="Cheque"></label>
+        <label class="field">Bank Name<input type="text" id="slipPayBank" aria-label="Bank Name" placeholder="Dhaka Bank PLC"></label>
+        <label class="field">Account Title<input type="text" id="slipPayAccountTitle" aria-label="Account Title"></label>
+        <label class="field">Account Number<input type="text" id="slipPayAccountNumber" aria-label="Account Number" placeholder="Account number বসান" autocomplete="off"><span class="hint">একবার বসালেই সেভ থাকবে — প্রতিবার বসাতে হবে না।</span></label>
+        <label class="field">Cheque No (if applicable) — এই কর্মীর<input type="text" id="slipChequeNo" aria-label="Cheque No" placeholder="Cheque নম্বর বসান"></label>
+        <label class="field">Payment Date — এই কর্মীর<input type="date" id="slipPaymentDate" aria-label="Payment Date"></label>
+        <label class="field">PF Close / Resign Date (Settlement Date)<input type="date" id="slipCloseDate" aria-label="PF Close Resign Date"><span class="hint">বদলালে এই কর্মীর Settlement Date-ই বদলাবে — Membership/Service Period ও হিসাব নতুন করে হবে।</span></label>
+      </div>
+    </div>
     <section id="slipSection" aria-label="Printable settlement slip"></section>
   </div>
   <div class="page-nav-row"><button class="btn" type="button" data-goto="ledger">← আগের page: Month-wise PF Ledger</button><button class="btn primary" type="button" data-goto="certificate">পরের page: Trustee Certificate →</button></div>
@@ -1158,7 +1218,7 @@
           <tr><td><strong>21</strong></td><td>Calculation of Profit: নির্দিষ্ট হার নেই, ৩০ জুন net income নির্ধারণ (ক); জমার তারিখ থেকে ৩০ জুন পর্যন্ত সময় অনুযায়ী সুদ (খ); অসম্পূর্ণ বছরে মৃত্যু/চাকরি শেষে Trustee নির্ধারণ (গ); অবণ্টিত অর্থ ফান্ডের আয়, সমান বণ্টন (ঘ)।</td><td>উপরে বিস্তারিত — time-weighted Bank Interest, Trustee ঘর, সমান বণ্টন।</td></tr>
           <tr><td><strong>22</strong></td><td>Assignment/mortgage/lien/charge, court attachment বা insolvency হলে অর্থ ফান্ডে বাজেয়াপ্ত; Trustee-রা বিবেচনায় সদস্য/পরিবারের কল্যাণে স্বেচ্ছায় অবসর বা মৃত্যুর মতো করে দিতে পারেন।</td><td>Forfeiture flag ও সতর্কতা; বাজেয়াপ্ত অঙ্ক নিশ্চিত করলেই সমান বণ্টনে (Rule 21(d)) যাবে, নিজে থেকে নয়।</td></tr>
           <tr><td><strong>23</strong></td><td>Withdrawal as advance: হিসাবে জমা মোটের (own + company + dividends) সর্বোচ্চ 80%, বিয়ে/চিকিৎসা/flat-বাড়ির জন্য; আগের advance শোধ না হলে নতুন নয়; সর্বোচ্চ 60 কিস্তি, কিস্তি মাসিক মজুরির ১/৩-এর বেশি নয়; সুদ হিসেবে অতিরিক্ত একটি কিস্তি (60 হলে মোট 61)।</td><td>Advance calculator: মোট জমা, 80% সর্বোচ্চ, উদ্দেশ্য, আগের বকেয়া block, requested যাচাই, কিস্তি ও ১/৩ মজুরির সীমা (Basic/Gross/হাতে বসানো ভিত্তি), minimum কিস্তি, schedule CSV ও advance slip; final settlement-এ বকেয়া advance set-off।</td></tr>
-          <tr><td><strong>24</strong></td><td>প্রদেয় অঙ্ক দুইজন Trustee-র স্বাক্ষরিত certificate দিয়ে নির্ধারিত হবে।</td><td>আলাদা <strong>Trustee Certificate page (৭)</strong> — Word format-এর formal certificate (Section 1–7), দুই Trustee-র স্বাক্ষরে শেষ; Settlement Slip (৬) শুধু হিসাবের voucher, certificate নয়।</td></tr>
+          <tr><td><strong>24</strong></td><td>প্রদেয় অঙ্ক দুইজন Trustee-র স্বাক্ষরিত certificate দিয়ে নির্ধারিত হবে।</td><td>আলাদা <strong>Trustee Certificate page (৭)</strong> — Word format-এর formal certificate (Section 1–7), দুই Trustee-র স্বাক্ষরে শেষ; Settlement Slip (৬) হলো Final Settlement Form, certificate নয়।</td></tr>
           <tr><td><strong>27</strong></td><td>ফান্ড বন্ধ (winding up) হলে নিজের ও Company contribution-এর সব প্রাপ্য অঙ্ক credit হবে।</td><td>Winding Up mode (Setup): চালু করলে tier নির্বিশেষে CPF সবার প্রাপ্য, “Rule 27 + বিধি ২৬৩(৩) শর্তাংশ” হিসেবে চিহ্নিত।</td></tr>
           <tr><td><strong>নিশ্চিত নিয়ম ও বাকি বিষয়</strong></td><td>13-I (service) বনাম 13-II/III (membership) সম্পর্ক 22 Dec 2026-এ নিশ্চিত: service ২ বছর পূর্ণ হলেই Membership ১ বছরের কম হলেও CPFসহ পুরো টাকা। Membership প্রত্যাহারে (Rule 7) service ≥2 বছর হলে বিধি ২৬৩(২) অনুযায়ী CPF Payable <strong>lock</strong> — Trustee toggle-এ Not payable করা যাবে না; service &lt;2 বছর হলে আগের default/toggle (Membership &gt;1 বছর হলে Payable, দুটোই কম হলে Not payable) বহাল। Rule 23-এর ১/৩ সীমায় মজুরির ভিত্তি (basic না gross) বেছে নেওয়ার option আছে।</td><td>Rule 13-I স্থির নিয়ম — Setup-এ lock, পুরনো settings-এ বন্ধ থাকলেও import-এ নিয়ম বদলাবে না (notice দেখাবে)।</td></tr>
         </tbody></table></div>
@@ -1686,6 +1746,12 @@ var S={
   quickMatchedKey:null,quickMatches:[],quickQuery:'',
   page:'upload', /* upload | setup | id | detail | ledger | slip | list | register — one page visible at a time */
   trustee1:'',trustee2:'',preparedBy:'',checkedBy:'',trustee1Desig:'',trustee2Desig:'',fundAddress:'', /* Rule 24 certificate signatories + header (editable, never hardcoded) */
+  /* Final Settlement Form payment block (Word form defaults; account
+     number deliberately BLANK in code — user enters it once, then it
+     is saved in settings/cloud like the other setup fields) */
+  payMode:'Cheque',payBank:'Dhaka Bank PLC',
+  payAccountTitle:'OMC FOOTWEAR LIMITED EMPLOYEES CONTRIBUTORY PROVIDENT FUND',
+  payAccountNumber:'',
   windingUp:false, /* Rule 27 fund closure mode */
   investedAmount:'', /* Rule 17 invested amount vs 50% limit */
   annualYear:null,fullAudit:null
@@ -3390,12 +3456,15 @@ function exportSettings(){
         certPayee:ov.certPayee,certPayRef:ov.certPayRef,certPayDate:ov.certPayDate,
         certCpfPayable:ov.certCpfPayable,certRuleRef:ov.certRuleRef,
         certOtherDed:ov.certOtherDed,certOtherDedLabel:ov.certOtherDedLabel,
-        certWitness:ov.certWitness};}
+        certWitness:ov.certWitness,slipChequeNo:ov.slipChequeNo,
+        slipPaymentDate:ov.slipPaymentDate};}
   });
   var data={app:'PF Settlement Software',version:5,
     trustee1:S.trustee1||'',trustee2:S.trustee2||'',preparedBy:S.preparedBy||'',
     checkedBy:S.checkedBy||'',trustee1Desig:S.trustee1Desig||'',
     trustee2Desig:S.trustee2Desig||'',fundAddress:S.fundAddress||'',
+    payMode:S.payMode||'Cheque',payBank:S.payBank||'Dhaka Bank PLC',
+    payAccountTitle:S.payAccountTitle||'',payAccountNumber:S.payAccountNumber||'',
     windingUp:!!S.windingUp,investedAmount:S.investedAmount,fullById:fullById,
     exportedAt:new Date().toISOString(),
     baseType:S.quick.baseType,creditConvention:S.creditConvention,
@@ -3432,6 +3501,9 @@ async function importSettings(file){
     S.preparedBy=data.preparedBy||'';S.checkedBy=data.checkedBy||'';
     S.trustee1Desig=data.trustee1Desig||'';S.trustee2Desig=data.trustee2Desig||'';
     S.fundAddress=data.fundAddress||'';S.windingUp=!!data.windingUp;
+    S.payMode=data.payMode||'Cheque';S.payBank=data.payBank||'Dhaka Bank PLC';
+    S.payAccountTitle=data.payAccountTitle||'OMC FOOTWEAR LIMITED EMPLOYEES CONTRIBUTORY PROVIDENT FUND';
+    S.payAccountNumber=data.payAccountNumber||'';
     S.investedAmount=(data.investedAmount==null?'':data.investedAmount);
     S.quick.baseType=(data.baseType||(data.quick&&data.quick.baseType))==='own'?'own':'total';
     /* Rule 13-I is now the confirmed fixed rule: an old settings file
@@ -3536,7 +3608,8 @@ async function importSettings(file){
          'rejoin','rejoinDate','rejoinNote','forfeiture','forfeitureNote','forfeitureAmount',
          'certNo','certDate','certAppDate','certApprovalDate','certApprovalRef',
          'certEffectiveDate','certPayMode','certPayee','certPayRef','certPayDate',
-         'certCpfPayable','certRuleRef','certOtherDed','certOtherDedLabel','certWitness']
+         'certCpfPayable','certRuleRef','certOtherDed','certOtherDedLabel','certWitness',
+         'slipChequeNo','slipPaymentDate']
         .forEach(function(k){if(fv[k]!==undefined) ovF[k]=fv[k];});
         if(Array.isArray(fv.nominees)) ovF.nominees=fv.nominees;
       }
@@ -4231,6 +4304,7 @@ function renderDetail(){
     if($('certPrintBtn')) $('certPrintBtn').disabled=true;
     if($('certDownloadBtn')) $('certDownloadBtn').disabled=true;
     $('certSection').innerHTML='';$('certPanelBox').innerHTML='';S._certPanelKey=null;
+    if(typeof syncSlipPayInputs==='function') syncSlipPayInputs();
     $('certNotice').innerHTML='<div class="empty" style="margin-top:18px">এখনো কোনো কর্মী বেছে নেওয়া হয়নি। <strong>ID Settlement page</strong>-এ Employee ID বসিয়ে Settlement-এর কারণে <strong>Membership প্রত্যাহার (Rule 7)</strong> বেছে নিলে এখানে Trustee Certificate আসবে।'+
       '<div style="margin-top:12px"><button class="btn navy" type="button" data-goto="id">ID Settlement page-এ যান →</button></div></div>';
     return;
@@ -4638,6 +4712,7 @@ function updateDetailSummary(){
   if($('slipPrintBtn')) $('slipPrintBtn').disabled=false;
   /* keep printable slip voucher in sync (certificate renders separately) */
   $('slipSection').innerHTML=slipInnerHTML(emp,ov,calc);
+  if(typeof syncSlipPayInputs==='function') syncSlipPayInputs();
 }
 </script>
 <script>
@@ -4656,7 +4731,7 @@ function ensureFullOverride(ov,emp){
   if(ov.advPurpose===undefined) ov.advPurpose='marriage';
   if(ov.advPrevOutstanding===undefined) ov.advPrevOutstanding='';
   if(ov.advRequested===undefined) ov.advRequested='';
-  if(ov.advInstallments===undefined) ov.advInstallments=60;
+  if(ov.advInstallments===undefined) ov.advInstallments=2; /* default 2 (user, 26 Dec 2026); customizable 1-60, Rule 23 max stays 60. Saved per-employee values are kept. */
   if(ov.advWageBasis===undefined) ov.advWageBasis=(emp&&emp.gross!=null)?'gross':'basic';
   if(ov.advWages===undefined) ov.advWages='';
   if(ov.advStart===undefined) ov.advStart='';
@@ -4690,6 +4765,8 @@ function ensureFullOverride(ov,emp){
   if(ov.certOtherDed===undefined) ov.certOtherDed='';
   if(ov.certOtherDedLabel===undefined) ov.certOtherDedLabel='';
   if(ov.certWitness===undefined) ov.certWitness='';
+  if(ov.slipChequeNo===undefined) ov.slipChequeNo='';
+  if(ov.slipPaymentDate===undefined) ov.slipPaymentDate='';
   return ov;
 }
 function numOr0(v){var n=parseFloat(v);return isFinite(n)?n:0;}
@@ -5044,7 +5121,7 @@ function fullRulesPanelsHTML(emp,ov){
     '<label class="field">আগের advance বকেয়া (৳)<input type="number" id="advPrev" min="0" step="1" value="'+esc(ov.advPrevOutstanding)+'" placeholder="না থাকলে খালি/০" aria-label="আগের advance বকেয়া">'+
       '<span class="hint">বকেয়া থাকলে নতুন advance বন্ধ (Rule 23)।</span></label>'+
     '<label class="field">Requested advance (৳)<input type="number" id="advRequested" min="0" step="1" value="'+esc(ov.advRequested)+'" placeholder="খালি = সর্বোচ্চ 80%" aria-label="Requested advance"><span class="hint">পুরো টাকায় — ভগ্নাংশ নয়। কিস্তিও পুরো টাকায়; শেষ মূল কিস্তিতে বাকি অঙ্ক সমন্বয় হবে (যেমন ৳20,000 ÷ 12 = 11টি ৳1,667 + শেষটি ৳1,663)।</span></label>'+
-    '<label class="field">কিস্তির সংখ্যা (সর্বোচ্চ 60)<input type="number" id="advInstallments" min="1" max="60" step="1" value="'+esc(ov.advInstallments)+'" aria-label="কিস্তির সংখ্যা"></label>'+
+    '<label class="field">কিস্তির সংখ্যা (সর্বোচ্চ 60)<input type="number" id="advInstallments" min="1" max="60" step="1" value="'+esc(ov.advInstallments)+'" aria-label="কিস্তির সংখ্যা"><span class="hint">Default <strong>2</strong> — চাইলে 1–60 পর্যন্ত বদলানো যাবে। Rule 23: সর্বোচ্চ 60 কিস্তি, কোনো কিস্তি মাসিক মজুরির ১/৩-এর বেশি নয়, সুদ হিসেবে অতিরিক্ত ১টি কিস্তি।</span></label>'+
     '<label class="field">মজুরির ভিত্তি (Wage basis)<select id="advWageBasis" aria-label="মজুরির ভিত্তি">'+
       '<option value="gross"'+(ov.advWageBasis==='gross'?' selected':'')+'>Gross (file-এর সর্বশেষ: '+(emp.gross!=null?fmt(emp.gross):'নেই')+')</option>'+
       '<option value="basic"'+(ov.advWageBasis==='basic'?' selected':'')+'>Basic (file-এর সর্বশেষ: '+(emp.basic!=null?fmt(emp.basic):'নেই')+')</option>'+
@@ -5539,6 +5616,22 @@ function syncFullSetupInputs(){
   if($('windingUpInput')) $('windingUpInput').checked=!!S.windingUp;
   if($('investedInput')) $('investedInput').value=(S.investedAmount===''||S.investedAmount==null)?'':S.investedAmount;
 }
+function syncSlipPayInputs(){
+  function set(id,val,disabled){
+    var el=$(id); if(!el) return;
+    if(document.activeElement!==el) el.value=(val==null?'':val);
+    el.disabled=!!disabled;
+  }
+  set('slipPayMode',S.payMode||'Cheque');
+  set('slipPayBank',S.payBank||'Dhaka Bank PLC');
+  set('slipPayAccountTitle',S.payAccountTitle||'');
+  set('slipPayAccountNumber',S.payAccountNumber||'');
+  var emp=S.employees.filter(function(e){return e.key===S.quickMatchedKey;})[0]||null;
+  var ov=emp?ensureOverride(emp):null;
+  set('slipChequeNo',ov?ov.slipChequeNo:'',!emp);
+  set('slipPaymentDate',ov?ov.slipPaymentDate:'',!emp);
+  set('slipCloseDate',ov?(ov.leaving||''):'',!emp);
+}
 function bindFullSetup(){
   function on(id,fn){var el=$(id); if(el){el.addEventListener('input',fn);el.addEventListener('change',fn);}}
   on('trustee1Input',function(){S.trustee1=this.value;renderDetail();});
@@ -5559,7 +5652,22 @@ function bindFullSetup(){
     computeAllocations();renderQuick();renderSummary();renderInvestRegister();
     renderEmployees();renderDetail();
   });
+  /* Final Settlement Form payment block: bank/account fields are global
+     setup (saved in settings/cloud); cheque no. + payment date are
+     per employee; PF Close/Resign date edits the Settlement Date. */
+  function slipEmp(){return S.employees.filter(function(e){return e.key===S.quickMatchedKey;})[0]||null;}
+  on('slipPayMode',function(){S.payMode=this.value;updateDetailSummary();});
+  on('slipPayBank',function(){S.payBank=this.value;updateDetailSummary();});
+  on('slipPayAccountTitle',function(){S.payAccountTitle=this.value;updateDetailSummary();});
+  on('slipPayAccountNumber',function(){S.payAccountNumber=this.value;updateDetailSummary();});
+  on('slipChequeNo',function(){var e=slipEmp();if(e){ensureOverride(e).slipChequeNo=this.value;updateDetailSummary();}});
+  on('slipPaymentDate',function(){var e=slipEmp();if(e){ensureOverride(e).slipPaymentDate=this.value;updateDetailSummary();}});
+  var closeEl=$('slipCloseDate');
+  if(closeEl) closeEl.addEventListener('change',function(){
+    var e=slipEmp(); if(e) applySettlementDateChange(e,this.value);
+  });
   syncFullSetupInputs();
+  syncSlipPayInputs();
 }
 /* ---------- live tests for the full-rules calculations ---------- */
 function fullRulesTests(){
@@ -5576,6 +5684,10 @@ function fullRulesTests(){
   check('Rule 23 schedule: 61টি row, শেষটি Interest, মূল বকেয়া শূন্য',
     sched.length===61&&/Interest/.test(sched[60].type)&&sched[59].remaining===0,
     sched.length+'টি কিস্তি');
+  var advDef=ensureFullOverride({},null),advSaved=ensureFullOverride({advInstallments:60},null);
+  check('Rule 23 কিস্তি: নতুন/default কিস্তি 2 (60 নয়), customize করা যাবে 1–60; আগে সেভ করা 60 থাকলে তা-ই থাকবে',
+    advDef.advInstallments===2&&advSaved.advInstallments===60,
+    'default '+advDef.advInstallments+' · saved '+advSaved.advInstallments);
   var a3=advanceCalcPure(100000,60000,10,9000,0);
   check('Rule 23: কিস্তি মজুরির ১/৩-এর বেশি হলে block ও minimum কিস্তি (60000 ÷ 3000 = 20)',
     a3.blocked&&a3.minInstallments===20,'কিস্তি '+fmt(a3.installment)+' > সীমা '+fmt(a3.wageCap)+' · minimum '+a3.minInstallments);
@@ -5832,186 +5944,243 @@ function certificateHTML(emp,ov,calc){
     ' &nbsp;·&nbsp; Page 2 of 2</div></div>'+
     '</div>';
 }
-function slipInnerHTML(emp,ov,calc){
-  /* Settlement Slip = compact calculation voucher ONLY, for every
-     settlement reason. The formal Trustee Certificate is a separate
-     document on its own page (৭): no certification paragraph,
-     certificate number, declaration, acknowledgement or seal here.
-     For membership withdrawal the voucher lines come from certCalc, so
-     the slip and the certificate always show identical amounts. */
+function slipInnerHTML(emp,ov,calc,standalone){
+  /* Settlement Slip = the user's Word form "Final Settlement Form —
+     Provident Fund (PF)" (PF_Final_Settlement_Form_Final.docx), filled
+     from the selected employee's calculation. The formal Trustee
+     Certificate stays a separate document on its own page (৭).
+     Amounts are the same authoritative whole-taka figures as the
+     detail page: for membership withdrawal they come from certCalc,
+     so slip and certificate always agree. PF stopped / employment
+     continues renders the balance-statement variant: adjusted title,
+     no payment block and no final-settlement declaration. */
+  ensureFullOverride(ov,emp);
   var t=calc.tenure,resign=calc.reason==='memberResign';
-  var pfStopped=calc.reason==='pfStopped';
+  var pfStopped=calc.reason==='pfStopped',death=calc.reason==='death';
   var cc=resign?certCalc(emp,ov,calc):null,ca=cc?cc.amounts:null;
-  var today=new Date();
-  var todayStr=today.getDate()+' '+MONTH_NAMES[today.getMonth()]+' '+today.getFullYear();
-  var docTitle=pfStopped?'Account Balance Statement':'PF Settlement Slip';
-  function line(label,amount,opts){
-    opts=opts||{};
-    return '<tr'+(opts.cls?' class="'+opts.cls+'"':'')+'><td>'+esc(label)+
-      (opts.note?' <span style="color:#5b6f82">('+esc(opts.note)+')</span>':'')+
-      '</td><td class="r">'+(opts.neg?'−'+fmt(Math.abs(amount)):fmt(amount))+
-      (opts.excluded?' <span class="excluded-line">(বাদ)</span>':'')+'</td></tr>';
+  function amt(n){
+    var v=roundTaka(n||0);
+    return (v<0?'−':'')+Math.abs(v).toLocaleString('en-IN');
   }
-  function sub(label,amount){
-    return '<tr class="sub"><td>'+esc(label)+'</td><td class="r">'+fmt(amount)+'</td></tr>';
+  function periodEN(from,to){
+    if(!from||!to||to<from) return '—';
+    var d=diffYMD(from,to);
+    return d?d.years+' years '+d.months+' months '+d.days+' days':'—';
   }
-  function fundYearSubs(kind){
-    return (emp.netIncomeRecs||[]).filter(function(r){
-      return ov.leaving&&ov.leaving>=r.fundYearEnd+'-06-30';
-    }).map(function(r){
-      return kind==='bank'
-        ?sub('· Fund Year ending 30 June '+r.fundYearEnd+' — pool '+fmt(r.bankPool)+
-          ', implied rate '+(r.impliedRate*100).toFixed(4)+'%, weighted base '+
-          fmt(r.totalWeighted)+' / মোট '+fmt(r.totalBase)+' ('+r.bankSharePct.toFixed(4)+'%)',
-          r.bankAllocated)
-        :sub('· Fund Year ending 30 June '+r.fundYearEnd+' — pool '+fmt(r.profitPool)+
-          ', year-end balance '+fmt(r.yearEndBalance)+' / মোট '+fmt(r.totalYearEndBalance)+
-          ' ('+r.profitSharePct.toFixed(4)+'%)',r.profitAllocated);
-    }).join('');
-  }
-  var rows='';
+  var bankAll=totalInterestOf(emp,ov),profitAll=calc.parts.investmentProfit;
+  var equalAll=emp.equalShareTotal||0;
+  var trusteeAll=calc.parts.hasTrustee?calc.parts.trustee:0;
+  var estimateAll=calc.parts.estimateIncluded?calc.parts.estimate:0;
+  var employerPayable,bankIn,profitIn,equalIn,trusteeIn,estimateIn;
+  var loanAdj,otherDed,taxAmt,netRounded,totalPayable,basisText;
   if(resign){
-    rows+=line('PF — নিজের contribution (Own contribution)',calc.ownAll);
-    rows+=cc.cpfPayable
-      ?line('CPF — Employer contribution (Company contribution)',calc.employerAll,
-          {note:(cc.locked?'বিধি ২৬৩(২) lock: Payable — ':'Trustee সিদ্ধান্ত: Payable — ')+cc.ruleRef})
-      :'<tr class="excluded-line"><td>CPF — Employer contribution — <strong>বাদ (Trustee সিদ্ধান্ত: Not payable)</strong> '+
-        '<span style="color:#5b6f82">('+esc(cc.ruleRef)+'; হিসাবে জমা '+fmt(calc.employerAll)+')</span></td>'+
-        '<td class="r">'+fmt(0)+'</td></tr>';
-    rows+=line('Bank Interest — whole amount (PF+CPF)',cc.bankInterest)+fundYearSubs('bank');
-    rows+=line('Investment Profit (Rule 13-V, tenure নির্বিশেষে)',calc.parts.investmentProfit)+fundYearSubs('profit');
-    rows+=line('সমান বণ্টনের ভাগ (Fund Income)',emp.equalShareTotal||0);
-    if(calc.parts.hasTrustee)
-      rows+=line('Trustee-নির্ধারিত সুদ/মুনাফা (অসম্পূর্ণ বছর)'+(ov.trusteeNote?' — '+ov.trusteeNote:''),calc.parts.trustee);
-    rows+=line('Gross Amount Payable',ca.gross,{cls:'gross'});
-    rows+=line('Less: বকেয়া advance set-off (Rule 23)',ca.advance,{neg:true});
-    rows+=line('Less: Income Tax deducted at source (Rules 20/24)',ca.tax,
-      {neg:true,note:cc.taxInfo.mode==='pct'?cc.taxInfo.pct+'% × '+cc.taxInfo.baseLabel:'সরাসরি অঙ্ক'});
-    if(ca.otherDed) rows+=line('Less: '+(ov.certOtherDedLabel||'অন্য কর্তন'),ca.otherDed,{neg:true});
-    rows+='<tr class="net"><td>Net Payable — nearest টাকায় round করা</td><td class="r">'+fmtTaka(ca.netRounded)+'</td></tr>'+
-      '<tr class="words"><td colspan="2">কথায়: <strong>'+esc(amountInWords(ca.netRounded))+'</strong></td></tr>';
+    employerPayable=cc.cpfPayable?calc.employerAll:0;
+    bankIn=cc.bankInterest;profitIn=profitAll;equalIn=equalAll;
+    trusteeIn=trusteeAll;estimateIn=0;
+    loanAdj=ca.advance;taxAmt=ca.tax;otherDed=round2(ca.tax+ca.otherDed);
+    netRounded=ca.netRounded;totalPayable=ca.gross;
+    basisText=cc.ruleRef+(cc.locked?'':' · Membership withdrawal (Rule 7), employment continues — amount determined by Trustee Certificate (Rule 24), page ৭');
   }else if(pfStopped){
-    rows+=line('PF — নিজের contribution',calc.ownAll);
-    rows+=line('CPF — Employer contribution (বাদ নয় — হিসাবে জমা)',calc.employerAll);
-    rows+=line('Bank Interest — whole amount (PF+CPF)',totalInterestOf(emp,ov))+fundYearSubs('bank');
-    rows+=line('Investment Profit (Rule 13-V, tenure নির্বিশেষে)',calc.parts.investmentProfit)+fundYearSubs('profit');
-    rows+=line('সমান বণ্টনের ভাগ (Fund Income)',emp.equalShareTotal||0);
-    rows+='<tr class="net"><td>হিসাবে জমা মোট (এখন payable নয়) — nearest টাকায় round করা</td><td class="r">'+fmtTaka(calc.balanceRounded)+'</td></tr>'+
-      '<tr class="words"><td colspan="2">কথায়: <strong>'+esc(amountInWords(calc.balanceRounded))+'</strong></td></tr>';
-    if(calc.withdrawal){
-      rows+=line('বাদ: Trustee-অনুমোদিত withdrawal (Trustee/withdrawal rules সাপেক্ষে, Rule 13 নয়)',calc.withdrawal,{neg:true});
-      rows+=line('Withdrawal বাদে হিসাবে জমা balance',calc.balanceAfter,{cls:'gross'});
-    }
+    employerPayable=calc.employerAll;
+    bankIn=bankAll;profitIn=profitAll;equalIn=equalAll;
+    trusteeIn=0;estimateIn=0;
+    loanAdj=0;taxAmt=0;otherDed=calc.withdrawal;
+    netRounded=calc.balanceAfter;totalPayable=calc.balance;
+    basisText='PF stopped, employment continues — balance statement, not final settlement; employer contribution standing to credit, not forfeited. Entitlement is decided at actual separation (Membership >1 year or service ≥2 years).';
   }else{
-    rows+=line('PF — নিজের contribution',calc.ownAll);
-    rows+=line('CPF — Employer contribution',calc.employerAll,{excluded:!ov.include.employer});
-    rows+=line('Bank Interest — whole amount (PF+CPF), সব tier-এই',totalInterestOf(emp,ov),
-      {excluded:!ov.include.interest})+fundYearSubs('bank');
-    rows+=line('Investment Profit (Rule 13-V, tenure নির্বিশেষে)',calc.parts.investmentProfit,
-      {excluded:!ov.include.profit})+fundYearSubs('profit');
-    if(calc.parts.hasTrustee)
-      rows+=line('Trustee-নির্ধারিত সুদ/মুনাফা (অসম্পূর্ণ বছর, নিয়ম গ)'+(ov.trusteeNote?' — '+ov.trusteeNote:''),
-        calc.parts.trustee,{excluded:!ov.include.trustee});
-    if(calc.parts.estimateIncluded)
-      rows+=line('আনুমানিক সুদ/মুনাফা (অসম্পূর্ণ বছর) — আনুমানিক (Trustee অনুমোদন সাপেক্ষ)',calc.parts.estimate);
-    rows+=line('সমান বণ্টনের ভাগ (Fund Income)',emp.equalShareTotal||0,{excluded:!ov.include.equal});
-    rows+=line('Gross Payable',calc.grossExact,{cls:'gross'});
-    rows+=line('Less: Income Tax deducted at source (Rules 20/24)',calc.tax,
-      {neg:true,note:(calc.taxInfo.mode==='pct'?calc.taxInfo.pct+'% × '+calc.taxInfo.baseLabel+' '+fmt(calc.taxInfo.base):'সরাসরি অঙ্ক')+' · taxable under head “salaries”'});
-    if(calc.advanceOutstanding)
-      rows+=line('Less: বকেয়া advance set-off (Rule 23)',calc.advanceOutstanding,{neg:true});
-    rows+='<tr class="net"><td>Net Payable — nearest টাকায় round করা</td><td class="r">'+fmtTaka(calc.payable)+'</td></tr>'+
-      '<tr class="words"><td colspan="2">কথায়: <strong>'+esc(amountInWords(calc.roundedPayable))+'</strong></td></tr>';
+    employerPayable=ov.include.employer?calc.employerAll:0;
+    bankIn=ov.include.interest?bankAll:0;
+    profitIn=ov.include.profit?profitAll:0;
+    equalIn=ov.include.equal?equalAll:0;
+    trusteeIn=ov.include.trustee?trusteeAll:0;
+    estimateIn=estimateAll;
+    loanAdj=calc.advanceOutstanding;taxAmt=calc.tax;otherDed=calc.tax;
+    netRounded=calc.roundedPayable;totalPayable=calc.grossExact;
+    basisText=t.entitlementClause;
   }
-  return '<div class="voucher-head"><div><div class="co">OMC Footwear Limited</div>'+
-    '<div class="fund">Employees’ Contributory Provident Fund</div></div>'+
-    '<div class="docbox"><span class="doc">'+esc(docTitle)+'</span>'+
-    '<div class="vdate">Slip-এর তারিখ: '+todayStr+(S.isDemo?' · ডেমো ডেটা (কাল্পনিক)':'')+'</div></div></div>'+
-    (resign?'<p class="voucher-note"><strong>Membership প্রত্যাহার (Rule 7), চাকরি চলমান</strong> — এটি শুধু হিসাবের slip; '+
-      'আনুষ্ঠানিক <strong>Trustee Certificate আলাদা page-এ (৭)</strong> তৈরি হবে, অঙ্ক দুই জায়গাতেই একই। '+
-      'CPF '+(cc.cpfPayable?'<strong>Payable</strong>':'<strong>Not payable</strong>')+
-      (cc.locked?' — <strong>বিধি ২৬৩(২) lock:</strong> '+esc(BIDHI_LOCK_NOTE)+' ('+esc(cc.ruleRef)+')।</p>'
-        :' — Trustee সিদ্ধান্ত ('+esc(cc.ruleRef)+'), Certificate page-এ বদলানো যাবে।</p>')
-     :pfStopped?'<p class="voucher-note"><strong>PF বন্ধ, চাকরি চলমান — এটি final settlement নয়।</strong> '+
-      'হিসাবে জমা balance-এর statement; CPF বাজেয়াপ্ত নয়, এখন payable নয়।</p>':'')+
-    (ov.forfeiture?'<p class="voucher-note" style="border-color:#c0392b;background:#fdf0ef">'+
-      '<strong>Forfeiture case (Rule 22)</strong>'+(ov.forfeitureNote?' — '+esc(ov.forfeitureNote):'')+
-      '। Trustee-দের বিবেচনামূলক সিদ্ধান্ত ছাড়া payment নয়।</p>':'')+
-    '<table><tbody>'+
-    '<tr><th style="width:26%">কর্মীর নাম</th><td><strong>'+esc(emp.name||'—')+'</strong></td>'+
-    '<th style="width:20%">Employee ID</th><td>'+esc(emp.id||'—')+'</td></tr>'+
-    '<tr><th>Department / Section</th><td>'+esc([emp.dept,emp.section].filter(Boolean).join(' · ')||'—')+'</td>'+
-    '<th>Designation</th><td>'+esc(emp.designation||'—')+(emp.empType?' ('+esc(emp.empType)+')':'')+'</td></tr>'+
-    '<tr><th>Join Date</th><td>'+fmtDate(ov.joining)+'</td>'+
-    '<th>PF Membership শুরু</th><td>'+esc(membershipDisplay(emp))+'</td></tr>'+
-    '<tr><th>'+(resign?'Withdrawal Effective Date':'Settlement Date (এই কর্মীর)')+'</th><td>'+
-      (resign?fmtDate(cc.effectiveDate):fmtDate(ov.leaving)+' ('+esc(settlementDateSource(emp))+')')+'</td>'+
-    '<th>PF Membership Time</th><td><strong>'+esc(resign?cc.membershipTenure:t.display)+'</strong></td></tr>'+
-    '<tr><th>Service Period (Join Date → '+(resign?'Withdrawal Effective Date':'Settlement Date')+')</th><td colspan="3"><strong>'+
-      esc(resign?cc.serviceTenure:t.serviceDisplay)+'</strong></td></tr>'+
-    '<tr><th>Settlement-এর কারণ</th><td colspan="3"><strong>'+esc(REASON_LABEL[calc.reason])+'</strong>'+
-      (S.windingUp?' · <strong>Fund Winding Up (Rule 27)</strong>':'')+
-      (ov.rejoin?' · Rejoin case (Rule 6c)'+(ov.rejoinDate?' — rejoin '+fmtDate(ov.rejoinDate):''):'')+'</td></tr>'+
-    (calc.reason==='death'?(function(){
-      var nv=nomineeValidation(ov);
-      if(nv.list.length) return '<tr><th>Payment যাঁদের (Nominee, Rules 8/9/25)</th><td colspan="3">'+
-        nv.list.map(function(n){return '<strong>'+esc(n.name)+'</strong>'+(n.rel?' ('+esc(n.rel)+')':'')+
-          ' — '+numOr0(n.share)+'%'+(n.minor?' · নাবালক, appointee: '+esc(n.appointee||'—'):'');}).join('<br>')+
-        '<br><span style="color:#5b6f82">Share মোট '+nv.total+'% · Company contributionসহ পুরো অঙ্ক কোনো কর্তন ছাড়া nominee-দের জন্য Trustee-র কাছে রাখা (Rule 25)।</span></td></tr>';
-      return '<tr><th>Payment যাঁদের (Rules 8/9/25)</th><td colspan="3">Nominee বসানো হয়নি — <strong>legal representative/heirs</strong>-দের প্রাপ্য। প্রয়োজনীয় certificate: death certificate, succession/legal heir certificate, উত্তরাধিকারীদের পরিচয়পত্র। Company contributionসহ পুরো অঙ্ক কোনো কর্তন ছাড়া Trustee-র কাছে রাখা হবে (Rule 25)।</td></tr>';
-    })():'')+
-    '<tr><th>Rule tier</th><td colspan="3">'+
-      (pfStopped?'প্রযোজ্য নয় (balance statement — final settlement নয়)'
-       :resign?'Membership প্রত্যাহার — '+(cc.locked?'CPF Payable (বিধি ২৬৩(২) lock)':'CPF Trustee সিদ্ধান্ত সাপেক্ষ')+' ('+esc(cc.ruleRef)+')'
-       :esc(TIER_LABEL[calc.tier])+(ov.death?' — Death case':'')+' · CPF: '+esc(t.entitlementClause))+
-      '</td></tr>'+
-    '<tr><th>PF contribution মাস</th><td colspan="3">'+emp.contributionMonths+' মাস ('+
-      ((emp.firstPFMonth||emp.firstMonth)?esc((emp.firstPFMonth||emp.firstMonth).label):'—')+' → '+
-      (emp.lastMonth?esc(emp.lastMonth.label):'—')+') · মাস অনুযায়ী বিস্তারিত Month-wise PF Ledger page-এ (৫)</td></tr>'+
+  var interestTotal=round2(bankIn+profitIn+equalIn+trusteeIn+estimateIn);
+  var subTotal=round2(calc.ownAll+employerPayable);
+  var otherLabel=pfStopped
+    ?(calc.withdrawal?'Other Deduction (Trustee-approved withdrawal)':'Other Deduction')
+    :(otherDed>0
+      ?(resign&&ca.otherDed>0&&ca.tax>0
+        ?'Other Deduction (Income Tax '+fmt(ca.tax)+' + '+(ov.certOtherDedLabel||'other deduction')+' '+fmt(ca.otherDed)+')'
+        :taxAmt>0?'Other Deduction (Income Tax deducted at source)'
+        :'Other Deduction'+(resign&&ov.certOtherDedLabel?' ('+ov.certOtherDedLabel+')':''))
+      :'Other Deduction');
+  function row(label,amount,cls,note){
+    return '<tr'+(cls?' class="'+cls+'"':'')+'><td>'+esc(label)+
+      (note?' <span class="excluded-note">'+esc(note)+'</span>':'')+
+      '</td><td class="r">'+amt(amount)+'</td></tr>';
+  }
+  function sub(label,included,standing){
+    var excluded=standing&&Math.abs(included-standing)>0.005;
+    return row(label,included,'sub',excluded
+      ?'— excluded (standing to credit '+fmt(standing)+')':'');
+  }
+  var interestSubs=sub('Bank Interest (whole amount PF+CPF)',bankIn,bankAll)+
+    sub('Investment Profit (Rule 13-V)',profitIn,profitAll)+
+    ((equalAll||equalIn)?sub('Equal distribution share of fund income',equalIn,equalAll):'')+
+    ((trusteeAll||trusteeIn)?sub('Trustee-determined interest/profit (partial year)'+
+      (ov.trusteeNote?' — '+ov.trusteeNote:''),trusteeIn,trusteeAll):'')+
+    (estimateIn?row('Estimated interest/profit (partial year — Trustee approval pending)',estimateIn,'sub'):'');
+  var closeDate=resign?cc.effectiveDate:(ov.leaving||'');
+  var joining=ov.joining||emp.joining||'';
+  function info(k,v){
+    return '<div class="row"><span class="k">'+esc(k)+':</span>'+
+      '<span class="v">'+esc(v||'—')+'</span></div>';
+  }
+  var reasonEN={separation:'Separation (final settlement)',
+    death:'Death (Rule 13-IV)',pfStopped:'PF stopped, employment continues',
+    memberResign:'Membership withdrawal (Rule 7)'}[calc.reason]||calc.reason;
+  var deathNote='';
+  if(death){
+    var nv=nomineeValidation(ov);
+    deathNote=nv.list.length
+      ?' Payment to nominee(s): '+nv.list.map(function(n){
+          return n.name+(n.rel?' ('+n.rel+')':'')+' — '+numOr0(n.share)+'%'+
+            (n.minor?', minor, appointee: '+(n.appointee||'—'):'');
+        }).join('; ')+' (Rules 8/9/25, বিধি ২৬৪).'
+      :' No nominee recorded — payable to legal representative/heirs on verification of death and succession certificates (Rules 8/9/25, বিধি ২৬৪).';
+  }
+  var BLANK='__________________';
+  function payRow(k,v,cls){
+    return '<div class="pay-row"><span>'+esc(k)+'</span><span>:</span>'+
+      '<span class="v'+(cls?' '+cls:'')+'">'+esc(v||BLANK)+'</span></div>';
+  }
+  var signCells=[['Prepared By','Payroll',S.preparedBy],
+    ['Audited By','Internal Audit',S.checkedBy],
+    ['Reviewed by','Head of HRD',''],
+    ['Recommended By','Head of F&A',''],
+    ['Approved By','MD/ COO','']].map(function(c){
+      return '<div class="cell"><div class="role">'+esc(c[0])+':</div>'+
+        '<div>'+esc(c[1])+'</div>'+
+        (c[2]?'<div class="who">'+esc(c[2])+'</div>':'')+'</div>';
+    }).join('');
+  return '<div class="form-head">'+
+    (standalone?'':'<img class="form-logo" src="data:image/png;base64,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" alt="OMC">')+
+    '<div class="form-co">OMC Footwear Limited</div>'+
+    '<div class="form-addr">Nolpathor, Kanchan, Rupganj, Narayanganj</div>'+
+    '<div class="form-title">'+(pfStopped?'Account Balance Statement':'Final Settlement Form')+'</div>'+
+    '<div class="form-sub">Provident Fund (PF)</div></div>'+
+    '<div class="form-h">Employee Information</div>'+
+    '<div class="emp-info">'+
+    info('Employee Name',emp.name)+info('Employee ID',emp.id)+
+    info('Designation',emp.designation)+info('Department',emp.dept)+
+    info('Section',emp.section)+info('PF Start Date',ov.membership?fmtDate(ov.membership):'')+
+    info('Date of Joining',joining?fmtDate(joining):'')+
+    info('PF Close Date',closeDate?fmtDate(closeDate):'')+
+    info('Resign Date',pfStopped?'—':(closeDate?fmtDate(closeDate):''))+
+    info('Total PF Membership Period',periodEN(ov.membership,closeDate))+
+    info('Total Service Period',periodEN(joining,closeDate))+
+    info('Settlement Reason',reasonEN)+
+    '</div>'+
+    '<table class="form-table"><tbody>'+
+    '<tr class="head"><td>PF Contribution Statement: (A)</td><th class="r">Amount (Tk)</th></tr>'+
+    row('Employee Contribution (Total)',calc.ownAll)+
+    row('Employer Contribution (Total)',employerPayable,'',
+      (employerPayable===0&&calc.employerAll>0)
+        ?(resign?'— Not payable (Trustee decision); standing to credit '+fmt(calc.employerAll)
+                :'— Excluded, not payable; standing to credit '+fmt(calc.employerAll)):'')+
+    row('Sub Total',subTotal,'total-row')+
+    row('Add: Interest',interestTotal)+interestSubs+
+    row(pfStopped?'Total PF Balance Standing':'Total PF Payable',totalPayable,'total-row')+
+    '<tr class="head"><td>Adjustment: (B)</td><td class="r"></td></tr>'+
+    row('Loan/Advance Adjustment',loanAdj)+
+    row(otherLabel,otherDed)+
+    '<tr class="net"><td>'+(pfStopped
+      ?(calc.withdrawal?'Balance after Withdrawal (A-B):':'Total Balance Standing (A-B):')
+      :'Net Payable Amount (A-B):')+'</td><td class="r">'+amt(netRounded)+'</td></tr>'+
+    '<tr class="words"><td colspan="2">Amount in Words: <strong>'+
+      esc(amountInWords(netRounded))+'</strong></td></tr>'+
     '</tbody></table>'+
-    '<h3 style="margin:16px 0 4px">'+(pfStopped?'Account Balance — হিসাব':'Settlement Calculation — হিসাব')+'</h3>'+
-    '<table class="calc"><thead><tr><th>বিবরণ</th><th class="r">Amount (পুরো টাকা)</th></tr></thead>'+
-    '<tbody>'+rows+'</tbody></table>'+
-    '<p style="font-size:.88rem;margin:10px 0 0">'+(pfStopped
-      ?'<strong>PF বন্ধ, চাকরি চলমান:</strong> '+esc(PF_STOPPED_NOTICE)
-      :resign?'<strong>Membership প্রত্যাহার (Rule 7):</strong> চাকরি চলমান থাকে; প্রদেয় অঙ্ক দুইজন Trustee-র স্বাক্ষরিত '+
-        'certificate দিয়ে নির্ধারিত হবে (Rule 24) — সেই formal certificate আলাদা page-এ (৭)।'
-      :'<strong>প্রযোজ্য Rule:</strong> '+esc(ruleAppliedText(calc.tier,calc.tenure)))+
-    '<br><strong>'+esc(MEMBERSHIP_NOTE)+'</strong> Contribution: Employee ৭% + Employer ৭% of Basic Salary · '+
-    'Bank Interest whole amount (PF+CPF)-এর ওপর, নির্দিষ্ট হার নেই, প্রতি ৩০ জুন time-weighted ভিত্তিতে জমা; '+
-    'Investment Profit সব সদস্যের, tenure নির্বিশেষে, year-end balance-এর অনুপাতে (Rule 13-V)।</p>'+
-    '<p style="font-size:.83rem;color:#5b6f82;margin:8px 0 0">Source file: '+esc(S.sourceName||'—')+
-    ' · হিসাব PF ও CPF থেকে করা'+
-    (emp.sourceTotalRows?'; file-এর source Total column (reference: '+fmt(emp.sourceTotalTotal)+') থেকে নেওয়া হয়নি':'')+'।'+
-    ((ov.openingOwn||ov.openingEmployer)?' Opening balance ব্যবহারকারী বসিয়েছেন।':' Opening balance বসানো হয়নি।')+
-    ' সব Amount পুরো টাকায় round করা — ভগ্নাংশ নয়; প্রতিটি line আলাদাভাবে round হওয়ায় যোগফলে ১–২ টাকার পার্থক্য দেখাতে পারে, মোট অঙ্কটিই প্রযোজ্য।</p>'+
-    '<div class="sign-row"><div class="line">Prepared by'+(S.preparedBy?'<br>'+esc(S.preparedBy):'')+'</div>'+
-    '<div class="line">Checked by'+(S.checkedBy?'<br>'+esc(S.checkedBy):'')+'</div>'+
-    '<div class="line">Approved by</div></div>';
+    (pfStopped?''
+      :'<div class="payment">'+
+        payRow('Payment Mode',S.payMode||'Cheque')+
+        payRow('Bank Name',S.payBank||'Dhaka Bank PLC')+
+        payRow('Account Title',S.payAccountTitle,'acct-title')+
+        payRow('Account Number',S.payAccountNumber)+
+        payRow('Cheque No (if applicable)',ov.slipChequeNo)+
+        payRow('Payment Date',ov.slipPaymentDate?fmtDate(ov.slipPaymentDate):'')+
+        '</div>')+
+    '<p class="basis-line"><strong>Basis:</strong> '+esc(basisText)+esc(deathNote)+
+    (ov.forfeiture?' <strong>Forfeiture case (Rule 22)</strong>'+
+      (ov.forfeitureNote?' — '+esc(ov.forfeitureNote):'')+
+      '; payment only on Trustees’ discretionary decision.':'')+
+    (S.windingUp&&!pfStopped?' Fund Winding Up (Rule 27).':'')+
+    (S.isDemo?' Demo data (fictional).':'')+
+    ' Amounts in whole taka; the Net Payable figure governs if line rounding differs by 1–2 taka.</p>'+
+    '<p class="declaration">'+(pfStopped
+      ?'This statement shows the balance standing to the credit of the member in the Provident Fund as on the PF Close Date above. Employment continues; this is not a final settlement and no amount is payable by this statement.'
+      :'I hereby confirm that I have received my Provident Fund dues in full and final settlement and have no further claim.')+'</p>'+
+    '<div class="sig-block">'+
+    '<div>Signature'+(death?' (Nominee / Legal Heir)':'')+': <span class="sig-line"></span></div>'+
+    '<div>Name: <strong>'+esc(death?'':(emp.name||''))+'</strong>'+
+      (death?'<span class="sig-line"></span>':'')+'</div>'+
+    '<div>Date: <span class="sig-line"></span></div></div>'+
+    '<div class="sign-grid">'+signCells+'</div>'+
+    '<div class="trustee-cert"><p style="margin:0 0 14px">'+(pfStopped
+      ?'Certified that the above balance is standing to the credit of the member in the Provident Fund Trust account.'
+      :'Certified that the above payment has been made from Provident Fund Trust account.')+'</p>'+
+    '<div>Signature (PF Trustee): <span class="sig-line"></span>'+
+    (S.trustee1?' <strong>'+esc(S.trustee1)+'</strong>':'')+'</div></div>';
 }
 function slipStandaloneHTML(emp,ov,calc){
+  var pfStopped=calc.reason==='pfStopped';
   return '<!doctype html><html lang="bn"><head><meta charset="utf-8">'+
-    '<title>'+(calc.reason==='pfStopped'?'PF Account Balance Statement':'PF Settlement Slip')+
+    '<title>'+(pfStopped?'PF Account Balance Statement':'Final Settlement Form — Provident Fund (PF)')+
     ' — '+esc(emp.name||emp.id||'')+'</title><style>'+
-    'body{font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;color:#16283a;margin:24px}'+
-    '#slipSection{border:1px solid #b9c9d8;border-top:6px solid #0d3557;border-radius:6px;padding:22px 24px}'+
-    '.voucher-head{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:flex-start;justify-content:space-between;border-bottom:2px solid #0d3557;padding-bottom:12px;margin-bottom:14px}'+
-    '.voucher-head .co{font-size:1.25rem;font-weight:700;color:#0d3557}.voucher-head .fund{color:#42586c;font-size:.9rem;font-weight:600}'+
-    '.voucher-head .docbox{text-align:right}.voucher-head .doc{display:inline-block;background:#0d3557;color:#fff;font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:.92rem;padding:5px 14px;border-radius:4px}'+
-    '.voucher-head .vdate{color:#42586c;font-size:.88rem;margin-top:6px}'+
-    '.voucher-note{border:1px dashed #8aa3b8;background:#f4f7fa;border-radius:6px;padding:9px 12px;font-size:.9rem;margin:0 0 12px}'+
-    'table{width:100%;border-collapse:collapse;font-size:.92rem;margin:12px 0}'+
-    'th,td{border:1px solid #b9c9d8;padding:7px 9px;text-align:left;vertical-align:top}th{background:#e7eef5}td.r,th.r{text-align:right;white-space:nowrap}'+
-    'table.calc td:last-child,table.calc th:last-child{width:190px}tr.sub td{color:#42586c;font-size:.86rem;padding:4px 9px}'+
-    'tr.gross td{font-weight:700;background:#f4f7fa}tr.net td{background:#0d3557;color:#fff;font-weight:700;font-size:1.05rem}'+
-    'tr.words td{background:#e7eef5}.excluded-line{color:#8a5200}'+
-    '.sign-row{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px;text-align:center}'+
-    '.sign-row .line{border-top:1px solid #16283a;padding-top:6px;font-weight:600}'+
-    '@media print{body{margin:0}#slipSection{border:none;border-top:6px solid #0d3557;border-radius:0;padding:0;font-size:8.8pt;line-height:1.33;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
-    'table{font-size:8.7pt;margin:6px 0}th,td{padding:2.3px 7px}tr.sub td{padding:2.5px 7px}h3{margin:10px 0 2px!important}.voucher-note{padding:6px 9px;margin-bottom:8px}.voucher-head{padding-bottom:8px;margin-bottom:9px}'+
-    '.sign-row{margin-top:20px;break-inside:avoid;page-break-inside:avoid}tr{break-inside:avoid;page-break-inside:avoid}}'+
+    'body{font-family:"Times New Roman",Times,serif;color:#111;margin:24px}'+
+    '#slipSection{border:1px solid #b9c9d8;border-radius:6px;padding:26px 36px;font-size:1.02rem;line-height:1.45;max-width:820px;margin:0 auto}'+
+    '.form-head{position:relative;text-align:center;border-bottom:1.5px solid #2f5597;padding-bottom:10px}'+
+    '.form-co{font-size:1.65rem;font-weight:700;line-height:1.2}.form-addr{font-size:1rem}'+
+    '.form-title{font-family:Arial,Helvetica,sans-serif;font-size:1.35rem;line-height:1.3;margin-top:2px}'+
+    '.form-sub{font-family:Arial,Helvetica,sans-serif;font-size:1.18rem;line-height:1.3}'+
+    '.form-h{text-align:center;font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:1.12rem;margin:16px 0 10px}'+
+    '.emp-info{display:grid;grid-template-columns:1fr 1fr;gap:3px 40px}'+
+    '.emp-info .row{display:flex;gap:8px;min-width:0}.emp-info .k{flex:none}'+
+    '.emp-info .v{font-weight:700;min-width:0;overflow-wrap:anywhere}'+
+    'table.form-table{width:94%;margin:16px auto 6px;border-collapse:collapse;font-size:.99rem;table-layout:fixed}'+
+    'table.form-table th,table.form-table td{border:1px solid #333;padding:3px 9px;text-align:left;vertical-align:top}'+
+    'table.form-table td.r,table.form-table th.r{text-align:right;width:40%;white-space:nowrap;font-variant-numeric:tabular-nums}'+
+    'table.form-table th.r{text-align:center;font-weight:400}'+
+    'tr.head td{font-weight:700}tr.sub td{font-size:.86rem;color:#222;padding:2px 9px 2px 26px}'+
+    'tr.sub td.r{padding-left:9px}tr.total-row td{font-weight:700}'+
+    'tr.net td{font-weight:700;font-size:1.05rem}tr.words td{font-style:italic;font-size:.94rem}'+
+    '.excluded-note{color:#8a5200;font-size:.88em}'+
+    '.payment{margin-top:14px;display:grid;gap:3px}'+
+    '.pay-row{display:grid;grid-template-columns:225px 14px minmax(0,1fr)}'+
+    '.pay-row .v{font-weight:700;overflow-wrap:anywhere}.pay-row .v.acct-title{font-size:.92rem}'+
+    '.basis-line{font-size:.79rem;color:#444;margin-top:10px;font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif;line-height:1.5}'+
+    '.declaration{margin-top:18px}.sig-block{margin-top:24px;line-height:1.95}'+
+    '.sig-line{display:inline-block;min-width:250px;border-bottom:1px solid #111}'+
+    '.sign-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;margin-top:46px}'+
+    '.sign-grid .cell{border-top:1px solid #111;padding-top:5px;min-width:0}'+
+    '.sign-grid .role{font-weight:700}.sign-grid .who{font-size:.9rem;overflow-wrap:anywhere}'+
+    '.trustee-cert{margin-top:22px}'+
+    '@media(max-width:640px){body{margin:10px}#slipSection{padding:18px 14px;font-size:.95rem}'+
+    '.form-co{font-size:1.35rem}.form-title{font-size:1.15rem}'+
+    '.emp-info{grid-template-columns:minmax(0,1fr);gap:2px}'+
+    'table.form-table{width:100%;font-size:.9rem}table.form-table td.r,table.form-table th.r{width:36%}'+
+    '.pay-row{grid-template-columns:158px 12px minmax(0,1fr)}'+
+    '.sign-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;margin-top:36px}'+
+    '.sig-line{min-width:180px}}'+
+    /* print: exactly 1 A4 page, same as the in-app Print Slip */
+    '@media print{body{margin:0}#slipSection{border:none;border-radius:0;padding:0;max-width:none;'+
+    'font-size:10.6pt;line-height:1.36;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
+    '.form-head{padding-bottom:7px}.form-co{font-size:19pt}.form-addr{font-size:10.5pt}'+
+    '.form-title{font-size:15pt}.form-sub{font-size:13pt}'+
+    '.form-h{font-size:12pt;margin:11px 0 7px}.emp-info{gap:1px 36px}'+
+    'table.form-table{font-size:10.3pt;margin:9px auto 3px}'+
+    'table.form-table th,table.form-table td{padding:2.4px 8px}'+
+    'tr.sub td{font-size:8.8pt;padding:1.6px 8px 1.6px 24px}tr.net td{font-size:11pt}'+
+    'tr.words td{font-size:9.6pt}.payment{margin-top:10px;gap:2px}'+
+    '.basis-line{font-size:7.8pt;margin-top:7px}.declaration{margin-top:10px}'+
+    '.sig-block{margin-top:12px;line-height:1.7}.sign-grid{margin-top:24px;gap:16px}'+
+    '.trustee-cert{margin-top:12px}'+
+    'tr,.sign-grid,.sig-block{break-inside:avoid;page-break-inside:avoid}}'+
     '@page{size:A4;margin:10mm 14mm}</style></head><body>'+
-    '<section id="slipSection">'+slipInnerHTML(emp,ov,calc)+'</section></body></html>';
+    '<section id="slipSection">'+slipInnerHTML(emp,ov,calc,true)+'</section></body></html>';
 }
 function certStandaloneHTML(emp,ov,calc){
   return '<!doctype html><html lang="bn"><head><meta charset="utf-8">'+
@@ -6850,6 +7019,8 @@ function snapshotState(){
     preparedBy:S.preparedBy,checkedBy:S.checkedBy,
     trustee1Desig:S.trustee1Desig,trustee2Desig:S.trustee2Desig,
     fundAddress:S.fundAddress,windingUp:!!S.windingUp,
+    payMode:S.payMode,payBank:S.payBank,payAccountTitle:S.payAccountTitle,
+    payAccountNumber:S.payAccountNumber,
     investedAmount:S.investedAmount,registerYear:S.registerYear,
     annualYear:S.annualYear
   };
@@ -6889,6 +7060,9 @@ function restoreState(st){
     S.preparedBy=st.preparedBy||'';S.checkedBy=st.checkedBy||'';
     S.trustee1Desig=st.trustee1Desig||'';S.trustee2Desig=st.trustee2Desig||'';
     S.fundAddress=st.fundAddress||'';
+    S.payMode=st.payMode||'Cheque';S.payBank=st.payBank||'Dhaka Bank PLC';
+    S.payAccountTitle=st.payAccountTitle||'OMC FOOTWEAR LIMITED EMPLOYEES CONTRIBUTORY PROVIDENT FUND';
+    S.payAccountNumber=st.payAccountNumber||'';
     S.windingUp=!!st.windingUp;
     S.investedAmount=st.investedAmount==null?'':st.investedAmount;
     S.registerYear=st.registerYear||null;
@@ -7382,6 +7556,8 @@ function cloudActionFor(el){
   if(id==='quickReason'||id==='dReason') return 'Settlement-এর কারণ পরিবর্তন';
   if(id==='certCpfPayable') return 'Trustee Certificate CPF সিদ্ধান্ত পরিবর্তন';
   if(id.indexOf('cert')===0) return 'Trustee Certificate তথ্য পরিবর্তন';
+  if(id.indexOf('slipPay')===0||id==='slipChequeNo'||id==='slipPaymentDate') return 'Settlement Slip payment তথ্য পরিবর্তন';
+  if(id==='slipCloseDate') return 'Settlement Date পরিবর্তন (PF Close/Resign)';
   if(id==='qBase'||id==='qConvention'||id==='qExpectedRate') return 'Setup পরিবর্তন (basis/convention/হার)';
   if(/^(trustee|preparedBy|checkedBy|fundAddress|invested|windingUp)/.test(id))
     return 'Setup পরিবর্তন (Trustee/তহবিল তথ্য)';
