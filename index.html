@@ -401,7 +401,7 @@
   #slipSection .pay-row{display:grid;grid-template-columns:225px 14px minmax(0,1fr)}
   #slipSection .pay-row .v{font-weight:700;overflow-wrap:anywhere}
   #slipSection .pay-row .v.acct-title{font-size:.92rem}
-  #slipSection .basis-line{font-size:.79rem;color:#444;margin-top:10px;
+  #slipSection .slip-note{font-size:.79rem;color:#444;margin-top:10px;
     font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif;line-height:1.5}
   #slipSection .declaration{margin-top:18px}
   #slipSection .sig-block{margin-top:24px;line-height:1.95}
@@ -596,7 +596,7 @@
     #slipSection tr.net td{font-size:11pt}
     #slipSection tr.words td{font-size:9.6pt}
     #slipSection .payment{margin-top:10px;gap:2px}
-    #slipSection .basis-line{font-size:7.8pt;margin-top:7px}
+    #slipSection .slip-note{font-size:7.8pt;margin-top:7px}
     #slipSection .declaration{margin-top:10px}
     #slipSection .sig-block{margin-top:12px;line-height:1.7}
     #slipSection .sign-grid{margin-top:24px;gap:16px}
@@ -831,7 +831,7 @@
           <select id="qServiceClause" aria-label="Rule 13-I নিশ্চিত নিয়ম" disabled>
             <option value="service2y" selected>Service ২ বছর পূর্ণ বা তার বেশি হলে CPFসহ পুরো টাকা — Membership ১ বছরের কম হলেও</option>
           </select>
-          <span class="hint"><strong>এটি এখন স্থির নিয়ম, বদলানোর option নেই।</strong> CPF প্রাপ্য হবে যদি PF Membership &gt;1 বছর হয় (Rule 13-II) <strong>অথবা</strong> Service Period (Join Date → Settlement Date) <strong>২ বছর পূর্ণ বা তার বেশি</strong> হয় (Rule 13-I — ঠিক ২ বছর হলেও প্রাপ্য, Membership ঠিক ১২ মাস হলেও)। শুধু Membership ≤1 বছর <strong>এবং</strong> service &lt;2 বছর — দুটোই কম হলেই শুধু নিজের contribution, CPF principal বাদ (Rule 13-III); তখনও whole amount-এর Bank Interest ও Investment Profit প্রাপ্য। কোন ভিত্তিতে CPF প্রাপ্য/বাদ হলো তা প্রতিটি হিসাব, Slip, Certificate ও CSV-তে ধারাসহ দেখানো হবে।</span>
+          <span class="hint"><strong>এটি এখন স্থির নিয়ম, বদলানোর option নেই।</strong> CPF প্রাপ্য হবে যদি PF Membership &gt;1 বছর হয় (Rule 13-II) <strong>অথবা</strong> Service Period (Join Date → Settlement Date) <strong>২ বছর পূর্ণ বা তার বেশি</strong> হয় (Rule 13-I — ঠিক ২ বছর হলেও প্রাপ্য, Membership ঠিক ১২ মাস হলেও)। শুধু Membership ≤1 বছর <strong>এবং</strong> service &lt;2 বছর — দুটোই কম হলেই শুধু নিজের contribution, CPF principal বাদ (Rule 13-III); তখনও whole amount-এর Bank Interest ও Investment Profit প্রাপ্য। কোন ভিত্তিতে CPF প্রাপ্য/বাদ হলো তা প্রতিটি হিসাব, Certificate, তালিকা ও CSV-তে ধারাসহ দেখানো হবে (Slip-এ নয়)।</span>
         </label>
         <label class="field">জমার তারিখের convention (credit-date convention)
           <select id="qConvention" aria-label="জমার তারিখের convention">
@@ -989,7 +989,7 @@
         <button class="btn navy" id="slipDownloadBtn" type="button">Slip HTML ডাউনলোড</button>
       </span>
     </div>
-    <p class="small muted" style="margin:8px 0 0">নিচের Slip-টি <strong>Final Settlement Form — Provident Fund (PF)</strong> format-এ (আপনার Word form অনুযায়ী) — কর্মীর তথ্য ও সব অঙ্ক হিসাব থেকে নিজে নিজে বসবে। আনুষ্ঠানিক <strong>Trustee Certificate আলাদা page-এ (৭)</strong>, তার format সম্পূর্ণ আলাদা। <strong>Print / PDF:</strong> উপরের <strong>Print Slip</strong> button চাপুন (অথবা browser থেকে <strong>Ctrl+P</strong> দিন) — শুধু নিচের Form-টিই A4-এর <strong>১ page</strong>-এ ছাপা হবে, বাকি page নয়। Button-এ print dialog না এলে Slip HTML ডাউনলোড করে সেখান থেকে print করুন — সেটিও একই form, A4-এর ১ page।</p>
+    <p class="small muted" style="margin:8px 0 0">নিচের Slip-টি <strong>Final Settlement Form — Provident Fund (PF)</strong> format-এ (আপনার Word form অনুযায়ী) — কর্মীর তথ্য ও সব অঙ্ক হিসাব থেকে নিজে নিজে বসবে। আনুষ্ঠানিক <strong>Trustee Certificate আলাদা page-এ (৭)</strong>, তার format সম্পূর্ণ আলাদা। <strong>Print / PDF:</strong> উপরের <strong>Print Slip</strong> button চাপুন (অথবা browser থেকে <strong>Ctrl+P</strong> দিন) — শুধু নিচের Form-টিই A4-এর <strong>১ page</strong>-এ ছাপা হবে, বাকি page নয়। Button-এ print dialog না এলে Slip HTML ডাউনলোড করে সেখান থেকে print করুন — সেটিও একই form, A4-এর ১ page। Print-এর উপরে/নিচে browser-এর <strong>তারিখ, title, URL ও page number</strong> দেখালে print dialog-এর <strong>More settings → Headers and footers</strong> option-টির tick তুলে দিন — ওটা browser-এর setting, software থেকে বন্ধ করা যায় না; একবার বন্ধ করলে পরের print-গুলোতেও বন্ধ থাকবে।</p>
     <div class="panel" id="slipPayPanel" style="margin-top:14px">
       <h3>Payment তথ্য — Print Slip-এ ছাপা হবে</h3>
       <p class="small muted" style="margin:0">Payment Mode, Bank Name, Account Title ও <strong>Account Number একবার বসালে সেভ থাকবে</strong> (Cloud Sync চালু থাকলে Cloud-এও সেভ ও sync হবে; Settings Export-এও যাবে)। <strong>Account Number software-এ আগে থেকে বসানো নেই — এখানে নিজে বসিয়ে দিন।</strong> Cheque No, Payment Date ও PF Close / Resign Date এই কর্মীর জন্য আলাদা।</p>
@@ -1168,7 +1168,7 @@
       </div>
       <p class="small muted" style="margin:12px 0 0"><strong>CPF প্রাপ্যতার নিশ্চিত নিয়ম (22 Dec 2026) ও বিধি ২৬৩/২৬৪:</strong> <strong>Service Period (Join Date → Settlement Date) ২ বছর পূর্ণ বা তার বেশি হলে CPFসহ পুরো টাকা প্রাপ্য (Rule 13-I + বিধি ২৬৩(১); সদস্যপদ প্রত্যাহারে বিধি ২৬৩(২) অনুযায়ী CPF Payable lock)</strong> — ঠিক ২ বছর service ও Membership ঠিক ১২ মাস হলেও প্রাপ্য। Service &lt;2 বছর কিন্তু Membership &gt;1 বছর হলেও CPF প্রাপ্য (Trust Rule 13-II (বিধি ২৬৩(৩)-এর চেয়ে বেশি সুবিধাজনক — আইনি মতামত সাপেক্ষে বহাল))। শুধু Membership ≤1 বছর <strong>এবং</strong> service &lt;2 বছর — দুটোই কম হলেই শুধু নিজের contribution, CPF principal বাদ (Rule 13-III + বিধি ২৬৩(৩)); তখনও whole amount (PF+CPF)-এর Bank Interest ও Investment Profit প্রাপ্য। মৃত্যুতে (Rule 13-IV + বিধি ২৬৩(৩) শর্তাংশ ও ২৬৪) ও ফান্ড/প্রতিষ্ঠান বন্ধ হলে (Rule 27 + বিধি ২৬৩(৩) শর্তাংশ) tenure নির্বিশেষে CPF প্রাপ্য। PF Membership time গণনা হয় <strong>PF Membership শুরুর তারিখ থেকে</strong> ওই কর্মীর নিজের Settlement Date পর্যন্ত; Membership শুরু <strong>default হিসেবে যে মাস থেকে ওই কর্মীর PF কাটা শুরু হয়েছে সেই মাসের ১ তারিখ</strong>, আসল শুরুর তারিখ অন্য হলে ID Settlement page-এ হাতে বসানো যাবে। Service Period গণনা হয় Join Date থেকে Settlement Date পর্যন্ত — তাই Join Date ঠিক থাকা জরুরি; Join Date না থাকলে service যাচাই করা যাবে না বলে সতর্কতা দেখাবে। কোনো কর্মীর প্রথম PF মাস file-এর সবচেয়ে আগের মাসের সমান হলে আসল Membership তার আগেই শুরু হয়ে থাকতে পারে বলে সতর্কতা দেখানো হয়। Setup page-এ প্রতি fund year-এর Bank Interest ও Investment Profit আলাদা করে বসালেই প্রতিটি কর্মীর ভাগ হিসাব হয়ে payable-এ যোগ হবে। File-এ <strong>PF</strong> (own) ও <strong>CPF</strong> (employer) column থাকলে settlement সেই দুটি থেকেই হিসাব হয়; <strong>Total</strong> column শুধু reference/check — কিছু কর্মীর ক্ষেত্রে Total-এ CPF বাদ থাকতে পারে (Membership ≤1 বছর হলেও service ≥2 বছর হলে তাঁরাও CPF পাবেন, তাই source Total তাঁদের ক্ষেত্রেও কম দেখাতে পারে) বলে Total থেকে settlement copy করা হয় না। Settlement Date প্রতিটি কর্মীর জন্য আলাদা — default তাঁর নিজের শেষ PF মাসের শেষ দিন (file-এ Leaving date থাকলে সেটি)।</p>
       <h3 style="margin:18px 0 6px;font-size:1rem">বাংলাদেশ শ্রম বিধিমালা — বিধি ২৬৩ ও ২৬৪ (তহবিলে জমা অর্থ পরিশোধ) ও software-এ প্রয়োগ</h3>
-      <p class="small muted" style="margin:0 0 8px">Trust Rules-এর পাশাপাশি প্রতিটি হিসাব, Slip, Certificate, তালিকা ও CSV-তে CPF-এর ভিত্তিতে বিধি ২৬৩/২৬৪-এর উল্লেখ দেখানো হয়। <strong>কোনো বর্তমান প্রাপ্যতা কমানো হয়নি</strong> — বিধির সঙ্গে মিলিয়ে শুধু label ও একটি lock বসানো হয়েছে।</p>
+      <p class="small muted" style="margin:0 0 8px">Trust Rules-এর পাশাপাশি প্রতিটি হিসাব, Certificate, তালিকা ও CSV-তে CPF-এর ভিত্তিতে বিধি ২৬৩/২৬৪-এর উল্লেখ দেখানো হয় (Settlement Slip-এ Basis লাইন নেই)। <strong>কোনো বর্তমান প্রাপ্যতা কমানো হয়নি</strong> — বিধির সঙ্গে মিলিয়ে শুধু label ও একটি lock বসানো হয়েছে।</p>
       <div class="table-wrap" style="margin-top:8px"><table class="rules-table">
         <thead><tr><th>বিধি</th><th>নিয়ম (বাংলা সারসংক্ষেপ)</th><th>Software-এ যেভাবে প্রয়োগ হয়েছে</th></tr></thead>
         <tbody>
@@ -1183,7 +1183,7 @@
       <div class="table-wrap" style="margin-top:8px"><table class="rules-table">
         <thead><tr><th>ধারা</th><th>নিয়ম (বাংলা সারসংক্ষেপ)</th><th>Software-এ যেভাবে প্রয়োগ হয়েছে</th></tr></thead>
         <tbody>
-          <tr><td><strong>13-I</strong></td><td>কোনো সদস্যের চাকরি বিচ্ছেদ যদি প্রতিষ্ঠানে <strong>২ বছর service</strong> পূর্ণ করার পর হয়, তিনি মালিকের (Company) অংশসহ তাঁর নামে জমা সব টাকা পাবেন।</td><td><strong>নিশ্চিত নিয়ম (22 Dec 2026):</strong> Service Period (Join Date → Settlement Date) <strong>২ বছর পূর্ণ বা তার বেশি</strong> হলেই CPFসহ পুরো টাকা প্রাপ্য — PF Membership ১ বছরের কম বা ঠিক ১২ মাস হলেও। ঠিক ২ বছর service-ও প্রাপ্য; একদিন কম হলে এই ধারায় নয়। হিসাব, Slip, Certificate, তালিকা ও CSV-তে ভিত্তি হিসেবে “<strong>Rule 13-I + বিধি ২৬৩(১) — 2 বছর service পূর্ণ</strong>” দেখানো হয় (সদস্যপদ প্রত্যাহারে “<strong>Rule 13-I + বিধি ২৬৩(২)</strong>” ও CPF Payable lock)। Setup page-এ এটি স্থির নিয়ম হিসেবে lock করা — বদলানোর option নেই, পুরনো settings import হলেও নিয়ম বদলাবে না।</td></tr>
+          <tr><td><strong>13-I</strong></td><td>কোনো সদস্যের চাকরি বিচ্ছেদ যদি প্রতিষ্ঠানে <strong>২ বছর service</strong> পূর্ণ করার পর হয়, তিনি মালিকের (Company) অংশসহ তাঁর নামে জমা সব টাকা পাবেন।</td><td><strong>নিশ্চিত নিয়ম (22 Dec 2026):</strong> Service Period (Join Date → Settlement Date) <strong>২ বছর পূর্ণ বা তার বেশি</strong> হলেই CPFসহ পুরো টাকা প্রাপ্য — PF Membership ১ বছরের কম বা ঠিক ১২ মাস হলেও। ঠিক ২ বছর service-ও প্রাপ্য; একদিন কম হলে এই ধারায় নয়। হিসাব, Certificate, তালিকা ও CSV-তে ভিত্তি হিসেবে “<strong>Rule 13-I + বিধি ২৬৩(১) — 2 বছর service পূর্ণ</strong>” দেখানো হয় (সদস্যপদ প্রত্যাহারে “<strong>Rule 13-I + বিধি ২৬৩(২)</strong>” ও CPF Payable lock)। Setup page-এ এটি স্থির নিয়ম হিসেবে lock করা — বদলানোর option নেই, পুরনো settings import হলেও নিয়ম বদলাবে না।</td></tr>
           <tr><td><strong>13-II</strong></td><td>Fund-এর Membership <strong>১ বছরের বেশি</strong> হলে: নিজের (Own) ও Company-র contribution, সঙ্গে <strong>whole amount-এর Bank Interest</strong>।</td><td>Service &lt;2 বছর কিন্তু Membership &gt;12 মাসে PF + CPF দুটোই payable; ভিত্তি হিসেবে “<strong>Trust Rule 13-II (বিধি ২৬৩(৩)-এর চেয়ে বেশি সুবিধাজনক — আইনি মতামত সাপেক্ষে বহাল) — Membership &gt;1 বছর, service &lt;2 বছর</strong>” দেখানো হয় (service ≥2 বছর হলে ভিত্তি Rule 13-I + বিধি ২৬৩(১)/(২))। Bank Interest PF+CPF পুরো অঙ্কের ওপর time-weighted ভিত্তিতে ৩০ জুন জমা হয়।</td></tr>
           <tr><td><strong>13-III</strong></td><td>Membership <strong>১ বছরের কম</strong> হলে: শুধু নিজের contribution, সঙ্গে <strong>whole amount-এর Bank Interest</strong>।</td><td>শুধু Membership ≤12 মাস <strong>এবং</strong> service &lt;2 বছর — দুটোই কম হলেই CPF principal বাদ (forfeited), ভিত্তি “<strong>Rule 13-III + বিধি ২৬৩(৩) — Membership ≤1 বছর ও service &lt;2 বছর</strong>”। Membership ≤12 মাস হলেও service ≥2 বছর হলে 13-I অনুযায়ী CPF প্রাপ্য (উপরে দেখুন); Membership ঠিক ১২ মাস ও service ≥2 বছর হলেও প্রাপ্য। CPF বাদ গেলেও Bank Interest তখনও <strong>PF+CPF পুরো অঙ্কের ওপরই</strong> হিসাব হয় এবং Investment Profit-ও প্রাপ্য।</td></tr>
           <tr><td><strong>13-IV</strong></td><td>Fund-এর কোনো সদস্যের <strong>মৃত্যু</strong> হলে: নিজের ও Company-র contribution, সঙ্গে whole amount-এর Bank Interest — <strong>membership tenure নির্বিশেষে</strong>।</td><td>Death case tick দিলে Membership time যাই হোক PF + CPF + whole amount-এর Bank Interest প্রযোজ্য, ভিত্তি “<strong>Rule 13-IV + বিধি ২৬৩(৩) শর্তাংশ ও ২৬৪ (মনোনীত/পরিবার)</strong>”; অসম্পূর্ণ বছরের সুদ/মুনাফা Trustee-নির্ধারিত ঘরে বসানো যায় (Calculation of Profit গ)।</td></tr>
@@ -5955,7 +5955,7 @@ function slipInnerHTML(emp,ov,calc,standalone){
      continues renders the balance-statement variant: adjusted title,
      no payment block and no final-settlement declaration. */
   ensureFullOverride(ov,emp);
-  var t=calc.tenure,resign=calc.reason==='memberResign';
+  var resign=calc.reason==='memberResign';
   var pfStopped=calc.reason==='pfStopped',death=calc.reason==='death';
   var cc=resign?certCalc(emp,ov,calc):null,ca=cc?cc.amounts:null;
   function amt(n){
@@ -5972,21 +5972,19 @@ function slipInnerHTML(emp,ov,calc,standalone){
   var trusteeAll=calc.parts.hasTrustee?calc.parts.trustee:0;
   var estimateAll=calc.parts.estimateIncluded?calc.parts.estimate:0;
   var employerPayable,bankIn,profitIn,equalIn,trusteeIn,estimateIn;
-  var loanAdj,otherDed,taxAmt,netRounded,totalPayable,basisText;
+  var loanAdj,otherDed,taxAmt,netRounded,totalPayable;
   if(resign){
     employerPayable=cc.cpfPayable?calc.employerAll:0;
     bankIn=cc.bankInterest;profitIn=profitAll;equalIn=equalAll;
     trusteeIn=trusteeAll;estimateIn=0;
     loanAdj=ca.advance;taxAmt=ca.tax;otherDed=round2(ca.tax+ca.otherDed);
     netRounded=ca.netRounded;totalPayable=ca.gross;
-    basisText=cc.ruleRef+(cc.locked?'':' · Membership withdrawal (Rule 7), employment continues — amount determined by Trustee Certificate (Rule 24), page ৭');
   }else if(pfStopped){
     employerPayable=calc.employerAll;
     bankIn=bankAll;profitIn=profitAll;equalIn=equalAll;
     trusteeIn=0;estimateIn=0;
     loanAdj=0;taxAmt=0;otherDed=calc.withdrawal;
     netRounded=calc.balanceAfter;totalPayable=calc.balance;
-    basisText='PF stopped, employment continues — balance statement, not final settlement; employer contribution standing to credit, not forfeited. Entitlement is decided at actual separation (Membership >1 year or service ≥2 years).';
   }else{
     employerPayable=ov.include.employer?calc.employerAll:0;
     bankIn=ov.include.interest?bankAll:0;
@@ -5996,7 +5994,6 @@ function slipInnerHTML(emp,ov,calc,standalone){
     estimateIn=estimateAll;
     loanAdj=calc.advanceOutstanding;taxAmt=calc.tax;otherDed=calc.tax;
     netRounded=calc.roundedPayable;totalPayable=calc.grossExact;
-    basisText=t.entitlementClause;
   }
   var interestTotal=round2(bankIn+profitIn+equalIn+trusteeIn+estimateIn);
   var subTotal=round2(calc.ownAll+employerPayable);
@@ -6057,6 +6054,16 @@ function slipInnerHTML(emp,ov,calc,standalone){
         '<div>'+esc(c[1])+'</div>'+
         (c[2]?'<div class="who">'+esc(c[2])+'</div>':'')+'</div>';
     }).join('');
+  /* No Basis/rounding line on the slip (removed at the user's request);
+     basis labels stay on detail/list/certificate/CSV. Only case-specific
+     notes that must travel with the slip are kept. */
+  var slipNoteParts=[];
+  if(deathNote) slipNoteParts.push(esc(deathNote.trim()));
+  if(ov.forfeiture) slipNoteParts.push('<strong>Forfeiture case (Rule 22)</strong>'+
+    (ov.forfeitureNote?' — '+esc(ov.forfeitureNote):'')+
+    '; payment only on Trustees’ discretionary decision.');
+  if(S.windingUp&&!pfStopped) slipNoteParts.push('Fund Winding Up (Rule 27).');
+  if(S.isDemo) slipNoteParts.push('Demo data (fictional).');
   return '<div class="form-head">'+
     (standalone?'':'<img class="form-logo" src="data:image/png;base64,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" alt="OMC">')+
     '<div class="form-co">OMC Footwear Limited</div>'+
@@ -6103,13 +6110,7 @@ function slipInnerHTML(emp,ov,calc,standalone){
         payRow('Cheque No (if applicable)',ov.slipChequeNo)+
         payRow('Payment Date',ov.slipPaymentDate?fmtDate(ov.slipPaymentDate):'')+
         '</div>')+
-    '<p class="basis-line"><strong>Basis:</strong> '+esc(basisText)+esc(deathNote)+
-    (ov.forfeiture?' <strong>Forfeiture case (Rule 22)</strong>'+
-      (ov.forfeitureNote?' — '+esc(ov.forfeitureNote):'')+
-      '; payment only on Trustees’ discretionary decision.':'')+
-    (S.windingUp&&!pfStopped?' Fund Winding Up (Rule 27).':'')+
-    (S.isDemo?' Demo data (fictional).':'')+
-    ' Amounts in whole taka; the Net Payable figure governs if line rounding differs by 1–2 taka.</p>'+
+    (slipNoteParts.length?'<p class="slip-note">'+slipNoteParts.join(' ')+'</p>':'')+
     '<p class="declaration">'+(pfStopped
       ?'This statement shows the balance standing to the credit of the member in the Provident Fund as on the PF Close Date above. Employment continues; this is not a final settlement and no amount is payable by this statement.'
       :'I hereby confirm that I have received my Provident Fund dues in full and final settlement and have no further claim.')+'</p>'+
@@ -6151,7 +6152,7 @@ function slipStandaloneHTML(emp,ov,calc){
     '.payment{margin-top:14px;display:grid;gap:3px}'+
     '.pay-row{display:grid;grid-template-columns:225px 14px minmax(0,1fr)}'+
     '.pay-row .v{font-weight:700;overflow-wrap:anywhere}.pay-row .v.acct-title{font-size:.92rem}'+
-    '.basis-line{font-size:.79rem;color:#444;margin-top:10px;font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif;line-height:1.5}'+
+    '.slip-note{font-size:.79rem;color:#444;margin-top:10px;font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif;line-height:1.5}'+
     '.declaration{margin-top:18px}.sig-block{margin-top:24px;line-height:1.95}'+
     '.sig-line{display:inline-block;min-width:250px;border-bottom:1px solid #111}'+
     '.sign-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;margin-top:46px}'+
@@ -6175,7 +6176,7 @@ function slipStandaloneHTML(emp,ov,calc){
     'table.form-table th,table.form-table td{padding:2.4px 8px}'+
     'tr.sub td{font-size:8.8pt;padding:1.6px 8px 1.6px 24px}tr.net td{font-size:11pt}'+
     'tr.words td{font-size:9.6pt}.payment{margin-top:10px;gap:2px}'+
-    '.basis-line{font-size:7.8pt;margin-top:7px}.declaration{margin-top:10px}'+
+    '.slip-note{font-size:7.8pt;margin-top:7px}.declaration{margin-top:10px}'+
     '.sig-block{margin-top:12px;line-height:1.7}.sign-grid{margin-top:24px;gap:16px}'+
     '.trustee-cert{margin-top:12px}'+
     'tr,.sign-grid,.sig-block{break-inside:avoid;page-break-inside:avoid}}'+
