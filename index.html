@@ -993,7 +993,7 @@
         </label>
         <label class="field">Investment Profit (৳)
           <input type="number" id="niInv" aria-label="Investment Profit amount" step="0.01" placeholder="যেমন: 200000">
-          <span class="hint">সব সদস্যের প্রাপ্য; cutoff মাস পর্যন্ত Excel Total জমার Ratio অনুযায়ী।</span>
+          <span class="hint">সব সদস্যের প্রাপ্য; cutoff মাস পর্যন্ত Excel Total জমার Ratio অনুযায়ী — PF শুরু যে মাসেই হোক, cutoff পর্যন্ত PF জমা থাকলেই ভাগ প্রাপ্য, PF Close cutoff/credit তারিখের আগে হলেও (যেমন November–June-এর মধ্যে যেকোনো সময় PF থাকলেই হবে — পুরো সময় PF থাকা লাগবে না)।</span>
         </label>
         <label class="field">Investment Profit হিসাব কোন মাস পর্যন্ত (cutoff মাস)
           <select id="niProfitCutoff" aria-label="Investment Profit হিসাব কোন মাস পর্যন্ত">
@@ -1079,7 +1079,7 @@
         </label>
         <label class="field">Cutoff মাস — কোন মাস পর্যন্ত জমা ধরা হবে
           <input type="month" id="ieCutoffMonth" aria-label="Cutoff মাস">
-          <span class="hint">Default বিনিয়োগের মাসটাই — ওই মাসের জমাসহ।</span>
+          <span class="hint">Default বিনিয়োগের মাসটাই — ওই মাসের জমাসহ। PF শুরু যে মাসেই হোক, cutoff পর্যন্ত PF জমা থাকলেই ভাগ প্রাপ্য, PF Close বিনিয়োগের মাসের আগে হলেও।</span>
         </label>
         <label class="field">Note (ঐচ্ছিক)
           <input type="text" id="ieNote" aria-label="Investment event note" placeholder="যেমন: FDR — Dhaka Bank, জুন ২০২৬">
@@ -1439,7 +1439,7 @@
           <tr><td><strong>13-II</strong></td><td>Fund-এর Membership <strong>১ বছরের বেশি</strong> হলে: নিজের (Own) ও Company-র contribution, সঙ্গে <strong>whole amount-এর Bank Interest</strong>।</td><td>Service &lt;2 বছর কিন্তু Membership &gt;12 মাসে PF + CPF দুটোই payable; ভিত্তি হিসেবে “<strong>Trust Rule 13-II (বিধি ২৬৩(৩)-এর চেয়ে বেশি সুবিধাজনক — আইনি মতামত সাপেক্ষে বহাল) — Membership &gt;1 বছর, service &lt;2 বছর</strong>” দেখানো হয় (service ≥2 বছর হলে ভিত্তি Rule 13-I + বিধি ২৬৩(১)/(২))। Bank Interest PF+CPF পুরো অঙ্কের ওপর time-weighted ভিত্তিতে ৩০ জুন জমা হয়।</td></tr>
           <tr><td><strong>13-III</strong></td><td>Membership <strong>১ বছরের কম</strong> হলে: শুধু নিজের contribution, সঙ্গে <strong>whole amount-এর Bank Interest</strong>।</td><td>শুধু Membership ≤12 মাস <strong>এবং</strong> service &lt;2 বছর — দুটোই কম হলেই CPF principal বাদ (forfeited), ভিত্তি “<strong>Rule 13-III + বিধি ২৬৩(৩) — Membership ≤1 বছর ও service &lt;2 বছর</strong>”। Membership ≤12 মাস হলেও service ≥2 বছর হলে 13-I অনুযায়ী CPF প্রাপ্য (উপরে দেখুন); Membership ঠিক ১২ মাস ও service ≥2 বছর হলেও প্রাপ্য। CPF বাদ গেলেও Bank Interest তখনও <strong>PF+CPF পুরো অঙ্কের ওপরই</strong> হিসাব হয় এবং Investment Profit-ও প্রাপ্য।</td></tr>
           <tr><td><strong>13-IV</strong></td><td>Fund-এর কোনো সদস্যের <strong>মৃত্যু</strong> হলে: নিজের ও Company-র contribution, সঙ্গে whole amount-এর Bank Interest — <strong>membership tenure নির্বিশেষে</strong>।</td><td>Death case tick দিলে Membership time যাই হোক PF + CPF + whole amount-এর Bank Interest প্রযোজ্য, ভিত্তি “<strong>Rule 13-IV + বিধি ২৬৩(৩) শর্তাংশ ও ২৬৪ (মনোনীত/পরিবার)</strong>”; অসম্পূর্ণ বছরের সুদ/মুনাফা Trustee-নির্ধারিত ঘরে বসানো যায় (Calculation of Profit গ)।</td></tr>
-          <tr><td><strong>13-V</strong></td><td>Provident Fund-এর <strong>সব সদস্যই</strong> investment থেকে মুনাফা (profit) থাকলে তা পাবেন, <strong>membership tenure নির্বিশেষে</strong>। এই মুনাফা বছরের শেষে প্রত্যেক সদস্যের account-এর <strong>অনুপাতে (proportionate)</strong> বণ্টন হবে।</td><td>Investment Profit Bank Interest থেকে <strong>আলাদা entitlement</strong>: প্রতি fund year-এ Setup-এ আলাদা অঙ্ক বসাতে হয়; বণ্টন হয় <strong>Excel-এর নিয়মে</strong> (Profit_calculation.xlsx): base = <strong>cutoff মাস পর্যন্ত Excel Total জমা</strong> (আপলোড করা Total column-এর cumulative অঙ্ক, যেমন আছে তেমনই — কারো ক্ষেত্রে শুধু PF, কারো ক্ষেত্রে PF+CPF; fund year-এ default cutoff June), Ratio = নিজের base ÷ সবার মোট base, Profit = pool × Ratio; opening balance বা আগের credit হওয়া সুদ/মুনাফা এই base-এ যোগ হয় না, Total column না থাকলে PF+CPF জমা fallback। বিনিয়োগ বারবার হলে Setup-এর Investment Events-এ প্রতিটি বিনিয়োগ আলাদা event হিসেবে বসানো যায় — সেখানেও হুবহু একই নিয়ম, cutoff default বিনিয়োগের মাসটাই (যে মাসে বিনিয়োগ সেই মাস ধরতে হবে, আগের মাস নয়; জুনে ইনভেস্ট হলে জুনের জমাসহ হিসাব), চাইলে cutoff বদলানো যায়। একই মুনাফা fund year ও Investment Event দুই জায়গায় বসালে double counting হবে। &lt;1 বছর ও Death tier-এও default-এ ধরা থাকে — কোনো tier-এই tenure-এর কারণে বাদ যায় না।</td></tr>
+          <tr><td><strong>13-V</strong></td><td>Provident Fund-এর <strong>সব সদস্যই</strong> investment থেকে মুনাফা (profit) থাকলে তা পাবেন, <strong>membership tenure নির্বিশেষে</strong>। এই মুনাফা বছরের শেষে প্রত্যেক সদস্যের account-এর <strong>অনুপাতে (proportionate)</strong> বণ্টন হবে।</td><td>Investment Profit Bank Interest থেকে <strong>আলাদা entitlement</strong>: প্রতি fund year-এ Setup-এ আলাদা অঙ্ক বসাতে হয়; বণ্টন হয় <strong>Excel-এর নিয়মে</strong> (Profit_calculation.xlsx): base = <strong>cutoff মাস পর্যন্ত Excel Total জমা</strong> (আপলোড করা Total column-এর cumulative অঙ্ক, যেমন আছে তেমনই — কারো ক্ষেত্রে শুধু PF, কারো ক্ষেত্রে PF+CPF; fund year-এ default cutoff June), Ratio = নিজের base ÷ সবার মোট base, Profit = pool × Ratio; opening balance বা আগের credit হওয়া সুদ/মুনাফা এই base-এ যোগ হয় না, Total column না থাকলে PF+CPF জমা fallback। বিনিয়োগ বারবার হলে Setup-এর Investment Events-এ প্রতিটি বিনিয়োগ আলাদা event হিসেবে বসানো যায় — সেখানেও হুবহু একই নিয়ম, cutoff default বিনিয়োগের মাসটাই (যে মাসে বিনিয়োগ সেই মাস ধরতে হবে, আগের মাস নয়; জুনে ইনভেস্ট হলে জুনের জমাসহ হিসাব), চাইলে cutoff বদলানো যায়। একই মুনাফা fund year ও Investment Event দুই জায়গায় বসালে double counting হবে। <strong>PF Close/Settlement Date cutoff বা credit তারিখের আগে হলেও, cutoff মাস পর্যন্ত Excel Total জমা থাকলে ওই Investment Profit-এর ভাগ payable-এ ধরা হবে</strong> (যেমন November–June-এর মধ্যে যেকোনো সময় PF থাকলেই হবে — পুরো সময় PF থাকা লাগবে না; PF Close 31 May 2026 হলেও June 2026-এর ভাগ প্রাপ্য; ID 0000214-এর ভাগ ৳215); Bank Interest-এর নিয়ম আলাদা — settlement পর্যন্ত credit হওয়াটাই ধরা হয়। &lt;1 বছর ও Death tier-এও default-এ ধরা থাকে — কোনো tier-এই tenure-এর কারণে বাদ যায় না।</td></tr>
         </tbody></table></div>
       <h3 style="margin:18px 0 6px;font-size:1rem">Calculation of Profit (মুনাফা গণনা) — নিয়মের সারসংক্ষেপ ও software-এ প্রয়োগ</h3>
       <div class="table-wrap" style="margin-top:8px"><table class="rules-table">
@@ -1478,7 +1478,7 @@
       <p class="small muted" style="margin:0 0 8px">Advance 80% ও 61 কিস্তি, ১/৩ মজুরির সীমা, tax-এর পর Net Payable, nominee share, 50% বিনিয়োগ সীমা, eligibility তারিখ ও winding up-এ CPF — software-এর নিজের হিসাব দিয়ে যাচাই করা।</p>
       <div id="fullRulesTests"></div>
       <h3 style="margin:18px 0 6px;font-size:1rem">Rule 13 ও Calculation of Profit — হিসাব যাচাই (live উদাহরণ)</h3>
-      <p class="small muted" style="margin:0 0 8px">নিচের উদাহরণগুলো এই software-এর নিজের হিসাব দিয়েই তৈরি — whole amount-এর ওপর time-weighted Bank Interest, Excel-এর নিয়মে fund year-এর Investment Profit ও একাধিক Investment Event-এর আলাদা বণ্টন (cutoff/বিনিয়োগের মাস পর্যন্ত Excel Total জমা → Ratio → Profit, 13-V, জুনে ইনভেস্টে জুনের জমাসহ; জুন ২০২৬-এর pool ৳84,048 fund year ও Investment Event দুই পথেই 515 জন, মোট base ৳48,87,526, ID 0000007-এর Ratio 0.7448% ও Profit 625.95 হুবহু মিলিয়ে), Membership ≤1 বছর ও service &lt;2 বছরে CPF বাদ কিন্তু সুদ/মুনাফা প্রাপ্য (13-III), service ঠিক ২ বছর পূর্ণ হলে Membership &lt;1 বছরেও CPF প্রাপ্য (13-I), boundary case (service ২৩ মাস ২৯ দিনে বাদ, Membership ঠিক ১২ মাস + service ≥2 বছরে প্রাপ্য), opening balance, compounding, Trustee override ও সমান বণ্টন যাচাই করা হয়েছে।</p>
+      <p class="small muted" style="margin:0 0 8px">নিচের উদাহরণগুলো এই software-এর নিজের হিসাব দিয়েই তৈরি — whole amount-এর ওপর time-weighted Bank Interest, Excel-এর নিয়মে fund year-এর Investment Profit ও একাধিক Investment Event-এর আলাদা বণ্টন (cutoff/বিনিয়োগের মাস পর্যন্ত Excel Total জমা → Ratio → Profit, 13-V, জুনে ইনভেস্টে জুনের জমাসহ; জুন ২০২৬-এর pool ৳84,048 fund year ও Investment Event দুই পথেই 515 জন, মোট base ৳48,87,526, ID 0000007-এর Ratio 0.7448% ও Profit 625.95, আর PF Close 31 May 2026 হলেও ID 0000214-এর Profit 214.99 (৳215) হুবহু মিলিয়ে), Membership ≤1 বছর ও service &lt;2 বছরে CPF বাদ কিন্তু সুদ/মুনাফা প্রাপ্য (13-III), service ঠিক ২ বছর পূর্ণ হলে Membership &lt;1 বছরেও CPF প্রাপ্য (13-I), boundary case (service ২৩ মাস ২৯ দিনে বাদ, Membership ঠিক ১২ মাস + service ≥2 বছরে প্রাপ্য), opening balance, compounding, Trustee override ও সমান বণ্টন যাচাই করা হয়েছে।</p>
       <div id="profitTests"></div>
       <h3 style="margin:18px 0 6px;font-size:1rem">Boundary যাচাই — Membership ও Service দুটো দিয়েই CPF-এর ভিত্তি (live হিসাব)</h3>
       <p class="small muted" style="margin:0 0 8px">নিচের উদাহরণগুলো এই software-এর নিজের হিসাব দিয়েই তৈরি — Membership Time, Service Period ও CPF-এর ভিত্তি (Rule 13-I / 13-II / 13-III) একসঙ্গে দেখানো হয়েছে: service ঠিক ২৪ মাস + Membership ৬ মাসে CPF প্রাপ্য, service ২৩ মাস ২৯ দিন + Membership ৬ মাসে শুধু নিজের contribution, service ≥২৪ মাস + Membership ঠিক ১২ মাসে CPF প্রাপ্য, Membership &gt;১২ মাসে service যাই হোক CPF প্রাপ্য।</p>
@@ -1617,7 +1617,7 @@
   </details>
   <details class="card instruction-topic" id="instruction-setup" data-instruction-topic="setup">
     <summary>২ · Setup — একবার বসান</summary>
-    <div class="instruction-body"><h4>Setup-এর মূল নিয়ম</h4><p class="step-sub"><strong>PF = নিজের (Employee) contribution, CPF = Employer contribution।</strong> প্রতি fund year-এর (১ জুলাই–৩০ জুন) Net Income-এর <strong>দুটি আলাদা উপাদান একবার করে বসান</strong> — ID বদলালে আবার বসাতে হবে না: <strong>(১) Bank Interest</strong> — Rule 13-II/III/IV অনুযায়ী <strong>whole amount (PF+CPF)</strong>-এর ওপর, সব tier-এই (Membership ≤1 বছর ও service &lt;2 বছর বলে CPF principal বাদ গেলেও সুদ পুরো অঙ্কের ওপর, Death-এও); Calculation of Profit (ক)–(খ) অনুযায়ী নির্দিষ্ট হার নেই, <strong>time-weighted</strong> ভিত্তিতে ৩০ জুন জমা হয়। <strong>(২) Investment Profit</strong> — Rule 13-V অনুযায়ী <strong>সব সদস্যের প্রাপ্য, membership tenure নির্বিশেষে</strong>, <strong>Excel-এর নিয়মে</strong> বণ্টন হয়: base = <strong>cutoff মাস পর্যন্ত</strong> (default June) <strong>Excel Total জমা</strong>, Ratio = নিজের base ÷ সবার মোট base, Profit = pool × Ratio (opening balance বা আগের credit হওয়া সুদ/মুনাফা এই base-এ যোগ হবে না; Total column না থাকলে ওই row-তে PF+CPF জমা fallback)। <strong>বিনিয়োগ বারবার হলে</strong> নিচের <strong>Investment Events</strong> অংশে প্রতিটি বিনিয়োগ আলাদা event হিসেবে বসান — সেখানেও হুবহু একই Excel-এর নিয়ম, cutoff default <strong>বিনিয়োগের মাসটাই</strong> (যে মাসে বিনিয়োগ সেই মাস ধরতে হবে, আগের মাস নয়; জুনে ইনভেস্ট → cutoff June, জুনের জমাসহ)। একই মুনাফা fund year-এর ঘরে ও Investment Event-এ দুই জায়গায় বসাবেন না (double counting হবে) — যেকোনো এক জায়গায় বসালেই একই ভাগ আসবে। <strong>Settlement Date এখানে নয়</strong> — সেটি সবার জন্য আলাদা, ID Settlement page-এ প্রতিটি কর্মীর নিজের তারিখ বসাতে হবে।</p><h4>Fund Year ও Net Income</h4><p>Fund year = ১ জুলাই – পরের ৩০ জুন। যেমন “Fund Year ending 30 June 2026” মানে জুলাই ২০২৫ – জুন ২০২৬। ওই বছরের <strong>Bank Interest</strong> ও <strong>Investment Profit</strong> আলাদা ঘরে বসান — দুটির বণ্টনের নিয়ম আলাদা বলে মোট অঙ্ক একসঙ্গে বসালে চলবে না। <strong>Distributable Net Income = Bank Interest + Investment Profit + Other Income − Fund Expenses (Rule 19)</strong> — মোটের ঘরটি নিজে নিজে যোগ হয়ে দেখাবে। <strong>সতর্কতা (double counting):</strong> একই আয় দুই ঘরে বসাবেন না — যেমন Investment Profit-কে Bank Interest-এর মধ্যেও ধরে আবার আলাদা ঘরে বসালে দুইবার বণ্টন হবে। Other Income থাকলে তা Bank Interest-এর সঙ্গে time-weighted ভিত্তিতে বণ্টন হবে (Calculation of Profit-এর নিট আয় হিসেবে)। নির্ধারিত (implied) Bank Interest হার = Bank Interest pool ÷ সবার মোট time-weighted base — হিসাবের পর দেখানো হবে, নির্দিষ্ট হার বসানোর ঘর নেই।</p><h4>Bank Interest</h4><p>Whole amount (PF+CPF)-এর ওপর time-weighted বণ্টন — সব tier-এই, Membership ≤1 বছর ও Death-সহ (Rule 13-I/II/III/IV)।</p><h4>Investment Profit (Fund Year)</h4><p>সব সদস্যের, tenure নির্বিশেষে — Excel-এর নিয়মে বণ্টন (Rule 13-V): base = cutoff মাস পর্যন্ত Excel Total জমা, Ratio = নিজের base ÷ সবার মোট base, Profit = pool × Ratio (opening/আগের সুদ-মুনাফা base-এ নয়)। বারবার আলাদা আলাদা বিনিয়োগ হলে নিচের <strong>Investment Events</strong> অংশে প্রতিটি বিনিয়োগ আলাদা করে বসান — সেখানেও হুবহু একই নিয়ম। একই মুনাফা দুই জায়গায় বসাবেন না (double counting হবে)।</p><h4>Investment Profit Cutoff মাস</h4><p>Default <strong>June</strong> — Excel-এর নিয়মে <strong>জুন পর্যন্ত Excel Total জমা</strong> যোগ করে Ratio বের করে সেই Ratio-র ওপর মুনাফা ভাগ হবে। <strong>যে মাসে বিনিয়োগ করবেন সেই মাসটাই ধরতে হবে, আগের মাস নয়</strong> — জুন মাসে ইনভেস্ট করলে cutoff হবে <strong>June পর্যন্ত</strong>, অর্থাৎ <strong>জুনের জমাসহ</strong> Excel Total জমার অনুপাতে ভাগ হবে; opening balance বা আগের credit হওয়া সুদ/মুনাফা base-এ আসবে না, Total column না থাকলে ওই row-তে PF+CPF জমা fallback। বিশেষ কারণে অন্য মাস পর্যন্ত ধরতে চাইলে cutoff বদলে দেওয়া যাবে — তখন cutoff-এর পরের জমা এই বছরের মুনাফার হিসাবে আসবে না। Bank Interest-এর time-weighted হিসাব এতে বদলাবে না।</p><h4>Fund Expenses</h4><p>ফান্ডের খরচ ফান্ড থেকে যাবে (Rule 19)। Distributable Net Income = মোট আয় − খরচ; খরচ Bank Interest pool থেকে বাদ যাবে। ক্ষতি হলে Bank Interest/Investment Profit ঋণাত্মক বসানো যাবে (Rule 18 — ক্ষতি ফান্ড বহন করবে), সতর্কতাসহ loss allocation হবে।</p><h4>Net Income — মোট</h4><p>Distributable Net Income = Bank Interest + Investment Profit + Other Income − Fund Expenses — নিজে নিজে হিসাব হয়। শুধু মোট জানা থাকলে Bank Interest ও Investment Profit-এর ভাগ হিসাব/Trustee থেকে জেনে আলাদা করে বসান।</p><h4>Bank Interest-এর ভিত্তি</h4><p>Rule 13-II/III/IV: “Bank interest of whole amount” — সব tier-এই PF+CPF। Investment Profit (fund year ও Investment Event দুটোতেই) Excel-এর নিয়মে cutoff/বিনিয়োগের মাস পর্যন্ত Excel Total জমার Ratio অনুযায়ী — opening/আগের জমা সুদ-মুনাফা base-এ নয়। Opening balance ১ জুলাইয়ের জমা ধরে পুরো ১২ মাসের weight পায়।</p><h4>Rule 13-I — CPF প্রাপ্যতা</h4><p><strong>এটি এখন স্থির নিয়ম, বদলানোর option নেই।</strong> CPF প্রাপ্য হবে যদি PF Membership &gt;1 বছর হয় (Rule 13-II) <strong>অথবা</strong> Service Period (Join Date → Settlement Date) <strong>২ বছর পূর্ণ বা তার বেশি</strong> হয় (Rule 13-I — ঠিক ২ বছর হলেও প্রাপ্য, Membership ঠিক ১২ মাস হলেও)। শুধু Membership ≤1 বছর <strong>এবং</strong> service &lt;2 বছর — দুটোই কম হলেই শুধু নিজের contribution, CPF principal বাদ (Rule 13-III); তখনও whole amount-এর Bank Interest ও Investment Profit প্রাপ্য। কোন ভিত্তিতে CPF প্রাপ্য/বাদ হলো তা প্রতিটি হিসাব, Certificate, তালিকা ও CSV-তে ধারাসহ দেখানো হবে (Slip-এ নয়)।</p><h4>জমার তারিখের Convention</h4><p>File-এ শুধু মাস আছে বলে এই convention দরকার। বদলালে সবার হিসাব নতুন করে হবে। Default: মাসের শেষে জমা।</p><h4>আনুমানিক হার</h4><p>এটি নির্দিষ্ট সুদের হার নয়। অসম্পূর্ণ বছরে Trustee-নির্ধারিত সুদ না থাকলে estimate-এ ব্যবহার হবে; না বসালে সর্বশেষ নির্ধারিত হার ব্যবহার হবে। Estimate সবসময় “আনুমানিক (Trustee অনুমোদন সাপেক্ষ)” হিসেবে চিহ্নিত থাকবে।</p><h4>Investment Events</h4><p>বিনিয়োগ <strong>বারবার</strong> হলে প্রতিটি বিনিয়োগ এখানে <strong>আলাদা event</strong> হিসেবে বসান — যতবার বিনিয়োগ, ততটি event যোগ করা যাবে। প্রতিটি event-এর মুনাফা/সুদ <strong>আলাদাভাবে, আপনার Excel-এর (Profit_calculation.xlsx) নিয়মে</strong> ভাগ হবে: <strong>base = বিনিয়োগের মাস পর্যন্ত Excel Total জমা</strong> (আপলোড করা file-এর Total column-এ cutoff মাস পর্যন্ত যত টাকা জমা হয়েছে — যাঁর Total-এ শুধু নিজের PF আছে তাঁর base শুধু PF-ই, যাঁর Total-এ PF+CPF আছে তাঁর base PF+CPF), <strong>Ratio = নিজের base ÷ সবার মোট base</strong>, <strong>Profit = বণ্টনযোগ্য মুনাফা × Ratio</strong>। Opening balance বা আগের credit হওয়া সুদ/মুনাফা এই base-এ যোগ হবে না; Total column না থাকলে ওই row-তে PF+CPF জমা ধরা হবে। <strong>Cutoff মাস default বিনিয়োগের মাসটাই</strong> — <strong>যে মাসে বিনিয়োগ করবেন সেই মাস ধরতে হবে, আগের মাস নয়</strong>: যেমন <strong>জুন মাসে ইনভেস্ট করলে cutoff হবে June</strong>, অর্থাৎ জুন পর্যন্ত (জুনের জমাসহ) যত টাকা Excel Total-এ জমা হয়েছে, সেই অঙ্কগুলো যোগ করে Ratio বের করে সেই Ratio-র ওপর মুনাফা ভাগ হবে — জুনের পরে যাঁদের জমা শুরু, তাঁরা এই event-এ আসবেন না। চাইলে cutoff মাস বদলে দেওয়া যাবে, তবে বিনিয়োগের মাসের পরে নয়। মুনাফা credit হবে বিনিয়োগের মাসের শেষে — Settlement Date তার আগে হলে ওই event-এর ভাগ payable-এ আসবে না। <strong>সতর্কতা (double counting):</strong> যে মুনাফা এখানে event হিসেবে বসাবেন, তা উপরের fund year-এর Investment Profit ঘরে আবার বসাবেন না — দুই জায়গাতেই হুবহু একই Excel-এর নিয়মে হিসাব হয় (fund year-এ default cutoff June), তাই একই অঙ্ক দুই জায়গায় বসালে মুনাফা দুইবার বণ্টন হবে।</p><h4>বণ্টনযোগ্য মুনাফা/সুদ</h4><p>এই বিনিয়োগ থেকে যে মুনাফা/সুদ সদস্যদের মধ্যে আনুপাতিক হারে ভাগ হবে। ক্ষতি হলে ঋণাত্মক বসানো যাবে (Rule 18)।</p><h4>Investment Event Cutoff</h4><p>বিনিয়োগের মাস বসালেই cutoff default ওই মাসটাই বসে যাবে (জুনে ইনভেস্ট → cutoff June, জুনের জমাসহ)। ওই মাস পর্যন্ত Excel Total জমাই হবে base (বিনিয়োগের মাস পর্যন্ত Excel Total জমা) — Ratio = নিজের base ÷ সবার মোট base, Profit = pool × Ratio; এর পরের জমা এই event-এ আসবে না। দরকার হলে cutoff বদলে দেওয়া যাবে।</p><h4>অবণ্টিত অর্থ — সমান বণ্টন</h4><p>নিয়ম (ঘ) অনুযায়ী, final settlement-এর পরও বিতরণ না হওয়া employee ও employer-এর জমা অর্থ <strong>ফান্ডের আয়</strong> হিসেবে গণ্য হয়ে <strong>সদস্যদের মধ্যে সমানভাবে</strong> (মাথাপিছু, আনুপাতিক নয়) বণ্টন হবে। এখানে শুধু সেই অঙ্কই বসান যা সত্যিই অবণ্টিত আছে ও বণ্টনের সিদ্ধান্ত হয়েছে — software নিজে থেকে কোনো অঙ্ক বণ্টন করবে না। সদস্য সংখ্যা খালি রাখলে বণ্টনের তারিখ পর্যন্ত PF কর্তন হয়েছে এমন সদস্যদের auto-count হবে; চাইলে হাতে সংখ্যা বসানো যাবে।</p><h4>Trustee ও Certificate Settings</h4><p>প্রদেয় অঙ্ক <strong>দুইজন Trustee-র স্বাক্ষরিত certificate</strong> দিয়ে নির্ধারিত হবে (Rule 24) — Trustee Certificate একটি <strong>আলাদা page (৭)</strong>, Settlement Slip (৬) হলো Final Settlement Form (Word form format); দুটির format সম্পূর্ণ আলাদা। Trustee-দের নাম এখানে বসান (কোনো নাম আগে থেকে বসানো নেই)। <strong>Settlement-এর কারণ “Membership প্রত্যাহার (Rule 7)” হলে Trustee Certificate page-এ</strong> Certificate No., তারিখ, আবেদন/অনুমোদন, payment ও CPF Payable/Not payable সিদ্ধান্ত বসিয়ে formal certificate ছাপা যাবে; Settlement Slip page-এ তখনও Final Settlement Form-ই আসবে।</p><h4>Fund Winding Up (Rule 27)</h4><p> সব সদস্যের নিজের ও Company contribution-এর প্রাপ্য অঙ্ক credit হবে — চালু করলে tier নির্বিশেষে CPF সবার জন্য প্রযোজ্য হবে।</p><h4>Setup Export / Import</h4><p>প্রতি fund year-এর Bank Interest/Investment Profit, convention, সমান বণ্টন, প্রতিটি কর্মীর Settlement Date, হাতে বসানো PF Membership শুরুর তারিখ ও Trustee-নির্ধারিত সুদ <strong>Cloud Sync চালু থাকলে Firebase-এ সেভ ও realtime sync হয়</strong> — reload বা অন্য device থেকেও ফিরে আসবে। Cloud Sync না থাকলে এগুলো এই session-এই থাকে এবং page reload করলে মুছে যাবে। Backup-এর জন্য মাঝে মাঝে JSON export করে রাখুন — reload-এর পর file আপলোড করে import করলেই setup ফিরে আসবে।</p><h4>Setup তালিকা ও Status কীভাবে পড়বেন</h4><p>Fund Year, Investment Event ও সমান বণ্টনের তালিকায় pool, allocated মোট, যোগ্য সদস্য সংখ্যা ও tie-out (✓/unallocated) দেখায়। Bank Interest-এর implied rate = Bank pool ÷ মোট time-weighted base। Investment Profit-এর profit rate = profit pool ÷ মোট base; প্রতিটি কর্মীর Profit = pool × (নিজের base ÷ মোট base)। Unallocated থাকলে ওই বছরে/ইভেন্টে যোগ্য base আছে কিনা যাচাই করুন। Setup status-এ শুধু মোট ও অবস্থা দেখায়; কর্মীভিত্তিক ভাগ Register page-এ পাবেন।</p>
+    <div class="instruction-body"><h4>Setup-এর মূল নিয়ম</h4><p class="step-sub"><strong>PF = নিজের (Employee) contribution, CPF = Employer contribution।</strong> প্রতি fund year-এর (১ জুলাই–৩০ জুন) Net Income-এর <strong>দুটি আলাদা উপাদান একবার করে বসান</strong> — ID বদলালে আবার বসাতে হবে না: <strong>(১) Bank Interest</strong> — Rule 13-II/III/IV অনুযায়ী <strong>whole amount (PF+CPF)</strong>-এর ওপর, সব tier-এই (Membership ≤1 বছর ও service &lt;2 বছর বলে CPF principal বাদ গেলেও সুদ পুরো অঙ্কের ওপর, Death-এও); Calculation of Profit (ক)–(খ) অনুযায়ী নির্দিষ্ট হার নেই, <strong>time-weighted</strong> ভিত্তিতে ৩০ জুন জমা হয়। <strong>(২) Investment Profit</strong> — Rule 13-V অনুযায়ী <strong>সব সদস্যের প্রাপ্য, membership tenure নির্বিশেষে</strong>, <strong>Excel-এর নিয়মে</strong> বণ্টন হয়: base = <strong>cutoff মাস পর্যন্ত</strong> (default June) <strong>Excel Total জমা</strong>, Ratio = নিজের base ÷ সবার মোট base, Profit = pool × Ratio (opening balance বা আগের credit হওয়া সুদ/মুনাফা এই base-এ যোগ হবে না; Total column না থাকলে ওই row-তে PF+CPF জমা fallback)। <strong>বিনিয়োগ বারবার হলে</strong> নিচের <strong>Investment Events</strong> অংশে প্রতিটি বিনিয়োগ আলাদা event হিসেবে বসান — সেখানেও হুবহু একই Excel-এর নিয়ম, cutoff default <strong>বিনিয়োগের মাসটাই</strong> (যে মাসে বিনিয়োগ সেই মাস ধরতে হবে, আগের মাস নয়; জুনে ইনভেস্ট → cutoff June, জুনের জমাসহ)। একই মুনাফা fund year-এর ঘরে ও Investment Event-এ দুই জায়গায় বসাবেন না (double counting হবে) — যেকোনো এক জায়গায় বসালেই একই ভাগ আসবে। <strong>Settlement Date এখানে নয়</strong> — সেটি সবার জন্য আলাদা, ID Settlement page-এ প্রতিটি কর্মীর নিজের তারিখ বসাতে হবে।</p><h4>Fund Year ও Net Income</h4><p>Fund year = ১ জুলাই – পরের ৩০ জুন। যেমন “Fund Year ending 30 June 2026” মানে জুলাই ২০২৫ – জুন ২০২৬। ওই বছরের <strong>Bank Interest</strong> ও <strong>Investment Profit</strong> আলাদা ঘরে বসান — দুটির বণ্টনের নিয়ম আলাদা বলে মোট অঙ্ক একসঙ্গে বসালে চলবে না। <strong>Distributable Net Income = Bank Interest + Investment Profit + Other Income − Fund Expenses (Rule 19)</strong> — মোটের ঘরটি নিজে নিজে যোগ হয়ে দেখাবে। <strong>সতর্কতা (double counting):</strong> একই আয় দুই ঘরে বসাবেন না — যেমন Investment Profit-কে Bank Interest-এর মধ্যেও ধরে আবার আলাদা ঘরে বসালে দুইবার বণ্টন হবে। Other Income থাকলে তা Bank Interest-এর সঙ্গে time-weighted ভিত্তিতে বণ্টন হবে (Calculation of Profit-এর নিট আয় হিসেবে)। নির্ধারিত (implied) Bank Interest হার = Bank Interest pool ÷ সবার মোট time-weighted base — হিসাবের পর দেখানো হবে, নির্দিষ্ট হার বসানোর ঘর নেই।</p><h4>Bank Interest</h4><p>Whole amount (PF+CPF)-এর ওপর time-weighted বণ্টন — সব tier-এই, Membership ≤1 বছর ও Death-সহ (Rule 13-I/II/III/IV)।</p><h4>Investment Profit (Fund Year)</h4><p>সব সদস্যের, tenure নির্বিশেষে — Excel-এর নিয়মে বণ্টন (Rule 13-V): base = cutoff মাস পর্যন্ত Excel Total জমা, Ratio = নিজের base ÷ সবার মোট base, Profit = pool × Ratio (opening/আগের সুদ-মুনাফা base-এ নয়)। বারবার আলাদা আলাদা বিনিয়োগ হলে নিচের <strong>Investment Events</strong> অংশে প্রতিটি বিনিয়োগ আলাদা করে বসান — সেখানেও হুবহু একই নিয়ম। একই মুনাফা দুই জায়গায় বসাবেন না (double counting হবে)।</p><h4>Investment Profit Cutoff মাস</h4><p>Default <strong>June</strong> — Excel-এর নিয়মে <strong>জুন পর্যন্ত Excel Total জমা</strong> যোগ করে Ratio বের করে সেই Ratio-র ওপর মুনাফা ভাগ হবে। <strong>যে মাসে বিনিয়োগ করবেন সেই মাসটাই ধরতে হবে, আগের মাস নয়</strong> — জুন মাসে ইনভেস্ট করলে cutoff হবে <strong>June পর্যন্ত</strong>, অর্থাৎ <strong>জুনের জমাসহ</strong> Excel Total জমার অনুপাতে ভাগ হবে; opening balance বা আগের credit হওয়া সুদ/মুনাফা base-এ আসবে না, Total column না থাকলে ওই row-তে PF+CPF জমা fallback। বিশেষ কারণে অন্য মাস পর্যন্ত ধরতে চাইলে cutoff বদলে দেওয়া যাবে — তখন cutoff-এর পরের জমা এই বছরের মুনাফার হিসাবে আসবে না। Bank Interest-এর time-weighted হিসাব এতে বদলাবে না।</p><h4>Fund Expenses</h4><p>ফান্ডের খরচ ফান্ড থেকে যাবে (Rule 19)। Distributable Net Income = মোট আয় − খরচ; খরচ Bank Interest pool থেকে বাদ যাবে। ক্ষতি হলে Bank Interest/Investment Profit ঋণাত্মক বসানো যাবে (Rule 18 — ক্ষতি ফান্ড বহন করবে), সতর্কতাসহ loss allocation হবে।</p><h4>Net Income — মোট</h4><p>Distributable Net Income = Bank Interest + Investment Profit + Other Income − Fund Expenses — নিজে নিজে হিসাব হয়। শুধু মোট জানা থাকলে Bank Interest ও Investment Profit-এর ভাগ হিসাব/Trustee থেকে জেনে আলাদা করে বসান।</p><h4>Bank Interest-এর ভিত্তি</h4><p>Rule 13-II/III/IV: “Bank interest of whole amount” — সব tier-এই PF+CPF। Investment Profit (fund year ও Investment Event দুটোতেই) Excel-এর নিয়মে cutoff/বিনিয়োগের মাস পর্যন্ত Excel Total জমার Ratio অনুযায়ী — opening/আগের জমা সুদ-মুনাফা base-এ নয়। Opening balance ১ জুলাইয়ের জমা ধরে পুরো ১২ মাসের weight পায়।</p><h4>Rule 13-I — CPF প্রাপ্যতা</h4><p><strong>এটি এখন স্থির নিয়ম, বদলানোর option নেই।</strong> CPF প্রাপ্য হবে যদি PF Membership &gt;1 বছর হয় (Rule 13-II) <strong>অথবা</strong> Service Period (Join Date → Settlement Date) <strong>২ বছর পূর্ণ বা তার বেশি</strong> হয় (Rule 13-I — ঠিক ২ বছর হলেও প্রাপ্য, Membership ঠিক ১২ মাস হলেও)। শুধু Membership ≤1 বছর <strong>এবং</strong> service &lt;2 বছর — দুটোই কম হলেই শুধু নিজের contribution, CPF principal বাদ (Rule 13-III); তখনও whole amount-এর Bank Interest ও Investment Profit প্রাপ্য। কোন ভিত্তিতে CPF প্রাপ্য/বাদ হলো তা প্রতিটি হিসাব, Certificate, তালিকা ও CSV-তে ধারাসহ দেখানো হবে (Slip-এ নয়)।</p><h4>জমার তারিখের Convention</h4><p>File-এ শুধু মাস আছে বলে এই convention দরকার। বদলালে সবার হিসাব নতুন করে হবে। Default: মাসের শেষে জমা।</p><h4>আনুমানিক হার</h4><p>এটি নির্দিষ্ট সুদের হার নয়। অসম্পূর্ণ বছরে Trustee-নির্ধারিত সুদ না থাকলে estimate-এ ব্যবহার হবে; না বসালে সর্বশেষ নির্ধারিত হার ব্যবহার হবে। Estimate সবসময় “আনুমানিক (Trustee অনুমোদন সাপেক্ষ)” হিসেবে চিহ্নিত থাকবে।</p><h4>Investment Events</h4><p>বিনিয়োগ <strong>বারবার</strong> হলে প্রতিটি বিনিয়োগ এখানে <strong>আলাদা event</strong> হিসেবে বসান — যতবার বিনিয়োগ, ততটি event যোগ করা যাবে। প্রতিটি event-এর মুনাফা/সুদ <strong>আলাদাভাবে, আপনার Excel-এর (Profit_calculation.xlsx) নিয়মে</strong> ভাগ হবে: <strong>base = বিনিয়োগের মাস পর্যন্ত Excel Total জমা</strong> (আপলোড করা file-এর Total column-এ cutoff মাস পর্যন্ত যত টাকা জমা হয়েছে — যাঁর Total-এ শুধু নিজের PF আছে তাঁর base শুধু PF-ই, যাঁর Total-এ PF+CPF আছে তাঁর base PF+CPF), <strong>Ratio = নিজের base ÷ সবার মোট base</strong>, <strong>Profit = বণ্টনযোগ্য মুনাফা × Ratio</strong>। Opening balance বা আগের credit হওয়া সুদ/মুনাফা এই base-এ যোগ হবে না; Total column না থাকলে ওই row-তে PF+CPF জমা ধরা হবে। <strong>Cutoff মাস default বিনিয়োগের মাসটাই</strong> — <strong>যে মাসে বিনিয়োগ করবেন সেই মাস ধরতে হবে, আগের মাস নয়</strong>: যেমন <strong>জুন মাসে ইনভেস্ট করলে cutoff হবে June</strong>, অর্থাৎ জুন পর্যন্ত (জুনের জমাসহ) যত টাকা Excel Total-এ জমা হয়েছে, সেই অঙ্কগুলো যোগ করে Ratio বের করে সেই Ratio-র ওপর মুনাফা ভাগ হবে — জুনের পরে যাঁদের জমা শুরু, তাঁরা এই event-এ আসবেন না। চাইলে cutoff মাস বদলে দেওয়া যাবে, তবে বিনিয়োগের মাসের পরে নয়। মুনাফা credit হবে বিনিয়োগের মাসের শেষে — <strong>PF Close/Settlement Date বিনিয়োগের মাস বা credit তারিখের আগে হলেও, cutoff মাস পর্যন্ত Excel Total জমা থাকলে ওই event-এর ভাগ payable-এ ধরা হবে</strong> (Excel-এর হিসাব অনুযায়ী)। <strong>সতর্কতা (double counting):</strong> যে মুনাফা এখানে event হিসেবে বসাবেন, তা উপরের fund year-এর Investment Profit ঘরে আবার বসাবেন না — দুই জায়গাতেই হুবহু একই Excel-এর নিয়মে হিসাব হয় (fund year-এ default cutoff June), তাই একই অঙ্ক দুই জায়গায় বসালে মুনাফা দুইবার বণ্টন হবে।</p><h4>বণ্টনযোগ্য মুনাফা/সুদ</h4><p>এই বিনিয়োগ থেকে যে মুনাফা/সুদ সদস্যদের মধ্যে আনুপাতিক হারে ভাগ হবে। ক্ষতি হলে ঋণাত্মক বসানো যাবে (Rule 18)।</p><h4>Investment Event Cutoff</h4><p>বিনিয়োগের মাস বসালেই cutoff default ওই মাসটাই বসে যাবে (জুনে ইনভেস্ট → cutoff June, জুনের জমাসহ)। ওই মাস পর্যন্ত Excel Total জমাই হবে base (বিনিয়োগের মাস পর্যন্ত Excel Total জমা) — Ratio = নিজের base ÷ সবার মোট base, Profit = pool × Ratio; এর পরের জমা এই event-এ আসবে না। দরকার হলে cutoff বদলে দেওয়া যাবে।</p><h4>অবণ্টিত অর্থ — সমান বণ্টন</h4><p>নিয়ম (ঘ) অনুযায়ী, final settlement-এর পরও বিতরণ না হওয়া employee ও employer-এর জমা অর্থ <strong>ফান্ডের আয়</strong> হিসেবে গণ্য হয়ে <strong>সদস্যদের মধ্যে সমানভাবে</strong> (মাথাপিছু, আনুপাতিক নয়) বণ্টন হবে। এখানে শুধু সেই অঙ্কই বসান যা সত্যিই অবণ্টিত আছে ও বণ্টনের সিদ্ধান্ত হয়েছে — software নিজে থেকে কোনো অঙ্ক বণ্টন করবে না। সদস্য সংখ্যা খালি রাখলে বণ্টনের তারিখ পর্যন্ত PF কর্তন হয়েছে এমন সদস্যদের auto-count হবে; চাইলে হাতে সংখ্যা বসানো যাবে।</p><h4>Trustee ও Certificate Settings</h4><p>প্রদেয় অঙ্ক <strong>দুইজন Trustee-র স্বাক্ষরিত certificate</strong> দিয়ে নির্ধারিত হবে (Rule 24) — Trustee Certificate একটি <strong>আলাদা page (৭)</strong>, Settlement Slip (৬) হলো Final Settlement Form (Word form format); দুটির format সম্পূর্ণ আলাদা। Trustee-দের নাম এখানে বসান (কোনো নাম আগে থেকে বসানো নেই)। <strong>Settlement-এর কারণ “Membership প্রত্যাহার (Rule 7)” হলে Trustee Certificate page-এ</strong> Certificate No., তারিখ, আবেদন/অনুমোদন, payment ও CPF Payable/Not payable সিদ্ধান্ত বসিয়ে formal certificate ছাপা যাবে; Settlement Slip page-এ তখনও Final Settlement Form-ই আসবে।</p><h4>Fund Winding Up (Rule 27)</h4><p> সব সদস্যের নিজের ও Company contribution-এর প্রাপ্য অঙ্ক credit হবে — চালু করলে tier নির্বিশেষে CPF সবার জন্য প্রযোজ্য হবে।</p><h4>Setup Export / Import</h4><p>প্রতি fund year-এর Bank Interest/Investment Profit, convention, সমান বণ্টন, প্রতিটি কর্মীর Settlement Date, হাতে বসানো PF Membership শুরুর তারিখ ও Trustee-নির্ধারিত সুদ <strong>Cloud Sync চালু থাকলে Firebase-এ সেভ ও realtime sync হয়</strong> — reload বা অন্য device থেকেও ফিরে আসবে। Cloud Sync না থাকলে এগুলো এই session-এই থাকে এবং page reload করলে মুছে যাবে। Backup-এর জন্য মাঝে মাঝে JSON export করে রাখুন — reload-এর পর file আপলোড করে import করলেই setup ফিরে আসবে।</p><h4>Setup তালিকা ও Status কীভাবে পড়বেন</h4><p>Fund Year, Investment Event ও সমান বণ্টনের তালিকায় pool, allocated মোট, যোগ্য সদস্য সংখ্যা ও tie-out (✓/unallocated) দেখায়। Bank Interest-এর implied rate = Bank pool ÷ মোট time-weighted base। Investment Profit-এর profit rate = profit pool ÷ মোট base; প্রতিটি কর্মীর Profit = pool × (নিজের base ÷ মোট base)। Unallocated থাকলে ওই বছরে/ইভেন্টে যোগ্য base আছে কিনা যাচাই করুন। Setup status-এ শুধু মোট ও অবস্থা দেখায়; কর্মীভিত্তিক ভাগ Register page-এ পাবেন।</p>
       <div class="instruction-actions"><button class="btn navy" type="button" data-goto="setup">Setup page-এ যান →</button></div>
     </div>
   </details>
@@ -1636,7 +1636,7 @@
   </details>
   <details class="card instruction-topic" id="instruction-detail" data-instruction-topic="detail">
     <summary>৪ · Individual Settlement — বিস্তারিত</summary>
-    <div class="instruction-body"><h4>Individual Settlement-এ যা বদলানো যায়</h4><p class="step-sub">Join Date (Service Period হিসাবের জন্য — ২ বছর পূর্ণ হলে Rule 13-I অনুযায়ী CPF প্রাপ্য), PF Membership শুরুর তারিখ (default প্রথম PF কর্তনের মাস থেকে, হাতে বদলানো যায়), এই কর্মীর নিজের Settlement Date, opening balance, Trustee-নির্ধারিত সুদ (অসম্পূর্ণ বছর), file/manual bank interest ও manual adjustment এখানে ঠিক করা যাবে। Setup page-এর প্রতি fund year থেকে Bank Interest-এর time-weighted ভাগ (whole amount PF+CPF), Investment Profit-এর আনুপাতিক ভাগ (tenure নির্বিশেষে) ও সমান বণ্টনের ভাগ নিজে নিজে আসবে। File-এর মাসগুলোর আগের PF থাকলে Own ও Employer opening balance বসিয়ে দিন — settlement-এ যোগ হবে এবং ১ জুলাইয়ের opening balance হিসেবে পুরো ১২ মাসের weight পাবে। কোন খাতে টাকা পাবেন তা Rule 13 অনুযায়ী default tick করা থাকে — প্রয়োজনে বদলে নেওয়া যায়। Month-wise ledger, Settlement Slip (Final Settlement Form) ও Trustee Certificate (আলাদা formal document) উপরের মূল navigation-এর আলাদা page-এ (৫, ৬ ও ৭) দেখুন।</p><h4>Settlement-এর তথ্যের প্রতিটি ঘর</h4><ul><li><strong>Join Date:</strong> Service Period = Join Date থেকে PF Close/Resign Date। ২ বছর পূর্ণ হলে Rule 13-I অনুযায়ী CPF প্রাপ্য; Membership শুরু Join Date থেকে ধরা হয় না।</li><li><strong>PF Membership শুরু:</strong> default প্রথম PF কর্তনের মাসের ১ তারিখ; হাতে বদলালে Membership Time ও tier বদলাবে।</li><li><strong>Settlement Date:</strong> কর্মীভিত্তিক; বদলালে দুটি period, tier ও হিসাব বদলাবে এবং ID Settlement-এও একই তারিখ থাকবে।</li><li><strong>Opening balance:</strong> file-এর আগের PF/CPF বসান; ১ জুলাইয়ের opening হিসেবে পুরো ১২ মাসের weight পাবে। CPF opening tier অনুযায়ী প্রযোজ্য হবে।</li><li><strong>Trustee-নির্ধারিত সুদ/মুনাফা:</strong> অসম্পূর্ণ বছরে Trustee অঙ্ক বসালে হিসাব করা ভাগের বদলে সেটিই প্রযোজ্য; Death case-এও এই ঘর। খালি থাকলে estimate আলাদা tick ছাড়া payable-এ আসবে না।</li><li><strong>File/manual Bank Interest:</strong> Setup-এর fund-year Bank Interest-এর সঙ্গে যোগ হয়; একই সুদ হলে শূন্য করুন, নইলে double counting হবে।</li><li><strong>Manual adjustment:</strong> অনুমোদিত পার্থক্য; কম হলে ঋণাত্মক বসান। File-এর profit column শুধু reference, settlement-এ ধরা হয় না।</li><li><strong>কারণ ও withdrawal:</strong> Separation-এ final settlement, মৃত্যুতে Rule 13-IV/V, PF বন্ধে balance statement, Membership প্রত্যাহারে Trustee certificate। Withdrawal শুধু Trustee অনুমোদনে, পুরো টাকায় ধরা হয়।</li><li><strong>Estimate tick:</strong> Trustee অঙ্ক না থাকলে আনুমানিক সুদ/মুনাফা payable-এ ধরার জন্য; এটি Trustee অনুমোদন সাপেক্ষ।</li></ul><h4>Payable Components, Rounding ও Allocation Breakdown</h4><p>PF সব tier-এ প্রযোজ্য। CPF-এর পাশে প্রযোজ্য ধারা দেখায়। Bank Interest whole amount (PF+CPF)-এর ওপর time-weighted; Investment Profit fund year ও Investment Event দুটোতেই cutoff/বিনিয়োগের মাস পর্যন্ত Excel Total জমার Ratio অনুযায়ী, tenure নির্বিশেষে। Trustee অঙ্ক, সমান বণ্টন, tax ও advance set-off আলাদা line-এ দেখায়। সব Amount nearest টাকায় round হয়; প্রতিটি line আলাদা round হওয়ায় যোগফলে ১–২ টাকা পার্থক্য দেখাতে পারে, মোট অঙ্কই প্রযোজ্য। Fund-year table-এ opening/weighted base, share/Ratio ও credit হওয়া অঙ্ক থাকে; Settlement-এর পরে credit হওয়া ভাগ payable-এ আসে না। অসম্পূর্ণ বছরের estimate Trustee অনুমোদন সাপেক্ষ।</p><h4>Advance, Nominee, Tax ও বিশেষ Case</h4><p><strong>Advance (Rule 23):</strong> জমা মোটের সর্বোচ্চ 80%, আগের বকেয়া থাকলে নতুন advance নয়, সর্বোচ্চ 60 মূল কিস্তি + সুদ হিসেবে অতিরিক্ত ১ কিস্তি, কোনো কিস্তি মাসিক মজুরির ১/৩-এর বেশি নয়। Requested অঙ্ক ও কিস্তি পুরো টাকায়; শেষ মূল কিস্তিতে সমন্বয় হয়। Wage basis Gross/Basic/manual বেছে নিন — Rule 23-এর “monthly wages” কোন ভিত্তিতে হবে তা নিশ্চিত করুন।</p><p><strong>Nominee (Rules 8/9/25):</strong> মৃত্যুতে nominee share মোট 100% হতে হবে; নাবালক হলে appointee লাগবে। Nominee না থাকলে legal representative/heirs-এর certificate যাচাই করুন।</p><p><strong>Tax (Rules 20/24):</strong> কোনো হার ধরে নেওয়া হয়নি; অঙ্ক বা % ও base নিশ্চিত করে বসান, default ০। Balance statement-এ এখন tax কাটা হয় না।</p><p><strong>Rejoin/Forfeiture:</strong> Rejoin-এ আগের employment গণনা হয় না। Forfeiture অর্থ নিজে থেকে বণ্টন হয় না; নিশ্চিত করলেই সমান বণ্টনে যোগ হয়।</p>
+    <div class="instruction-body"><h4>Individual Settlement-এ যা বদলানো যায়</h4><p class="step-sub">Join Date (Service Period হিসাবের জন্য — ২ বছর পূর্ণ হলে Rule 13-I অনুযায়ী CPF প্রাপ্য), PF Membership শুরুর তারিখ (default প্রথম PF কর্তনের মাস থেকে, হাতে বদলানো যায়), এই কর্মীর নিজের Settlement Date, opening balance, Trustee-নির্ধারিত সুদ (অসম্পূর্ণ বছর), file/manual bank interest ও manual adjustment এখানে ঠিক করা যাবে। Setup page-এর প্রতি fund year থেকে Bank Interest-এর time-weighted ভাগ (whole amount PF+CPF), Investment Profit-এর আনুপাতিক ভাগ (tenure নির্বিশেষে) ও সমান বণ্টনের ভাগ নিজে নিজে আসবে। File-এর মাসগুলোর আগের PF থাকলে Own ও Employer opening balance বসিয়ে দিন — settlement-এ যোগ হবে এবং ১ জুলাইয়ের opening balance হিসেবে পুরো ১২ মাসের weight পাবে। কোন খাতে টাকা পাবেন তা Rule 13 অনুযায়ী default tick করা থাকে — প্রয়োজনে বদলে নেওয়া যায়। Month-wise ledger, Settlement Slip (Final Settlement Form) ও Trustee Certificate (আলাদা formal document) উপরের মূল navigation-এর আলাদা page-এ (৫, ৬ ও ৭) দেখুন।</p><h4>Settlement-এর তথ্যের প্রতিটি ঘর</h4><ul><li><strong>Join Date:</strong> Service Period = Join Date থেকে PF Close/Resign Date। ২ বছর পূর্ণ হলে Rule 13-I অনুযায়ী CPF প্রাপ্য; Membership শুরু Join Date থেকে ধরা হয় না।</li><li><strong>PF Membership শুরু:</strong> default প্রথম PF কর্তনের মাসের ১ তারিখ; হাতে বদলালে Membership Time ও tier বদলাবে।</li><li><strong>Settlement Date:</strong> কর্মীভিত্তিক; বদলালে দুটি period, tier ও হিসাব বদলাবে এবং ID Settlement-এও একই তারিখ থাকবে।</li><li><strong>Opening balance:</strong> file-এর আগের PF/CPF বসান; ১ জুলাইয়ের opening হিসেবে পুরো ১২ মাসের weight পাবে। CPF opening tier অনুযায়ী প্রযোজ্য হবে।</li><li><strong>Trustee-নির্ধারিত সুদ/মুনাফা:</strong> অসম্পূর্ণ বছরে Trustee অঙ্ক বসালে হিসাব করা Bank Interest-এর বদলে সেটিই প্রযোজ্য; Investment Profit-এর pool বসানো থাকলে cutoff পর্যন্ত জমার ভাগ আলাদাভাবে ধরা হয় (Trustee অঙ্কে profit ধরা থাকলে double counting এড়াতে অঙ্ক ঠিক করুন)। Death case-এও এই ঘর। খালি থাকলে estimate আলাদা tick ছাড়া payable-এ আসবে না।</li><li><strong>File/manual Bank Interest:</strong> Setup-এর fund-year Bank Interest-এর সঙ্গে যোগ হয়; একই সুদ হলে শূন্য করুন, নইলে double counting হবে।</li><li><strong>Manual adjustment:</strong> অনুমোদিত পার্থক্য; কম হলে ঋণাত্মক বসান। File-এর profit column শুধু reference, settlement-এ ধরা হয় না।</li><li><strong>কারণ ও withdrawal:</strong> Separation-এ final settlement, মৃত্যুতে Rule 13-IV/V, PF বন্ধে balance statement, Membership প্রত্যাহারে Trustee certificate। Withdrawal শুধু Trustee অনুমোদনে, পুরো টাকায় ধরা হয়।</li><li><strong>Estimate tick:</strong> Trustee অঙ্ক না থাকলে আনুমানিক সুদ/মুনাফা payable-এ ধরার জন্য; এটি Trustee অনুমোদন সাপেক্ষ।</li></ul><h4>Payable Components, Rounding ও Allocation Breakdown</h4><p>PF সব tier-এ প্রযোজ্য। CPF-এর পাশে প্রযোজ্য ধারা দেখায়। Bank Interest whole amount (PF+CPF)-এর ওপর time-weighted; Investment Profit fund year ও Investment Event দুটোতেই cutoff/বিনিয়োগের মাস পর্যন্ত Excel Total জমার Ratio অনুযায়ী, tenure নির্বিশেষে। Trustee অঙ্ক, সমান বণ্টন, tax ও advance set-off আলাদা line-এ দেখায়। সব Amount nearest টাকায় round হয়; প্রতিটি line আলাদা round হওয়ায় যোগফলে ১–২ টাকা পার্থক্য দেখাতে পারে, মোট অঙ্কই প্রযোজ্য। Fund-year table-এ opening/weighted base, share/Ratio ও অঙ্ক থাকে; Bank Interest settlement পর্যন্ত credit হওয়াটাই payable-এ আসে, কিন্তু Investment Profit cutoff মাস পর্যন্ত জমা থাকলে PF Close cutoff/credit তারিখের আগে হলেও payable-এ আসে। অসম্পূর্ণ বছরের estimate Trustee অনুমোদন সাপেক্ষ।</p><h4>Advance, Nominee, Tax ও বিশেষ Case</h4><p><strong>Advance (Rule 23):</strong> জমা মোটের সর্বোচ্চ 80%, আগের বকেয়া থাকলে নতুন advance নয়, সর্বোচ্চ 60 মূল কিস্তি + সুদ হিসেবে অতিরিক্ত ১ কিস্তি, কোনো কিস্তি মাসিক মজুরির ১/৩-এর বেশি নয়। Requested অঙ্ক ও কিস্তি পুরো টাকায়; শেষ মূল কিস্তিতে সমন্বয় হয়। Wage basis Gross/Basic/manual বেছে নিন — Rule 23-এর “monthly wages” কোন ভিত্তিতে হবে তা নিশ্চিত করুন।</p><p><strong>Nominee (Rules 8/9/25):</strong> মৃত্যুতে nominee share মোট 100% হতে হবে; নাবালক হলে appointee লাগবে। Nominee না থাকলে legal representative/heirs-এর certificate যাচাই করুন।</p><p><strong>Tax (Rules 20/24):</strong> কোনো হার ধরে নেওয়া হয়নি; অঙ্ক বা % ও base নিশ্চিত করে বসান, default ০। Balance statement-এ এখন tax কাটা হয় না।</p><p><strong>Rejoin/Forfeiture:</strong> Rejoin-এ আগের employment গণনা হয় না। Forfeiture অর্থ নিজে থেকে বণ্টন হয় না; নিশ্চিত করলেই সমান বণ্টনে যোগ হয়।</p>
       <div class="instruction-actions"><button class="btn navy" type="button" data-goto="detail">Individual Settlement page-এ যান →</button></div>
     </div>
   </details>
@@ -2642,7 +2642,9 @@ function settlementDateSource(emp){
 }
 function refreshDefaultPayable(emp){
   /* tier/tenure at THIS employee's own settlement date; payable includes
-     Net Income interest credited up to settlement, Trustee-determined
+     Bank Interest credited up to settlement, Investment Profit share
+     on deposits through cutoff (even if PF Close is earlier),
+     Trustee-determined
      partial-year interest (if entered) and equal-distribution share */
   var eff=effectiveSettlementDate(emp);
   var ov=S.overrides[emp.key];
@@ -3266,25 +3268,36 @@ function partialWeightedBase(emp,iso,baseType,convention){
   return round2(base);
 }
 /* Interest components payable at a settlement date.
-   Net Income recs credited on/before settlement count in full. A rec for
-   the incomplete current fund year (settlement before its 30 June) does
-   NOT count automatically — rule (c): Trustee amount replaces it; an
-   estimate may be included only when the user opts in. */
+   BANK INTEREST (unchanged): only recs credited on/before settlement
+   count; the incomplete current fund year's Bank Interest does NOT
+   count automatically — rule (c): Trustee amount / opt-in estimate.
+   INVESTMENT PROFIT (Rule 13-V, Excel method): the allocated share
+   counts whenever the employee has deposits (Excel Total base > 0)
+   through the cutoff month — even if PF Close / Settlement Date is
+   BEFORE the cutoff month, the investment month or the credit date.
+   Benchmark: ID 0000214, PF Close 31 May 2026, base 12,502 through
+   June 2026 of total 4,887,526, pool 84,048 -> Ratio 0.2558% ->
+   Profit 214.99 (shown 215), fund-year and Investment Event alike.
+   Allocation already gives 0 when there are no deposits by cutoff,
+   so every allocated profit share is payable here; entering the same
+   pool in both places would still double-count (warned in Setup). */
 function interestPartsFor(emp,ov,settlementISO){
   var fy=settlementFundYear(settlementISO);
   var bankInterest=0,investmentProfit=0,currentYearRec=null;
   var fundYearProfit=0,investmentEventProfit=0;
   (emp.netIncomeRecs||[]).forEach(function(r){
-    if(!settlementISO||settlementISO>=r.fundYearEnd+'-06-30'){
+    if(!settlementISO||settlementISO>=r.fundYearEnd+'-06-30')
       bankInterest=round2(bankInterest+(r.bankAllocated||0));
-      fundYearProfit=round2(fundYearProfit+(r.profitAllocated||0));
-    }else if(fy&&r.fundYearEnd===fy.endYear) currentYearRec=r;
+    else if(fy&&r.fundYearEnd===fy.endYear) currentYearRec=r;
+    /* profit share on deposits through cutoff: payable even when
+       PF Close is before the cutoff month / 30 June credit */
+    fundYearProfit=round2(fundYearProfit+(r.profitAllocated||0));
   });
-  /* Investment Events credit at the investment month-end; only events
-     credited on/before the settlement date count in the payable. */
+  /* Investment Events: same rule — share on deposits through the
+     cutoff month is payable even when PF Close is before the
+     investment month / month-end credit date. */
   (emp.investmentEventRecs||[]).forEach(function(r){
-    if(!settlementISO||settlementISO>=r.creditDate)
-      investmentEventProfit=round2(investmentEventProfit+(r.profitAllocated||0));
+    investmentEventProfit=round2(investmentEventProfit+(r.profitAllocated||0));
   });
   investmentProfit=round2(fundYearProfit+investmentEventProfit);
   var trustee=(ov&&ov.trusteeInterest!==''&&ov.trusteeInterest!=null)
@@ -3297,6 +3310,9 @@ function interestPartsFor(emp,ov,settlementISO){
     if(expected>0) estimateRate={rate:expected/100,fundYearEnd:null,expected:true};
     else estimateRate=lastDeterminedRate(fy.endYear);
     profitEstimateRate=lastDeterminedProfitRate(fy.endYear);
+    /* current fund year's Investment Profit pool already entered and
+       allocated above — estimating it again would double-count */
+    if(currentYearRec&&currentYearRec.profitPool) profitEstimateRate=null;
     if(estimateRate){
       estimateBase=partialWeightedBase(emp,settlementISO,
         S.quick.baseType==='own'?'own':'total',
@@ -3365,16 +3381,16 @@ function profitRuleTests(){
     pass:int1===1200&&y2.openingBase===13200});
   /* 5) trustee override replaces partial-year share */
   var e5=mkEmp(e1entries);
-  e5.netIncomeRecs=[{fundYearEnd:2026,allocated:550,bankAllocated:400,profitAllocated:150}];
+  e5.netIncomeRecs=[{fundYearEnd:2026,allocated:550,bankAllocated:400,profitAllocated:150,profitPool:1500}];
   var savedYears=S.netIncomeYears,savedRate=S.expectedRate;
   S.netIncomeYears=[{fundYearEnd:2026,amount:5500,bankInterest:5500,invProfit:0,impliedRate:0.10,profitRate:0}];
   S.expectedRate='';
   var withTrustee=interestPartsFor(e5,{trusteeInterest:400,includeEstimate:true},'2026-03-31');
   var noTrustee=interestPartsFor(e5,{trusteeInterest:'',includeEstimate:false},'2026-03-31');
   S.netIncomeYears=savedYears;S.expectedRate=savedRate;
-  tests.push({name:'Trustee override: অসম্পূর্ণ বছরের হিসাব করা ভাগের বদলে Trustee-নির্ধারিত অঙ্ক',
-    detail:'Settlement 31 Mar 2026 (৩০ জুনের আগে): হিসাব করা ভাগ '+fmt(550)+' payable-এ ধরা হয়নি (ধরা হয়েছে '+fmt(withTrustee.netIncome)+'); Trustee অঙ্ক '+fmt(withTrustee.trustee)+' প্রযোজ্য। Trustee অঙ্ক না থাকলে estimate '+fmt(noTrustee.estimate)+' (আনুমানিক, default-এ payable-এ ধরা নয়)',
-    pass:withTrustee.netIncome===0&&withTrustee.bankInterest===0&&withTrustee.investmentProfit===0&&withTrustee.trustee===400&&!withTrustee.estimateIncluded&&noTrustee.estimate>0&&!noTrustee.estimateIncluded});
+  tests.push({name:'Trustee override: অসম্পূর্ণ বছরের Bank Interest-এর বদলে Trustee-নির্ধারিত অঙ্ক; Investment Profit-এর ভাগ আলাদাভাবে প্রাপ্য',
+    detail:'Settlement 31 Mar 2026 (৩০ জুনের আগে): হিসাব করা Bank Interest '+fmt(400)+' payable-এ ধরা হয়নি (Bank ধরা হয়েছে '+fmt(withTrustee.bankInterest)+'), Trustee অঙ্ক '+fmt(withTrustee.trustee)+' প্রযোজ্য; কিন্তু cutoff পর্যন্ত জমার Investment Profit ভাগ '+fmt(withTrustee.investmentProfit)+' ধরা হয়েছে (PF Close credit তারিখের আগে হলেও প্রাপ্য)। Trustee অঙ্ক না থাকলে estimate '+fmt(noTrustee.estimate)+' শুধু Bank Interest-এর আনুমানিক অঙ্ক — নির্ধারিত profit pool আবার estimate করে double counting হয় না (estimate profit '+fmt(noTrustee.estimateProfit)+'), default-এ payable-এ ধরা নয়',
+    pass:withTrustee.bankInterest===0&&withTrustee.investmentProfit===150&&withTrustee.netIncome===150&&withTrustee.trustee===400&&!withTrustee.estimateIncluded&&noTrustee.estimate>0&&noTrustee.estimateProfit===0&&!noTrustee.estimateIncluded});
   /* 6) equal distribution 100,000 among 525 */
   var eq=equalShares(100000,525);
   var mx=Math.max.apply(null,eq.shares),mn=Math.min.apply(null,eq.shares);
@@ -3540,6 +3556,37 @@ function profitRuleTests(){
       fmt(excelAlloc.byKey.e0)==='৳ 626'&&fmt(fyAlloc.byKey.e0)==='৳ 626'&&
       excelAlloc.allocatedTotal===84048&&excelAlloc.unallocated===0&&
       fyAlloc.allocatedTotal===84048&&fyAlloc.unallocated===0});
+  /* 16) PF Close BEFORE cutoff/credit still gets the profit share —
+        ID 0000214 benchmark: PF Start 1 Nov 2025, PF Close 31 May
+        2026, deposits Nov 2025-May 2026, base 12,502 through June
+        2026 cutoff of total 4,887,526, pool 84,048 -> Ratio 0.2558%
+        -> Profit 214.99 (shown 215). Both entry paths, Bank Interest
+        unchanged (not credited by 31 May, so 0 here). */
+  var alloc214=allocateByWeights(84048,[{key:'id214',weight:12502},
+    {key:'rest',weight:4887526-12502}]);
+  var ratio214=12502/4887526*100;
+  var e214fy=mkEmp([[2025,11,6251,6251,12502]]);
+  e214fy.netIncomeRecs=[{fundYearEnd:2026,bankAllocated:0,
+    profitAllocated:alloc214.byKey.id214,profitPool:84048}];
+  e214fy.investmentEventRecs=[];
+  var parts214fy=interestPartsFor(e214fy,{trusteeInterest:'',includeEstimate:false},'2026-05-31');
+  var e214ev=mkEmp([[2025,11,6251,6251,12502]]);
+  e214ev.netIncomeRecs=[];
+  e214ev.investmentEventRecs=[{investMonth:'2026-06',cutoffMonth:'2026-06',
+    creditDate:'2026-06-30',profitAllocated:alloc214.byKey.id214}];
+  var parts214ev=interestPartsFor(e214ev,{trusteeInterest:'',includeEstimate:false},'2026-05-31');
+  tests.push({name:'PF Close cutoff/credit-এর আগে হলেও Investment Profit প্রাপ্য — ID 0000214 (31 May 2026 close, June 2026 cutoff)',
+    detail:'ID 0000214: November–June-এর মধ্যে PF আছে (পুরো সময় PF থাকা লাগবে না — ওই সময়ের মধ্যে যেকোনো সময় PF থাকলেই প্রাপ্য), PF Close 31 May 2026, June 2026 cutoff পর্যন্ত Excel Total জমা (base) '+fmt(12502)+
+      ' ÷ মোট base '+fmt(4887526)+' = Ratio '+ratio214.toFixed(4)+'% × pool '+fmt(84048)+
+      ' = Profit '+fmtPlain(alloc214.byKey.id214)+' (দেখানো হয় '+fmt(alloc214.byKey.id214)+')। '+
+      'Fund year-এর Investment Profit ঘরে বসালে PF Close 31 May হলেও payable-এ ধরা হয় '+fmt(parts214fy.investmentProfit)+
+      '; Investment Event (June 2026) হিসেবে বসালেও একই '+fmt(parts214ev.investmentProfit)+
+      ' (একই pool দুই জায়গায় বসালে double counting হবে)। Bank Interest অপরিবর্তিত: 31 May পর্যন্ত credit না হওয়ায় এখানে '+fmt(parts214fy.bankInterest)+'।',
+    pass:alloc214.byKey.id214===214.99&&ratio214.toFixed(4)==='0.2558'&&
+      fmt(alloc214.byKey.id214)==='৳ 215'&&
+      parts214fy.investmentProfit===214.99&&parts214fy.fundYearProfit===214.99&&
+      parts214ev.investmentProfit===214.99&&parts214ev.investmentEventProfit===214.99&&
+      parts214fy.bankInterest===0&&parts214ev.bankInterest===0});
   return tests;
 }
 function renderProfitTests(){
@@ -4077,8 +4124,8 @@ function netIncomeBreakdownHTML(emp,ov,calc){
       return '<tr><td data-label="Fund Year"><strong>30 June '+r.fundYearEnd+'</strong>'+
         '<br><span class="muted small">Bank pool '+fmt(r.bankPool)+' · implied rate '+(r.impliedRate*100).toFixed(4)+'% p.a.</span>'+
         '<br><span class="muted small">Profit pool '+fmt(r.profitPool)+' · cutoff '+esc(r.profitCutoffLabel||'Jun পর্যন্ত')+' · profit rate '+(r.profitRate*100).toFixed(4)+'%</span>'+
-        (isCurrent?'<br><span class="excluded small">অসম্পূর্ণ বছর — Settlement ৩০ জুনের আগে, এই ভাগ সরাসরি ধরা হয়নি (নিয়ম গ)</span>'
-          :(credited?'':'<br><span class="muted small">Settlement-এর পরে credit — ধরা হয়নি</span>'))+'</td>'+
+        (isCurrent?'<br><span class="excluded small">অসম্পূর্ণ বছর — Bank Interest এখনো credit হয়নি (নিয়ম গ); Investment Profit-এর ভাগ cutoff পর্যন্ত জমা থাকায় PF Close ৩০ জুনের আগে হলেও ধরা হয়েছে</span>'
+          :(credited?'':'<br><span class="muted small">Bank Interest settlement-এর পরে credit — ধরা হয়নি; Investment Profit-এর ভাগ cutoff পর্যন্ত জমা অনুযায়ী ধরা হয়েছে</span>'))+'</td>'+
         '<td data-label="Opening base" class="r num">'+fmt(r.openingBase)+'</td>'+
         '<td data-label="Weighted জমা" class="r num">'+fmt(r.weightedContrib)+'</td>'+
         '<td data-label="মোট weighted base" class="r num">'+fmt(r.totalWeighted)+
@@ -4093,7 +4140,7 @@ function netIncomeBreakdownHTML(emp,ov,calc){
       '<th class="r">মোট weighted base (whole amount)</th><th class="r">Bank Interest</th>'+
       '<th class="r">Profit base (cutoff মাস পর্যন্ত Excel Total জমা)</th><th class="r">Investment Profit (13-V)</th></tr></thead>'+
       '<tbody>'+rows+'</tbody>'+
-      '<tfoot><tr><td data-label="মোট"><strong>Settlement পর্যন্ত credit হওয়া মোট</strong></td><td></td><td></td><td></td>'+
+      '<tfoot><tr><td data-label="মোট"><strong>ধরা মোট (Bank Interest settlement পর্যন্ত credit; Investment Profit cutoff পর্যন্ত জমার ভাগ)</strong></td><td></td><td></td><td></td>'+
       '<td data-label="Bank Interest" class="r num"><strong>'+fmt(parts.bankInterest)+'</strong></td><td></td>'+
       '<td data-label="Investment Profit" class="r num"><strong>'+fmt(parts.fundYearProfit||0)+'</strong></td></tr></tfoot></table></div>'+
       '<p class="small muted" style="margin:8px 0 0">Convention: '+esc(conventionLabel(S.creditConvention))+
@@ -4103,11 +4150,11 @@ function netIncomeBreakdownHTML(emp,ov,calc){
     html+='<div class="warnings" style="margin-top:12px"><h4>অসম্পূর্ণ বছর — '+(calc.isBalance?'এখনো credit হয়নি':'Trustee নির্ধারণ (নিয়ম গ)')+'</h4>'+
       '<p class="small" style="margin:0">'+(calc.isBalance
         ?'তারিখটি ('+fmtDate(ov.leaving)+') পরের ৩০ জুন ('+fmtDate(parts.fundYear.creditDate)+
-         ')-এর আগে — ওই fund year-এর Bank Interest ও Investment Profit এখনো হিসাবে credit হয়নি, তাই balance-এ ধরা হয়নি; ৩০ জুন credit হলে হিসাবে জমা balance-এ যোগ হবে। '
+         ')-এর আগে — ওই fund year-এর Bank Interest এখনো হিসাবে credit হয়নি, তাই balance-এ ধরা হয়নি; ৩০ জুন credit হলে যোগ হবে। Investment Profit-এর pool বসানো থাকলে cutoff মাস পর্যন্ত জমার ভাগ তারিখটি আগের হলেও balance-এ ধরা হয়েছে। '
         :'Settlement Date ('+fmtDate(ov.leaving)+') পরের ৩০ জুন ('+
-         fmtDate(parts.fundYear.creditDate)+')-এর আগে — ওই fund year-এর Net Income এখনো নির্ধারিত না হলে এই অংশের Bank Interest ও Investment Profit <strong>Trustee-দের নির্ধারণ সাপেক্ষ</strong>। ')+
+         fmtDate(parts.fundYear.creditDate)+')-এর আগে — ওই fund year-এর Bank Interest এখনো নির্ধারিত না হলে এই অংশ <strong>Trustee-দের নির্ধারণ সাপেক্ষ</strong>; Investment Profit-এর pool বসানো থাকলে cutoff মাস পর্যন্ত জমার ভাগ PF Close আগের হলেও payable-এ ধরা হয়েছে। ')+
       (parts.hasTrustee
-        ?'Trustee-নির্ধারিত অঙ্ক <strong>'+fmt(parts.trustee)+'</strong> বসানো হয়েছে'+(ov.trusteeNote?' ('+esc(ov.trusteeNote)+')':'')+' — হিসাব করা ভাগের বদলে এটিই প্রযোজ্য।'
+        ?'Trustee-নির্ধারিত অঙ্ক <strong>'+fmt(parts.trustee)+'</strong> বসানো হয়েছে'+(ov.trusteeNote?' ('+esc(ov.trusteeNote)+')':'')+' — অসম্পূর্ণ বছরের হিসাব করা Bank Interest-এর বদলে এটিই প্রযোজ্য; Investment Profit-এর ভাগ cutoff পর্যন্ত জমা অনুযায়ী আলাদাভাবে ধরা হয়েছে।'
         :((parts.estimateRate||parts.profitEstimateRate)
           ?'আনুমানিক হিসাব: Bank Interest '+(parts.estimateRate
               ?(parts.estimateRate.expected?'বসানো আনুমানিক হার':parts.estimateRate.fundYearEnd+' সালের নির্ধারিত হার')+
@@ -4131,7 +4178,7 @@ function netIncomeBreakdownHTML(emp,ov,calc){
         (r.investedAmount?'<br><span class="muted small">বিনিয়োগ '+fmt(r.investedAmount)+'</span>':'')+
         '<br><span class="muted small">মুনাফা pool '+fmt(r.profitPool)+' · credit '+fmtDate(r.creditDate)+'</span>'+
         (r.note?'<br><span class="muted small">'+esc(r.note)+'</span>':'')+
-        (creditedEv?'':'<br><span class="muted small">Settlement-এর পরে credit — ধরা হয়নি</span>')+'</td>'+
+        (creditedEv?'':'<br><span class="muted small">PF Close credit তারিখের আগে — তবু cutoff পর্যন্ত জমার ভাগ ধরা হয়েছে</span>')+'</td>'+
         '<td data-label="Cutoff মাস">'+esc(monthKeyLabel(r.cutoffMonth))+' পর্যন্ত</td>'+
         '<td data-label="বিনিয়োগের মাস পর্যন্ত Excel Total জমা" class="r num">'+fmt(r.baseBalance)+
         '<br><span class="muted small">মোট base '+fmt(r.totalBase)+'</span></td>'+
@@ -4142,7 +4189,7 @@ function netIncomeBreakdownHTML(emp,ov,calc){
       '<div class="table-wrap"><table class="data register"><thead><tr><th>বিনিয়োগের মাস</th><th>Cutoff মাস</th>'+
       '<th class="r">বিনিয়োগের মাস পর্যন্ত Excel Total জমা (base)</th><th class="r">Ratio</th><th class="r">মুনাফা/সুদের ভাগ</th></tr></thead>'+
       '<tbody>'+irows+'</tbody>'+
-      '<tfoot><tr><td data-label="মোট" colspan="4"><strong>Settlement পর্যন্ত credit হওয়া Investment Event মোট</strong></td>'+
+      '<tfoot><tr><td data-label="মোট" colspan="4"><strong>Investment Event মোট (cutoff পর্যন্ত জমার ভাগ, PF Close আগের হলেও)</strong></td>'+
       '<td data-label="মুনাফার ভাগ" class="r num"><strong>'+fmt(parts.investmentEventProfit||0)+'</strong></td></tr></tfoot></table></div>'+
       '<p class="small muted" style="margin:8px 0 0">মোট Investment Profit: <strong>'+fmt(parts.investmentProfit)+'</strong></p>';
   }
@@ -4691,7 +4738,7 @@ function renderInvestRegister(){
       '<th class="r">মোট অবণ্টিত অর্থ</th><th class="r">সদস্য সংখ্যা</th><th class="r">মাথাপিছু সমান ভাগ</th>'+
       '<th class="r">Allocated মোট</th><th class="r">Unallocated</th></tr></thead><tbody>'+erows+'</tbody></table></div>';
   }
-  html+='<p class="small muted" style="margin:10px 0 0">স্থায়ী track-এর জন্য Register CSV ও Settings JSON export রাখুন।</p>';
+  html+='<p class="small muted" style="margin:10px 0 0">Investment Profit: PF Close/Settlement Date cutoff বা credit তারিখের আগে হলেও, cutoff মাস পর্যন্ত Excel Total জমা থাকলে ওই ভাগ Settlement Slip, detail, কর্মীর তালিকা ও CSV-তে ধরা হয়; Bank Interest settlement পর্যন্ত credit হওয়াটাই ধরা হয়। স্থায়ী track-এর জন্য Register CSV ও Settings JSON export রাখুন।</p>';
   box.innerHTML=html+potential+note;
   renderFundControls();renderAnnualStatementPanel();
   var sel=$('registerYearSelect');
@@ -5045,7 +5092,8 @@ function renderEmployees(){
 
 /* ---------- individual settlement ---------- */
 function totalProfitOf(emp,ov){
-  /* Investment Profit credited up to settlement (Rule 13-V) */
+  /* Investment Profit share on deposits through cutoff (Rule 13-V) —
+     payable even if PF Close is before cutoff/credit date */
   var parts=interestPartsFor(emp,ov,ov.leaving||effectiveSettlementDate(emp));
   return parts.investmentProfit;
 }
@@ -5135,9 +5183,9 @@ function detailWarnings(emp,ov,calc){
       ?'Service Period ('+t.serviceDisplay+') ২ বছর পূর্ণ/বেশি বলে Rule 13-I অনুযায়ী CPFসহ পুরো টাকা প্রাপ্য।'
       :'Service Period ২ বছরের কম বলে Rule 13-III অনুযায়ী শুধু নিজের contribution (CPF principal বাদ, whole amount-এর Bank Interest ও Investment Profit প্রাপ্য)।'));
   if(!pfStopped&&parts.fundYear&&parts.fundYear.partial&&!parts.hasTrustee)
-    w.push('অসম্পূর্ণ বছর (নিয়ম গ): Settlement Date ('+fmtDate(ov.leaving)+') পরের ৩০ জুন ('+fmtDate(parts.fundYear.creditDate)+')-এর আগে এবং Trustee-নির্ধারিত সুদ বসানো হয়নি — এই অংশের সুদ Trustee-দের নির্ধারণ সাপেক্ষ। '+(parts.estimate>0?'আনুমানিক অঙ্ক '+fmt(parts.estimate)+' (আনুমানিক, Trustee অনুমোদন সাপেক্ষ) '+(parts.estimateIncluded?'payable-এ ধরা হয়েছে।':'default-এ payable-এ ধরা হয়নি।'):''));
+    w.push('অসম্পূর্ণ বছর (নিয়ম গ): Settlement Date ('+fmtDate(ov.leaving)+') পরের ৩০ জুন ('+fmtDate(parts.fundYear.creditDate)+')-এর আগে এবং Trustee-নির্ধারিত সুদ বসানো হয়নি — এই অংশের Bank Interest Trustee-দের নির্ধারণ সাপেক্ষ। Investment Profit-এর pool Setup-এ বসানো থাকলে cutoff মাস পর্যন্ত জমার ভাগ PF Close আগের হলেও payable-এ ধরা হয়েছে। '+(parts.estimate>0?'আনুমানিক অঙ্ক '+fmt(parts.estimate)+' (আনুমানিক, Trustee অনুমোদন সাপেক্ষ) '+(parts.estimateIncluded?'payable-এ ধরা হয়েছে।':'default-এ payable-এ ধরা হয়নি।'):''));
   if(!pfStopped&&parts.hasTrustee&&parts.currentYearRec)
-    w.push('Trustee-নির্ধারিত অঙ্ক '+fmt(parts.trustee)+' অসম্পূর্ণ বছরের হিসাব করা Bank Interest '+fmt(parts.currentYearRec.bankAllocated)+' ও Investment Profit '+fmt(parts.currentYearRec.profitAllocated)+'-এর বদলে প্রযোজ্য হয়েছে (নিয়ম গ)।');
+    w.push('Trustee-নির্ধারিত অঙ্ক '+fmt(parts.trustee)+' অসম্পূর্ণ বছরের হিসাব করা Bank Interest '+fmt(parts.currentYearRec.bankAllocated)+'-এর বদলে প্রযোজ্য হয়েছে (নিয়ম গ); Investment Profit-এর ভাগ '+fmt(parts.currentYearRec.profitAllocated)+' cutoff মাস পর্যন্ত জমা অনুযায়ী আলাদাভাবে ধরা হয়েছে (Rule 13-V) — Trustee অঙ্কে profit-ও ধরা থাকলে অঙ্কটি সেই অনুযায়ী ঠিক করুন, নইলে double counting হবে।');
   (emp.netIncomeRecs||[]).forEach(function(r){
     if(r.totalWeighted<=0&&r.poolAmount>0)
       w.push('Fund Year ending 30 June '+r.fundYearEnd+'-এ এই কর্মীর time-weighted base শূন্য (ওই বছরে জমা/opening ছিল না বা June-এর জমা month-end convention-এ weight পায়নি), তাই ওই বছরের Bank Interest থেকে তাঁর ভাগ শূন্য (Investment Profit Excel-এর নিয়মে cutoff মাস পর্যন্ত Excel Total জমার Ratio অনুযায়ী আলাদাভাবে হিসাব হয়)।');
@@ -5269,7 +5317,7 @@ function renderDetail(){
         '<label class="field">CPF (Employer) opening balance (৳)<input type="number" id="dOpeningEmployer" aria-label="Employer opening balance" min="0" step="0.01" value="'+(ov.openingEmployer||0)+'">'+
           '<span class="hint">File-এর আগের employer PF থাকলে বসান।</span></label>'+
         '<label class="field">Trustee-নির্ধারিত সুদ/মুনাফা (অসম্পূর্ণ বছর) (৳)<input type="number" id="dTrustee" aria-label="Trustee-নির্ধারিত সুদ অসম্পূর্ণ বছর" min="0" step="0.01" value="'+(ov.trusteeInterest===''?'':ov.trusteeInterest)+'" placeholder="Trustee নির্ধারণ করলে বসান">'+
-          '<span class="hint">Trustee অঙ্ক বসালে হিসাব করা ভাগের বদলে সেটিই প্রযোজ্য।</span></label>'+
+          '<span class="hint">Trustee অঙ্ক বসালে অসম্পূর্ণ বছরের হিসাব করা Bank Interest-এর বদলে সেটিই প্রযোজ্য; Investment Profit-এর ভাগ cutoff পর্যন্ত জমা অনুযায়ী আলাদাভাবে ধরা হয়।</span></label>'+
         '<label class="field">Trustee নির্ধারণের note<input type="text" id="dTrusteeNote" aria-label="Trustee নির্ধারণের note" value="'+esc(ov.trusteeNote||'')+'" placeholder="যেমন: Trustee সভা ১০ মার্চ ২০২৬">'+
           '<span class="hint">কোন সিদ্ধান্তে নির্ধারিত, slip-এ দেখানো হবে।</span></label>'+
         '<label class="field">Bank interest — file/manual (আগের জমা) (৳)<input type="number" id="dInterest" aria-label="Bank interest file/manual amount" min="0" step="0.01" value="'+ov.interest+'">'+
@@ -5499,7 +5547,7 @@ function updateDetailSummary(){
   $('incInterestAmt').textContent=fmt(totalInterestOf(emp,ov));
   if($('incProfitAmt')) $('incProfitAmt').textContent=fmt(parts.investmentProfit);
   if($('incProfitHint')) $('incProfitHint').textContent=
-    'Tenure নির্বিশেষে · credit হওয়া '+fmt(parts.investmentProfit)+
+    'Tenure নির্বিশেষে · cutoff পর্যন্ত জমার ভাগ '+fmt(parts.investmentProfit)+' (PF Close cutoff/credit-এর আগে হলেও প্রাপ্য)'+
     ((parts.investmentEventProfit||0)?' (fund year '+fmt(parts.fundYearProfit||0)+' + events '+fmt(parts.investmentEventProfit)+')':'');
   $('incTrusteeAmt').textContent=fmt(parts.trustee);
   $('incTrusteeHint').textContent=pfStopped
@@ -5540,13 +5588,11 @@ function updateDetailSummary(){
     return line('Bank Interest (whole amount) — Fund Year ending 30 June '+r.fundYearEnd,r.bankAllocated,ov.include.interest,
       'implied rate '+(r.impliedRate*100).toFixed(4)+'% · weighted base '+fmt(r.totalWeighted));
   }).join('');
-  var profitLines=creditedRecs.map(function(r){
+  var profitLines=(emp.netIncomeRecs||[]).map(function(r){
     return line('Investment Profit (Rule 13-V) — Fund Year ending 30 June '+r.fundYearEnd,r.profitAllocated,ov.include.profit,
       'base (cutoff '+(r.profitCutoffLabel||'Jun পর্যন্ত')+' Excel Total জমা) '+fmt(r.yearEndBalance)+' ÷ মোট base '+fmt(r.totalProfitBase||0)+' · Ratio '+r.profitSharePct.toFixed(4)+'% · tenure নির্বিশেষে');
   }).join('');
-  var eventProfitLines=(emp.investmentEventRecs||[]).filter(function(r){
-    return ov.leaving&&ov.leaving>=r.creditDate;
-  }).map(function(r){
+  var eventProfitLines=(emp.investmentEventRecs||[]).map(function(r){
     return line('Investment Profit — Investment Event '+monthKeyLabel(r.investMonth),r.profitAllocated,ov.include.profit,
       'base (বিনিয়োগের মাস পর্যন্ত Excel Total জমা) '+fmt(r.baseBalance)+' ÷ মোট base '+fmt(r.totalBase)+' · Ratio '+r.sharePct.toFixed(4)+'%');
   }).join('');
@@ -5559,7 +5605,7 @@ function updateDetailSummary(){
     (bankLines||line('Bank Interest (whole amount, জমা)',0,ov.include.interest,'কোনো fund year credit হয়নি'))+
     (ov.interest?line('Bank interest — file/manual (আগের জমা)',ov.interest,ov.include.interest):'')+
     (ov.profitAdj?line('Manual adjustment (trustee-অনুমোদিত পার্থক্য)',ov.profitAdj,ov.include.interest):'')+
-    (profitLines||(eventProfitLines?'':line('Investment Profit (Rule 13-V, জমা)',0,ov.include.profit,'কোনো fund year credit হয়নি')))+
+    (profitLines||(eventProfitLines?'':line('Investment Profit (Rule 13-V)',0,ov.include.profit,'Setup-এ কোনো Investment Profit বসানো হয়নি')))+
     eventProfitLines+
     (parts.hasTrustee?line('Trustee-নির্ধারিত সুদ/মুনাফা (অসম্পূর্ণ বছর)',parts.trustee,ov.include.trustee,
       'নিয়ম (গ)'+(ov.trusteeNote?' · '+ov.trusteeNote:'')):'')+
@@ -7207,7 +7253,7 @@ function exportBulkCSV(){
         ', Ratio = base/total base, Profit = pool x Ratio)';}))
     .concat(['Investment Events Profit Total (all events)'])
     .concat(['Bank Interest Credited to Settlement','Bank Interest File/Manual','Manual Adjustment',
-    'Investment Profit Credited to Settlement (Rule 13-V)',
+    'Investment Profit Payable (Rule 13-V; share on deposits through cutoff, even if PF Close is before cutoff/credit date)',
     'Trustee-Determined Interest/Profit (partial year)','Trustee Note','Estimated Interest/Profit Included (Trustee approval pending)',
     'Equal Distribution Share (Fund Income)',
     'File Investment Profit (reference only)',
@@ -7293,7 +7339,7 @@ function exportAllocationRegisterCSV(){
   var rows=[['PF Allocation Register — Rule 13 Bank Interest (whole amount) ও Investment Profit (13-V) ও সমান বণ্টন'],
     ['Source File',S.sourceName||''],['Export Date',new Date().toISOString().slice(0,10)],
     ['Bank Interest Basis',S.quick.baseType==='own'?'PF only (conflicts with Rule 13 whole amount)':'PF+CPF whole amount (Rule 13)'],
-    ['Investment Profit Basis','Excel method for BOTH fund-year Investment Profit and Investment Events, all members irrespective of tenure (Rule 13-V): base = cumulative uploaded Excel Total column through the cutoff month (fund year default cutoff June; event default cutoff = investment month itself, inclusive; no opening balance or prior credited interest/profit in the base; PF+CPF fallback only where a Total value is absent), Ratio = base / total base, Profit = pool x Ratio. The same profit entered in both places would double-count.'],
+    ['Investment Profit Basis','Excel method for BOTH fund-year Investment Profit and Investment Events, all members irrespective of tenure (Rule 13-V): base = cumulative uploaded Excel Total column through the cutoff month (fund year default cutoff June; event default cutoff = investment month itself, inclusive; no opening balance or prior credited interest/profit in the base; PF+CPF fallback only where a Total value is absent), Ratio = base / total base, Profit = pool x Ratio. The share is payable even if PF Close / Settlement Date is before the cutoff month, investment month or credit date, as long as deposits stand through the cutoff (e.g. ID 0000214: PF Close 31 May 2026, base 12,502 through June 2026, pool 84,048, Ratio 0.2558%, Profit 214.99). Bank Interest is unchanged: only amounts credited by settlement count. The same profit entered in both places would double-count.'],
     ['Rule 13-I Confirmed Rule (22 Dec 2026)',RULE13I_CONFIRMED],
     ['Credit-Date Convention',conventionLabel(S.creditConvention)],[]];
   sortedNetYears().forEach(function(ny){
@@ -7423,22 +7469,21 @@ function exportLedgerCSV(emp,ov){
     rows.push(['Bank Interest (whole amount) — Fund Year ending 30 June '+r.fundYearEnd,
       fmtPlain(r.bankAllocated),credited?(ov.include.interest?'Included':'Excluded'):'Not credited by settlement']);
     rows.push(['Investment Profit (Rule 13-V) — Fund Year ending 30 June '+r.fundYearEnd+
-      ' (Excel method: base '+fmtPlain(r.yearEndBalance)+' / total base '+fmtPlain(r.totalProfitBase||0)+' = Ratio '+r.profitSharePct.toFixed(4)+'%, cutoff '+(r.profitCutoffLabel||'Jun পর্যন্ত')+')',
-      fmtPlain(r.profitAllocated),credited?(ov.include.profit?'Included':'Excluded'):'Not credited by settlement']);
+      ' (Excel method: base '+fmtPlain(r.yearEndBalance)+' / total base '+fmtPlain(r.totalProfitBase||0)+' = Ratio '+r.profitSharePct.toFixed(4)+'%, cutoff '+(r.profitCutoffLabel||'Jun পর্যন্ত')+'; payable on deposits through cutoff even if PF Close is earlier)',
+      fmtPlain(r.profitAllocated),ov.include.profit?'Included':'Excluded']);
   });
   (emp.investmentEventRecs||[]).forEach(function(r){
-    var creditedEv=ov.leaving&&ov.leaving>=r.creditDate;
     rows.push(['Investment Profit — Investment Event '+monthKeyLabel(r.investMonth)+
       ' (Excel method: base '+fmtPlain(r.baseBalance)+' / total base '+fmtPlain(r.totalBase)+
-      ' = Ratio '+r.sharePct.toFixed(4)+'%, cutoff '+monthKeyLabel(r.cutoffMonth)+' পর্যন্ত, credit '+r.creditDate+')',
-      fmtPlain(r.profitAllocated),creditedEv?(ov.include.profit?'Included':'Excluded'):'Not credited by settlement']);
+      ' = Ratio '+r.sharePct.toFixed(4)+'%, cutoff '+monthKeyLabel(r.cutoffMonth)+' পর্যন্ত, credit '+r.creditDate+'; payable on deposits through cutoff even if PF Close is earlier)',
+      fmtPlain(r.profitAllocated),ov.include.profit?'Included':'Excluded']);
   });
   rows.push(
     ['Bank Interest Credited to Settlement',fmtPlain(parts.bankInterest),ov.include.interest?'Included':'Excluded'],
     ['Bank Interest File/Manual',fmtPlain(ov.interest),ov.include.interest?'Included':'Excluded'],
     ['Manual Adjustment',fmtPlain(ov.profitAdj),ov.include.interest?'Included':'Excluded'],
     ['Bank Interest (Total)',fmtPlain(totalInterestOf(emp,ov)),ov.include.interest?'Included':'Excluded'],
-    ['Investment Profit Credited to Settlement (Rule 13-V)',fmtPlain(parts.investmentProfit),ov.include.profit?'Included':'Excluded'],
+    ['Investment Profit Payable (Rule 13-V; share on deposits through cutoff, even if PF Close is before cutoff/credit date)',fmtPlain(parts.investmentProfit),ov.include.profit?'Included':'Excluded'],
     ['Trustee-Determined Interest/Profit (partial year)',fmtPlain(parts.trustee),
       parts.hasTrustee?(ov.include.trustee?'Included':'Excluded'):'Not entered'],
     ['Trustee Note',ov.trusteeNote||''],
