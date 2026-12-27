@@ -390,9 +390,10 @@
   #slipSection .form-h{text-align:center;font-family:Arial,Helvetica,sans-serif;
     font-weight:700;font-size:1.12rem;margin:16px 0 10px}
   #slipSection .emp-info{display:grid;grid-template-columns:1fr 1fr;gap:3px 40px}
+  #slipSection .emp-col{display:grid;gap:3px;align-content:start;min-width:0}
   #slipSection .emp-info .row{display:flex;gap:8px;min-width:0}
-  #slipSection .emp-info .k{flex:none}
-  #slipSection .emp-info .v{font-weight:700;min-width:0;overflow-wrap:anywhere}
+  #slipSection .emp-info .k{flex:none;font-weight:700}
+  #slipSection .emp-info .v{font-weight:400;min-width:0;overflow-wrap:anywhere}
   #slipSection table.form-table{width:94%;margin:16px auto 6px;border-collapse:collapse;
     font-size:.99rem;table-layout:fixed}
   #slipSection table.form-table th,#slipSection table.form-table td{
@@ -409,7 +410,8 @@
   #slipSection .excluded-note{color:#8a5200;font-size:.88em}
   #slipSection .payment{margin-top:14px;display:grid;gap:3px}
   #slipSection .pay-row{display:grid;grid-template-columns:225px 14px minmax(0,1fr)}
-  #slipSection .pay-row .v{font-weight:700;overflow-wrap:anywhere}
+  #slipSection .pay-row .k{font-weight:700}
+  #slipSection .pay-row .v{font-weight:400;overflow-wrap:anywhere}
   #slipSection .pay-row .v.acct-title{font-size:.92rem}
   #slipSection .slip-note{font-size:.79rem;color:#444;margin-top:10px;
     font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif;line-height:1.5}
@@ -518,6 +520,7 @@
     #slipSection .form-co{font-size:1.35rem}
     #slipSection .form-title{font-size:1.15rem}
     #slipSection .emp-info{grid-template-columns:minmax(0,1fr);gap:2px}
+    #slipSection .emp-col{gap:2px}
     #slipSection table.form-table{width:100%;font-size:.9rem}
     #slipSection table.form-table td.r,#slipSection table.form-table th.r{width:36%}
     #slipSection .pay-row{grid-template-columns:158px 12px minmax(0,1fr)}
@@ -605,6 +608,7 @@
     #slipSection .form-sub{font-size:12pt;line-height:1.25}
     #slipSection .form-h{font-size:11pt;margin:7px 0 4px}
     #slipSection .emp-info{gap:0 36px}
+    #slipSection .emp-col{gap:0}
     #slipSection table.form-table{font-size:9.6pt;margin:5px auto 3px}
     #slipSection table.form-table th,#slipSection table.form-table td{padding:1.5px 8px}
     #slipSection tr.sub td{font-size:8.3pt;padding:1.1px 8px 1.1px 24px}
@@ -6950,7 +6954,7 @@ function slipInnerHTML(emp,ov,calc,standalone){
   }
   var BLANK='__________________';
   function payRow(k,v,cls){
-    return '<div class="pay-row"><span>'+esc(k)+'</span><span>:</span>'+
+    return '<div class="pay-row"><span class="k">'+esc(k)+'</span><span class="k">:</span>'+
       '<span class="v'+(cls?' '+cls:'')+'">'+esc(v||BLANK)+'</span></div>';
   }
   var signCells=[['Prepared By','Payroll',S.preparedBy],
@@ -6979,11 +6983,22 @@ function slipInnerHTML(emp,ov,calc,standalone){
     '<div class="form-title">'+(pfStopped?'Account Balance Statement':'Final Settlement Form')+'</div>'+
     '<div class="form-sub">Provident Fund (PF)</div></div>'+
     '<div class="form-h">Employee Information</div>'+
-    '<div class="emp-info">'+
-    info('Employee Name',emp.name)+info('Employee ID',emp.id)+
-    info('Designation',emp.designation)+info('Department',emp.dept)+
-    info('Section',emp.section)+info('PF Start Date',ov.membership?fmtDate(ov.membership):'')+
+    /* Two fixed columns (user's arrow-marked layout, 27 Dec 2026):
+       left  = Name, Designation, Section, Date of Joining,
+               Total Service Period
+       right = Employee ID, Department, PF Start Date, PF Close Date
+               (+ Resign Date when ticked), Total PF Membership
+               Period, Settlement Reason */
+    '<div class="emp-info"><div class="emp-col">'+
+    info('Employee Name',emp.name)+
+    info('Designation',emp.designation)+
+    info('Section',emp.section)+
     info('Date of Joining',joining?fmtDate(joining):'')+
+    info('Total Service Period',periodEN(joining,closeDate))+
+    '</div><div class="emp-col">'+
+    info('Employee ID',emp.id)+
+    info('Department',emp.dept)+
+    info('PF Start Date',ov.membership?fmtDate(ov.membership):'')+
     info('PF Close Date',closeDate?fmtDate(closeDate):'')+
     /* PF Account Off (tick off): no Resign Date row at all; both
        periods still run up to the PF Close Date. No calculation-basis
@@ -6991,9 +7006,8 @@ function slipInnerHTML(emp,ov,calc,standalone){
        stays on the ID Settlement / detail screens. */
     (resignFlagOf(ov)?info('Resign Date',closeDate?fmtDate(closeDate):''):'' )+
     info('Total PF Membership Period',periodEN(ov.membership,closeDate))+
-    info('Total Service Period',periodEN(joining,closeDate))+
     info('Settlement Reason',reasonEN)+
-    '</div>'+
+    '</div></div>'+
     '<table class="form-table"><tbody>'+
     '<tr class="head"><td>PF Contribution Statement: (A)</td><th class="r">Amount (Tk)</th></tr>'+
     row('Employee Contribution (Total)',calc.ownAll)+
@@ -7051,8 +7065,9 @@ function slipStandaloneHTML(emp,ov,calc){
     '.form-sub{font-family:Arial,Helvetica,sans-serif;font-size:1.18rem;line-height:1.3}'+
     '.form-h{text-align:center;font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:1.12rem;margin:16px 0 10px}'+
     '.emp-info{display:grid;grid-template-columns:1fr 1fr;gap:3px 40px}'+
-    '.emp-info .row{display:flex;gap:8px;min-width:0}.emp-info .k{flex:none}'+
-    '.emp-info .v{font-weight:700;min-width:0;overflow-wrap:anywhere}'+
+    '.emp-col{display:grid;gap:3px;align-content:start;min-width:0}'+
+    '.emp-info .row{display:flex;gap:8px;min-width:0}.emp-info .k{flex:none;font-weight:700}'+
+    '.emp-info .v{font-weight:400;min-width:0;overflow-wrap:anywhere}'+
     'table.form-table{width:94%;margin:16px auto 6px;border-collapse:collapse;font-size:.99rem;table-layout:fixed}'+
     'table.form-table th,table.form-table td{border:1px solid #333;padding:3px 9px;text-align:left;vertical-align:top}'+
     'table.form-table td.r,table.form-table th.r{text-align:right;width:40%;white-space:nowrap;font-variant-numeric:tabular-nums}'+
@@ -7063,7 +7078,7 @@ function slipStandaloneHTML(emp,ov,calc){
     '.excluded-note{color:#8a5200;font-size:.88em}'+
     '.payment{margin-top:14px;display:grid;gap:3px}'+
     '.pay-row{display:grid;grid-template-columns:225px 14px minmax(0,1fr)}'+
-    '.pay-row .v{font-weight:700;overflow-wrap:anywhere}.pay-row .v.acct-title{font-size:.92rem}'+
+    '.pay-row .k{font-weight:700}.pay-row .v{font-weight:400;overflow-wrap:anywhere}.pay-row .v.acct-title{font-size:.92rem}'+
     '.slip-note{font-size:.79rem;color:#444;margin-top:10px;font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif;line-height:1.5}'+
     '.declaration{margin-top:18px}.sig-block{margin-top:24px;line-height:1.95}'+
     '.sig-line{display:inline-block;min-width:250px;border-bottom:1px solid #111}'+
@@ -7073,7 +7088,7 @@ function slipStandaloneHTML(emp,ov,calc){
     '.trustee-cert{margin-top:22px}'+
     '@media(max-width:640px){body{margin:10px}#slipSection{padding:18px 14px;font-size:.95rem}'+
     '.form-co{font-size:1.35rem}.form-title{font-size:1.15rem}'+
-    '.emp-info{grid-template-columns:minmax(0,1fr);gap:2px}'+
+    '.emp-info{grid-template-columns:minmax(0,1fr);gap:2px}.emp-col{gap:2px}'+
     'table.form-table{width:100%;font-size:.9rem}table.form-table td.r,table.form-table th.r{width:36%}'+
     '.pay-row{grid-template-columns:158px 12px minmax(0,1fr)}'+
     '.sign-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;margin-top:36px}'+
@@ -7084,7 +7099,7 @@ function slipStandaloneHTML(emp,ov,calc){
     'font-size:10pt;line-height:1.26;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
     '.form-head{padding-bottom:4px}.form-co{font-size:17pt;line-height:1.15}.form-addr{font-size:9.5pt}'+
     '.form-title{font-size:13.5pt;line-height:1.25}.form-sub{font-size:12pt;line-height:1.25}'+
-    '.form-h{font-size:11pt;margin:7px 0 4px}.emp-info{gap:0 36px}'+
+    '.form-h{font-size:11pt;margin:7px 0 4px}.emp-info{gap:0 36px}.emp-col{gap:0}'+
     'table.form-table{font-size:9.6pt;margin:5px auto 3px}'+
     'table.form-table th,table.form-table td{padding:1.5px 8px}'+
     'tr.sub td{font-size:8.3pt;padding:1.1px 8px 1.1px 24px}tr.net td{font-size:10.3pt}'+
