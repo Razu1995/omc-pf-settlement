@@ -169,21 +169,23 @@
   .table-wrap{overflow-x:auto;max-width:100%;min-width:0;border:1px solid var(--line);border-radius:12px;-webkit-overflow-scrolling:touch}
   table.data{width:100%;border-collapse:collapse;font-size:.94rem;min-width:980px}
   table.data.register{min-width:760px}
-  /* 15-column employee list: keep columns readable and scroll inside its
+  /* 16-column employee list: keep columns readable and scroll inside its
      own box on desktop instead of squeezing every column into the panel;
      on phones it becomes stacked cards (media query below).
      PF Membership Time (col 5) and Service Period (col 6) are separate,
      clearly headed columns right after the start/settlement dates, so
      the Rule 13-I service length is visible without opening a row. */
-  table.data.employees{min-width:1780px}
+  table.data.employees{min-width:1950px}
   table.data.employees th,table.data.employees td{min-width:104px}
   table.data.employees th:first-child,table.data.employees td:first-child{min-width:150px}
-  table.data.employees th:nth-child(3),table.data.employees td:nth-child(3){min-width:168px}
-  table.data.employees th:nth-child(4),table.data.employees td:nth-child(4){min-width:132px}
-  table.data.employees th:nth-child(5),table.data.employees td:nth-child(5),
-  table.data.employees th:nth-child(6),table.data.employees td:nth-child(6){min-width:148px}
-  table.data.employees th:nth-child(14),table.data.employees td:nth-child(14){min-width:196px}
-  table.data.employees th:nth-child(15),table.data.employees td:nth-child(15){min-width:152px}
+  /* col 2 = Settlement Status badge (হয়েছে/হয়নি + তারিখ), right beside the name */
+  table.data.employees th:nth-child(2),table.data.employees td:nth-child(2){min-width:168px}
+  table.data.employees th:nth-child(4),table.data.employees td:nth-child(4){min-width:168px}
+  table.data.employees th:nth-child(5),table.data.employees td:nth-child(5){min-width:132px}
+  table.data.employees th:nth-child(6),table.data.employees td:nth-child(6),
+  table.data.employees th:nth-child(7),table.data.employees td:nth-child(7){min-width:148px}
+  table.data.employees th:nth-child(15),table.data.employees td:nth-child(15){min-width:196px}
+  table.data.employees th:nth-child(16),table.data.employees td:nth-child(16){min-width:152px}
   /* Service Period column: light tint so it stands out beside Membership Time */
   table.data.employees th.service-col{background:var(--ok-bg)}
   table.data.employees td.service-col{background:var(--ok-bg)}
@@ -212,6 +214,9 @@
   .tier.gt24{background:#e2f2e9;color:#146c43}.tier.gt12{background:#e1eefb;color:#14508c}
   .tier.le12{background:#fdeed3;color:#8a5200}.tier.death{background:#efe4fa;color:#5b2d91}
   .tier.pfStopped{background:#d9f0e8;color:#0b5f50}
+  /* Settlement Status tracking badge: Settled (হয়েছে) / Pending (হয়নি) */
+  .tier.settled{background:#e2f2e9;color:#146c43}
+  .tier.pending{background:#fdeed3;color:#8a5200}
   .reason-notice{margin-top:14px;background:var(--warn-bg);border:2px solid var(--warn-line);
     border-radius:12px;padding:14px 16px;font-size:.97rem}
   .reason-notice strong{color:var(--amber)}
@@ -219,6 +224,8 @@
     .tier.gt24{background:#123528;color:#7fd6ae}.tier.gt12{background:#14304f;color:#93c4f2}
     .tier.le12{background:#3d2c0d;color:#f0c06a}.tier.death{background:#2f1f47;color:#cdb0f2}
     .tier.pfStopped{background:#0f352c;color:#7fd6c0}
+    .tier.settled{background:#123528;color:#7fd6ae}
+    .tier.pending{background:#3d2c0d;color:#f0c06a}
   }
   .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:14px}
   .toolbar .field{flex:1 1 220px;min-width:min(220px,100%)}
@@ -237,6 +244,8 @@
   .list-result .tot{border:1px solid var(--line);border-radius:999px;background:var(--surface2);
     padding:3px 12px;white-space:normal;overflow-wrap:break-word}
   .list-result .tot strong{white-space:nowrap}
+  .list-result .tot.status-settled{background:var(--ok-bg);border-color:var(--teal)}
+  .list-result .tot.status-pending{background:var(--warn-bg);border-color:var(--warn-line)}
   table.data.employees tfoot td{font-weight:700;border-top:2px solid var(--navy);background:var(--surface2)}
   .empty{border:1px dashed var(--line);border-radius:12px;padding:26px 18px;text-align:center;color:var(--muted);background:var(--surface2)}
   /* detail */
@@ -316,9 +325,10 @@
   .membership-reset{margin-top:6px;align-self:flex-start}
   .lookup-grid input[type="text"]{font-size:1.15rem;font-weight:700;padding:12px}
   input[readonly].auto-date{background:var(--chip);color:var(--ink);font-weight:700;cursor:default}
-  .resign-date-cell{display:flex;flex-direction:column;gap:5px;margin-top:10px;min-width:0}
-  .resign-date-cell .rd-label{font-weight:600;font-size:.9rem}
-  .resign-date-cell input[type="date"]{width:100%}
+  .resign-date-cell,.settled-date-cell{display:flex;flex-direction:column;gap:5px;margin-top:10px;min-width:0}
+  .resign-date-cell .rd-label,.settled-date-cell .rd-label{font-weight:600;font-size:.9rem}
+  .resign-date-cell input[type="date"],.settled-date-cell input[type="date"],
+  .settled-date-cell input[type="text"]{width:100%}
   .death-toggle{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:52px;cursor:pointer;background:var(--surface)}
   .death-toggle input{width:22px;height:22px;accent-color:var(--accent)}
   .quick-result{margin-top:16px}
@@ -490,12 +500,13 @@
     table.data,table.ledger,table.data.employees{min-width:0}
     table.data.employees th,table.data.employees td,
     table.data.employees th:first-child,table.data.employees td:first-child,
-    table.data.employees th:nth-child(3),table.data.employees td:nth-child(3),
+    table.data.employees th:nth-child(2),table.data.employees td:nth-child(2),
     table.data.employees th:nth-child(4),table.data.employees td:nth-child(4),
     table.data.employees th:nth-child(5),table.data.employees td:nth-child(5),
     table.data.employees th:nth-child(6),table.data.employees td:nth-child(6),
-    table.data.employees th:nth-child(14),table.data.employees td:nth-child(14),
-    table.data.employees th:nth-child(15),table.data.employees td:nth-child(15){min-width:0}
+    table.data.employees th:nth-child(7),table.data.employees td:nth-child(7),
+    table.data.employees th:nth-child(15),table.data.employees td:nth-child(15),
+    table.data.employees th:nth-child(16),table.data.employees td:nth-child(16){min-width:0}
     /* stacked-card rows: the Service Period tint becomes a soft band */
     table.data.employees td.service-col{border-radius:8px;padding-left:8px;padding-right:8px}
     table.data thead,table.ledger thead{display:none}
@@ -1204,6 +1215,19 @@
           </div>
           <span class="hint">টিক দিলে পাশে Resign Date-এর ঘর আসবে; না দিলে শুধু PF Close Date।</span>
         </div>
+        <div class="field"><span style="font-weight:600;font-size:.9rem">Settlement Status — ট্র্যাকিং</span>
+          <label class="check-row" style="margin:0"><input type="checkbox" id="quickSettledFlag" aria-label="Settlement হয়েছে — টিক দিলে Settled, না দিলে Pending (হয়নি)">
+            <span class="grow"><strong>Settlement হয়েছে (Settled)</strong><br>
+            <span class="muted small" id="quickSettledState">টিক নেই — <strong>Pending (হয়নি)</strong>।</span></span></label>
+          <div class="settled-date-cell hidden" id="quickSettledDateWrap">
+            <label class="rd-label" for="quickSettledDate">Settlement / Payment Date</label>
+            <input type="date" id="quickSettledDate" aria-label="Settlement / Payment Date — যেদিন settlement-এর টাকা দেওয়া হয়েছে">
+            <label class="rd-label" for="quickSettledNote">Note (ঐচ্ছিক)</label>
+            <input type="text" id="quickSettledNote" aria-label="Settlement Status note" placeholder="যেমন: Cheque No / Bank transfer" autocomplete="off">
+            <span class="hint">টিক দিলে আজকের তারিখ default আসবে — দরকার হলে বদলে দিন।</span>
+          </div>
+          <span class="hint">শুধু ট্র্যাকিংয়ের জন্য — হিসাব বদলাবে না, Print Slip-এও আসবে না। টিক না দিলে Pending (হয়নি)।</span>
+        </div>
       </div>
       <div class="reason-notice hidden" id="quickReasonNotice" role="note"></div>
       <div id="quickSuggestions"></div>
@@ -1352,6 +1376,13 @@
             <option value="death">মৃত্যু (Death case)</option>
             <option value="pfStopped">PF বন্ধ, চাকরি চলমান</option>
             <option value="memberResign">Membership প্রত্যাহার (Rule 7)</option>
+          </select>
+        </label>
+        <label class="field">Settlement Status
+          <select id="statusFilter" aria-label="Settlement Status অনুযায়ী filter">
+            <option value="all">সব</option>
+            <option value="settled">হয়েছে (Settled)</option>
+            <option value="pending">হয়নি (Pending)</option>
           </select>
         </label>
         <label class="field">শেষ PF মাস
@@ -1640,13 +1671,13 @@
   <details class="card instruction-topic" id="instruction-id" data-instruction-topic="id">
     <summary>৩ · ID Settlement</summary>
     <div class="instruction-body"><h4>ID Settlement-এর নিয়ম</h4><p class="step-sub">শুধু কর্মীর <strong>ID</strong> আর তাঁর নিজের <strong>Settlement Date</strong> বসালেই পুরো settlement calculation চলে আসবে।
-    <strong>CPF-এর নিয়ম:</strong> <strong>Service Period (Join Date → Settlement Date) ২ বছর পূর্ণ বা বেশি হলে CPFসহ পুরো টাকা প্রাপ্য (Rule 13-I + বিধি ২৬৩(১), নিশ্চিত নিয়ম 22 Dec 2026; সদস্যপদ প্রত্যাহারে বিধি ২৬৩(২) lock)</strong>; service &lt;2 বছর কিন্তু PF Membership &gt;1 বছর হলেও CPF প্রাপ্য (Trust Rule 13-II (বিধি ২৬৩(৩)-এর চেয়ে বেশি সুবিধাজনক — আইনি মতামত সাপেক্ষে বহাল)); দুটোই কম হলে শুধু নিজের contribution (Rule 13-III + বিধি ২৬৩(৩))। PF Membership শুরু <strong>default হিসেবে প্রথম PF কর্তনের মাসের ১ তারিখ</strong> (যে মাস থেকে PF কাটা শুরু হয়েছে); চাইলে নিচে হাতে সঠিক তারিখ বসানো যাবে। Join Date থেকে Service Period হিসাব হয় — Join Date ঠিক থাকা জরুরি। <strong>Settlement-এর কারণ</strong> বেছে নিন: separation (final settlement), মৃত্যু (Rule 13-IV), অথবা <strong>PF বন্ধ, চাকরি চলমান</strong> — শেষের ক্ষেত্রে final settlement হবে না, CPF বাদ যাবে না, হিসাবে জমা balance-এর statement দেখাবে। ID বসানোর পর উপরের মূল navigation-এর পরের তিনটি আলাদা page-এ <strong>৪ Individual Settlement — বিস্তারিত</strong>, <strong>৫ Month-wise PF Ledger</strong> ও <strong>৬ Settlement Slip</strong> দেখা যাবে — কর্মী ও হিসাব সব page-এই একই থাকবে, আবার বসাতে হবে না।</p><h4>Employee ID / নাম খোঁজা</h4><p>ID লিখলেই হিসাব চলে আসবে — আলাদা button চাপতে হবে না। শুরুর শূন্য ছাড়াও চলবে (যেমন <strong>7</strong> লিখলে <strong>0000007</strong> মিলবে); নাম লিখেও খোঁজা যাবে।</p><h4>PF Close Date (auto — data থেকে)</h4><p>PF Close Date <strong>automatically data থেকে আসে</strong> — এই কর্মীর <strong>শেষ PF মাসের শেষ দিন</strong>; হাতে বসাতে বা বদলাতে হয় না (ঘরটি read-only)। PF Membership Period সবসময় এই তারিখ পর্যন্তই হিসাব হবে। ID বদলালে প্রতিটি কর্মীর নিজের শেষ PF মাস অনুযায়ী তারিখটি নিজে নিজে বদলে যাবে।</p><h4>Settlement-এর কারণ</h4><p>Separation হলে Rule 13 অনুযায়ী final settlement; মৃত্যু হলে Membership time নির্বিশেষে CPF + whole amount-এর Bank Interest + Investment Profit (Rule 13-IV ও V)। PF বন্ধ করে চাকরি চলমান থাকলে final settlement হবে না — account balance statement দেখাবে।</p><h4>Resign / PF Account Off ও Resign Date-এর ঘর</h4><p>এই কর্মীর জন্য আলাদা করে সেভ থাকবে (Cloud/Settings Export-এও যাবে)। <strong>Resign-এ টিক দিলেই টিকের পাশে Resign Date বসানোর ঘর আসবে</strong> — যে তারিখে resign দিয়েছেন সেই তারিখ বসান (default: PF Close Date)। তখন <strong>Service Period = Join Date → Resign Date</strong> ধরে হিসাব হবে এবং CPF-এর service ভিত্তি (Rule 13-I / বিধি ২৬৩(২)) ওই তারিখেই যাচাই হবে — Resign Date বদলালে Service Period ও tier/প্রাপ্যতা সঙ্গে সঙ্গে বদলাবে। PF Membership Period তবু <strong>PF Close Date পর্যন্তই</strong> থাকবে। Print Slip/detail/তালিকা/CSV-তে <strong>Resign Date ও PF Close Date দুটোই</strong> এবং Settlement Reason-এ <strong>Resign</strong> আসবে। টিক না দিলে (default) <strong>Resign-এর কোনো date-ই দেখাবে না</strong> — শুধু <strong>PF Close Date</strong> ও Settlement Reason-এ <strong>PF Close</strong> আসবে, আর Service Period-ও হিসাব হবে <strong>PF Close Date পর্যন্ত</strong>।</p><h4>তারিখ, Membership ও Resign অবস্থা</h4><p>PF Membership শুরুর default তারিখ প্রথম PF কর্তনের মাসের ১ তারিখ। হাতে তারিখ বসালে সেটিই প্রযোজ্য হবে এবং Default-এ ফেরা যাবে। প্রথম PF মাস file-এর সবচেয়ে আগের মাস হলে আসল Membership আগেই শুরু হয়ে থাকতে পারে — সতর্কতা দেখালে সঠিক তারিখ বসান। PF Close Date automatically শেষ PF মাসের শেষ দিন (data থেকে, read-only)। Resign টিক থাকলে পাশের ঘরে Resign Date বসান — Service Period Resign Date পর্যন্ত, PF Membership Period PF Close Date পর্যন্ত; টিক না থাকলে PF Account Off ধরে দুটো period-ই PF Close Date পর্যন্ত হিসাব হয় এবং Resign Date দেখায় না। Resign Date বদলালে Service Period, tier ও payable সঙ্গে সঙ্গে বদলায়।</p><h4>CPF প্রাপ্যতার নিয়ম (Rule 13)</h4><p>CPF-এর নিয়ম: Service Period ২ বছর পূর্ণ/বেশি হলে CPFসহ পুরো টাকা (Rule 13-I + বিধি ২৬৩(১); সদস্যপদ প্রত্যাহারে বিধি ২৬৩(২) অনুযায়ী Payable lock); service &lt;2 বছর কিন্তু Membership &gt;1 বছর হলেও CPF প্রাপ্য (Trust Rule 13-II (বিধি ২৬৩(৩)-এর চেয়ে বেশি সুবিধাজনক — আইনি মতামত সাপেক্ষে বহাল)); দুটোই কম হলে শুধু নিজের contribution (Rule 13-III + বিধি ২৬৩(৩)); মৃত্যুতে Rule 13-IV + বিধি ২৬৩(৩) শর্তাংশ ও ২৬৪, ফান্ড বন্ধে Rule 27 + বিধি ২৬৩(৩) শর্তাংশ।</p>
+    <strong>CPF-এর নিয়ম:</strong> <strong>Service Period (Join Date → Settlement Date) ২ বছর পূর্ণ বা বেশি হলে CPFসহ পুরো টাকা প্রাপ্য (Rule 13-I + বিধি ২৬৩(১), নিশ্চিত নিয়ম 22 Dec 2026; সদস্যপদ প্রত্যাহারে বিধি ২৬৩(২) lock)</strong>; service &lt;2 বছর কিন্তু PF Membership &gt;1 বছর হলেও CPF প্রাপ্য (Trust Rule 13-II (বিধি ২৬৩(৩)-এর চেয়ে বেশি সুবিধাজনক — আইনি মতামত সাপেক্ষে বহাল)); দুটোই কম হলে শুধু নিজের contribution (Rule 13-III + বিধি ২৬৩(৩))। PF Membership শুরু <strong>default হিসেবে প্রথম PF কর্তনের মাসের ১ তারিখ</strong> (যে মাস থেকে PF কাটা শুরু হয়েছে); চাইলে নিচে হাতে সঠিক তারিখ বসানো যাবে। Join Date থেকে Service Period হিসাব হয় — Join Date ঠিক থাকা জরুরি। <strong>Settlement-এর কারণ</strong> বেছে নিন: separation (final settlement), মৃত্যু (Rule 13-IV), অথবা <strong>PF বন্ধ, চাকরি চলমান</strong> — শেষের ক্ষেত্রে final settlement হবে না, CPF বাদ যাবে না, হিসাবে জমা balance-এর statement দেখাবে। ID বসানোর পর উপরের মূল navigation-এর পরের তিনটি আলাদা page-এ <strong>৪ Individual Settlement — বিস্তারিত</strong>, <strong>৫ Month-wise PF Ledger</strong> ও <strong>৬ Settlement Slip</strong> দেখা যাবে — কর্মী ও হিসাব সব page-এই একই থাকবে, আবার বসাতে হবে না।</p><h4>Employee ID / নাম খোঁজা</h4><p>ID লিখলেই হিসাব চলে আসবে — আলাদা button চাপতে হবে না। শুরুর শূন্য ছাড়াও চলবে (যেমন <strong>7</strong> লিখলে <strong>0000007</strong> মিলবে); নাম লিখেও খোঁজা যাবে।</p><h4>PF Close Date (auto — data থেকে)</h4><p>PF Close Date <strong>automatically data থেকে আসে</strong> — এই কর্মীর <strong>শেষ PF মাসের শেষ দিন</strong>; হাতে বসাতে বা বদলাতে হয় না (ঘরটি read-only)। PF Membership Period সবসময় এই তারিখ পর্যন্তই হিসাব হবে। ID বদলালে প্রতিটি কর্মীর নিজের শেষ PF মাস অনুযায়ী তারিখটি নিজে নিজে বদলে যাবে।</p><h4>Settlement-এর কারণ</h4><p>Separation হলে Rule 13 অনুযায়ী final settlement; মৃত্যু হলে Membership time নির্বিশেষে CPF + whole amount-এর Bank Interest + Investment Profit (Rule 13-IV ও V)। PF বন্ধ করে চাকরি চলমান থাকলে final settlement হবে না — account balance statement দেখাবে।</p><h4>Resign / PF Account Off ও Resign Date-এর ঘর</h4><p>এই কর্মীর জন্য আলাদা করে সেভ থাকবে (Cloud/Settings Export-এও যাবে)। <strong>Resign-এ টিক দিলেই টিকের পাশে Resign Date বসানোর ঘর আসবে</strong> — যে তারিখে resign দিয়েছেন সেই তারিখ বসান (default: PF Close Date)। তখন <strong>Service Period = Join Date → Resign Date</strong> ধরে হিসাব হবে এবং CPF-এর service ভিত্তি (Rule 13-I / বিধি ২৬৩(২)) ওই তারিখেই যাচাই হবে — Resign Date বদলালে Service Period ও tier/প্রাপ্যতা সঙ্গে সঙ্গে বদলাবে। PF Membership Period তবু <strong>PF Close Date পর্যন্তই</strong> থাকবে। Print Slip/detail/তালিকা/CSV-তে <strong>Resign Date ও PF Close Date দুটোই</strong> এবং Settlement Reason-এ <strong>Resign</strong> আসবে। টিক না দিলে (default) <strong>Resign-এর কোনো date-ই দেখাবে না</strong> — শুধু <strong>PF Close Date</strong> ও Settlement Reason-এ <strong>PF Close</strong> আসবে, আর Service Period-ও হিসাব হবে <strong>PF Close Date পর্যন্ত</strong>।</p><h4>Settlement Status ট্র্যাকিং (হয়েছে / হয়নি)</h4><p>যাদের PF settlement হয়ে গেছে তাদের track রাখতে <strong>Settlement Status</strong>-এ <strong>“Settlement হয়েছে (Settled)”</strong> টিক দিন — টিক দিলেই <strong>Settlement / Payment Date</strong>-এর ঘর আসবে (default আজকের তারিখ, বদলানো যাবে) এবং চাইলে Cheque নম্বরসহ <strong>Note</strong> লিখে রাখা যাবে। টিক না থাকলে <strong>Pending (হয়নি)</strong> ধরা হবে। একই option <strong>Individual Settlement page</strong>-এও আছে। কর্মীর তালিকায় প্রতিটি row-তে <strong>Settled/Pending badge ও তারিখ</strong> দেখাবে, উপরে <strong>হয়েছে কতজন / হয়নি কতজন</strong> গণনা থাকবে, আর <strong>Filter</strong> থেকে শুধু হয়েছে বা শুধু হয়নি তালিকা আলাদা করা যাবে (অন্য সব filter-এর সঙ্গে একসঙ্গে কাজ করে; CSV Export-এও status ও তারিখ যাবে)। Status প্রতি কর্মীর জন্য আলাদা সেভ থাকে — <strong>Cloud Sync ও Settings Export/Import-এও</strong> যাবে। এটি শুধু ট্র্যাকিং: <strong>হিসাব বদলায় না এবং Print Slip-এ ছাপা হয় না।</strong></p><h4>তারিখ, Membership ও Resign অবস্থা</h4><p>PF Membership শুরুর default তারিখ প্রথম PF কর্তনের মাসের ১ তারিখ। হাতে তারিখ বসালে সেটিই প্রযোজ্য হবে এবং Default-এ ফেরা যাবে। প্রথম PF মাস file-এর সবচেয়ে আগের মাস হলে আসল Membership আগেই শুরু হয়ে থাকতে পারে — সতর্কতা দেখালে সঠিক তারিখ বসান। PF Close Date automatically শেষ PF মাসের শেষ দিন (data থেকে, read-only)। Resign টিক থাকলে পাশের ঘরে Resign Date বসান — Service Period Resign Date পর্যন্ত, PF Membership Period PF Close Date পর্যন্ত; টিক না থাকলে PF Account Off ধরে দুটো period-ই PF Close Date পর্যন্ত হিসাব হয় এবং Resign Date দেখায় না। Resign Date বদলালে Service Period, tier ও payable সঙ্গে সঙ্গে বদলায়।</p><h4>CPF প্রাপ্যতার নিয়ম (Rule 13)</h4><p>CPF-এর নিয়ম: Service Period ২ বছর পূর্ণ/বেশি হলে CPFসহ পুরো টাকা (Rule 13-I + বিধি ২৬৩(১); সদস্যপদ প্রত্যাহারে বিধি ২৬৩(২) অনুযায়ী Payable lock); service &lt;2 বছর কিন্তু Membership &gt;1 বছর হলেও CPF প্রাপ্য (Trust Rule 13-II (বিধি ২৬৩(৩)-এর চেয়ে বেশি সুবিধাজনক — আইনি মতামত সাপেক্ষে বহাল)); দুটোই কম হলে শুধু নিজের contribution (Rule 13-III + বিধি ২৬৩(৩)); মৃত্যুতে Rule 13-IV + বিধি ২৬৩(৩) শর্তাংশ ও ২৬৪, ফান্ড বন্ধে Rule 27 + বিধি ২৬৩(৩) শর্তাংশ।</p>
       <div class="instruction-actions"><button class="btn navy" type="button" data-goto="id">ID Settlement page-এ যান →</button></div>
     </div>
   </details>
   <details class="card instruction-topic" id="instruction-detail" data-instruction-topic="detail">
     <summary>৪ · Individual Settlement — বিস্তারিত</summary>
-    <div class="instruction-body"><h4>Individual Settlement-এ যা বদলানো যায়</h4><p class="step-sub">Join Date (Service Period হিসাবের জন্য — ২ বছর পূর্ণ হলে Rule 13-I অনুযায়ী CPF প্রাপ্য), PF Membership শুরুর তারিখ (default প্রথম PF কর্তনের মাস থেকে, হাতে বদলানো যায়), Resign টিক থাকলে Resign Date (PF Close Date data থেকে auto/read-only), opening balance, Trustee-নির্ধারিত সুদ (অসম্পূর্ণ বছর), file/manual bank interest ও manual adjustment এখানে ঠিক করা যাবে। Setup page-এর প্রতি fund year থেকে Bank Interest-এর time-weighted ভাগ (whole amount PF+CPF), Investment Profit-এর আনুপাতিক ভাগ (tenure নির্বিশেষে) ও সমান বণ্টনের ভাগ নিজে নিজে আসবে। File-এর মাসগুলোর আগের PF থাকলে Own ও Employer opening balance বসিয়ে দিন — settlement-এ যোগ হবে এবং ১ জুলাইয়ের opening balance হিসেবে পুরো ১২ মাসের weight পাবে। কোন খাতে টাকা পাবেন তা Rule 13 অনুযায়ী default tick করা থাকে — প্রয়োজনে বদলে নেওয়া যায়। Month-wise ledger, Settlement Slip (Final Settlement Form) ও Trustee Certificate (আলাদা formal document) উপরের মূল navigation-এর আলাদা page-এ (৫, ৬ ও ৭) দেখুন।</p><h4>Settlement-এর তথ্যের প্রতিটি ঘর</h4><ul><li><strong>Join Date:</strong> Service Period = Join Date থেকে PF Close/Resign Date। ২ বছর পূর্ণ হলে Rule 13-I অনুযায়ী CPF প্রাপ্য; Membership শুরু Join Date থেকে ধরা হয় না।</li><li><strong>PF Membership শুরু:</strong> default প্রথম PF কর্তনের মাসের ১ তারিখ; হাতে বদলালে Membership Time ও tier বদলাবে।</li><li><strong>PF Close Date:</strong> automatically data থেকে (শেষ PF মাসের শেষ দিন), read-only — PF Membership Period এই তারিখ পর্যন্ত।</li><li><strong>Resign Date:</strong> Resign টিক থাকলেই ঘরটি আসবে; বদলালে Service Period, tier ও হিসাব বদলাবে এবং ID Settlement/Slip-এও একই তারিখ থাকবে। টিক না থাকলে Resign Date কোথাও দেখাবে না, Service Period PF Close Date পর্যন্ত।</li><li><strong>Opening balance:</strong> file-এর আগের PF/CPF বসান; ১ জুলাইয়ের opening হিসেবে পুরো ১২ মাসের weight পাবে। CPF opening tier অনুযায়ী প্রযোজ্য হবে।</li><li><strong>Trustee-নির্ধারিত সুদ/মুনাফা:</strong> অসম্পূর্ণ বছরে Trustee অঙ্ক বসালে হিসাব করা Bank Interest-এর বদলে সেটিই প্রযোজ্য; Investment Profit-এর pool বসানো থাকলে cutoff পর্যন্ত জমার ভাগ আলাদাভাবে ধরা হয় (Trustee অঙ্কে profit ধরা থাকলে double counting এড়াতে অঙ্ক ঠিক করুন)। Death case-এও এই ঘর। খালি থাকলে estimate আলাদা tick ছাড়া payable-এ আসবে না।</li><li><strong>File/manual Bank Interest:</strong> Setup-এর fund-year Bank Interest-এর সঙ্গে যোগ হয়; একই সুদ হলে শূন্য করুন, নইলে double counting হবে।</li><li><strong>Manual adjustment:</strong> অনুমোদিত পার্থক্য; কম হলে ঋণাত্মক বসান। File-এর profit column শুধু reference, settlement-এ ধরা হয় না।</li><li><strong>কারণ ও withdrawal:</strong> Separation-এ final settlement, মৃত্যুতে Rule 13-IV/V, PF বন্ধে balance statement, Membership প্রত্যাহারে Trustee certificate। Withdrawal শুধু Trustee অনুমোদনে, পুরো টাকায় ধরা হয়।</li><li><strong>Estimate tick:</strong> Trustee অঙ্ক না থাকলে আনুমানিক সুদ/মুনাফা payable-এ ধরার জন্য; এটি Trustee অনুমোদন সাপেক্ষ।</li></ul><h4>Payable Components, Rounding ও Allocation Breakdown</h4><p>PF সব tier-এ প্রযোজ্য। CPF-এর পাশে প্রযোজ্য ধারা দেখায়। Bank Interest whole amount (PF+CPF)-এর ওপর time-weighted; Investment Profit fund year ও Investment Event দুটোতেই cutoff/বিনিয়োগের মাস পর্যন্ত Excel Total জমার Ratio অনুযায়ী, tenure নির্বিশেষে। Trustee অঙ্ক, সমান বণ্টন, tax ও advance set-off আলাদা line-এ দেখায়। সব Amount nearest টাকায় round হয়; প্রতিটি line আলাদা round হওয়ায় যোগফলে ১–২ টাকা পার্থক্য দেখাতে পারে, মোট অঙ্কই প্রযোজ্য। Fund-year table-এ opening/weighted base, share/Ratio ও অঙ্ক থাকে; Bank Interest settlement পর্যন্ত credit হওয়াটাই payable-এ আসে, কিন্তু Investment Profit cutoff মাস পর্যন্ত জমা থাকলে PF Close cutoff/credit তারিখের আগে হলেও payable-এ আসে। অসম্পূর্ণ বছরের estimate Trustee অনুমোদন সাপেক্ষ।</p><h4>Advance, Nominee, Tax ও বিশেষ Case</h4><p><strong>Advance (Rule 23):</strong> জমা মোটের সর্বোচ্চ 80%, আগের বকেয়া থাকলে নতুন advance নয়, সর্বোচ্চ 60 মূল কিস্তি + সুদ হিসেবে অতিরিক্ত ১ কিস্তি, কোনো কিস্তি মাসিক মজুরির ১/৩-এর বেশি নয়। Requested অঙ্ক ও কিস্তি পুরো টাকায়; শেষ মূল কিস্তিতে সমন্বয় হয়। Wage basis Gross/Basic/manual বেছে নিন — Rule 23-এর “monthly wages” কোন ভিত্তিতে হবে তা নিশ্চিত করুন।</p><p><strong>Nominee (Rules 8/9/25):</strong> মৃত্যুতে nominee share মোট 100% হতে হবে; নাবালক হলে appointee লাগবে। Nominee না থাকলে legal representative/heirs-এর certificate যাচাই করুন।</p><p><strong>Tax (Rules 20/24):</strong> কোনো হার ধরে নেওয়া হয়নি; অঙ্ক বা % ও base নিশ্চিত করে বসান, default ০। Balance statement-এ এখন tax কাটা হয় না।</p><p><strong>Rejoin/Forfeiture:</strong> Rejoin-এ আগের employment গণনা হয় না। Forfeiture অর্থ নিজে থেকে বণ্টন হয় না; নিশ্চিত করলেই সমান বণ্টনে যোগ হয়।</p>
+    <div class="instruction-body"><h4>Individual Settlement-এ যা বদলানো যায়</h4><p class="step-sub">Join Date (Service Period হিসাবের জন্য — ২ বছর পূর্ণ হলে Rule 13-I অনুযায়ী CPF প্রাপ্য), PF Membership শুরুর তারিখ (default প্রথম PF কর্তনের মাস থেকে, হাতে বদলানো যায়), Resign টিক থাকলে Resign Date (PF Close Date data থেকে auto/read-only), opening balance, Trustee-নির্ধারিত সুদ (অসম্পূর্ণ বছর), file/manual bank interest ও manual adjustment এখানে ঠিক করা যাবে। Setup page-এর প্রতি fund year থেকে Bank Interest-এর time-weighted ভাগ (whole amount PF+CPF), Investment Profit-এর আনুপাতিক ভাগ (tenure নির্বিশেষে) ও সমান বণ্টনের ভাগ নিজে নিজে আসবে। File-এর মাসগুলোর আগের PF থাকলে Own ও Employer opening balance বসিয়ে দিন — settlement-এ যোগ হবে এবং ১ জুলাইয়ের opening balance হিসেবে পুরো ১২ মাসের weight পাবে। কোন খাতে টাকা পাবেন তা Rule 13 অনুযায়ী default tick করা থাকে — প্রয়োজনে বদলে নেওয়া যায়। Month-wise ledger, Settlement Slip (Final Settlement Form) ও Trustee Certificate (আলাদা formal document) উপরের মূল navigation-এর আলাদা page-এ (৫, ৬ ও ৭) দেখুন।</p><h4>Settlement-এর তথ্যের প্রতিটি ঘর</h4><ul><li><strong>Join Date:</strong> Service Period = Join Date থেকে PF Close/Resign Date। ২ বছর পূর্ণ হলে Rule 13-I অনুযায়ী CPF প্রাপ্য; Membership শুরু Join Date থেকে ধরা হয় না।</li><li><strong>PF Membership শুরু:</strong> default প্রথম PF কর্তনের মাসের ১ তারিখ; হাতে বদলালে Membership Time ও tier বদলাবে।</li><li><strong>PF Close Date:</strong> automatically data থেকে (শেষ PF মাসের শেষ দিন), read-only — PF Membership Period এই তারিখ পর্যন্ত।</li><li><strong>Resign Date:</strong> Resign টিক থাকলেই ঘরটি আসবে; বদলালে Service Period, tier ও হিসাব বদলাবে এবং ID Settlement/Slip-এও একই তারিখ থাকবে। টিক না থাকলে Resign Date কোথাও দেখাবে না, Service Period PF Close Date পর্যন্ত।</li><li><strong>Opening balance:</strong> file-এর আগের PF/CPF বসান; ১ জুলাইয়ের opening হিসেবে পুরো ১২ মাসের weight পাবে। CPF opening tier অনুযায়ী প্রযোজ্য হবে।</li><li><strong>Trustee-নির্ধারিত সুদ/মুনাফা:</strong> অসম্পূর্ণ বছরে Trustee অঙ্ক বসালে হিসাব করা Bank Interest-এর বদলে সেটিই প্রযোজ্য; Investment Profit-এর pool বসানো থাকলে cutoff পর্যন্ত জমার ভাগ আলাদাভাবে ধরা হয় (Trustee অঙ্কে profit ধরা থাকলে double counting এড়াতে অঙ্ক ঠিক করুন)। Death case-এও এই ঘর। খালি থাকলে estimate আলাদা tick ছাড়া payable-এ আসবে না।</li><li><strong>File/manual Bank Interest:</strong> Setup-এর fund-year Bank Interest-এর সঙ্গে যোগ হয়; একই সুদ হলে শূন্য করুন, নইলে double counting হবে।</li><li><strong>Manual adjustment:</strong> অনুমোদিত পার্থক্য; কম হলে ঋণাত্মক বসান। File-এর profit column শুধু reference, settlement-এ ধরা হয় না।</li><li><strong>কারণ ও withdrawal:</strong> Separation-এ final settlement, মৃত্যুতে Rule 13-IV/V, PF বন্ধে balance statement, Membership প্রত্যাহারে Trustee certificate। Withdrawal শুধু Trustee অনুমোদনে, পুরো টাকায় ধরা হয়।</li><li><strong>Settlement Status:</strong> settlement হয়ে গেলে “Settlement হয়েছে (Settled)” টিক দিন — Settlement / Payment Date (default আজ, বদলানো যায়) ও ঐচ্ছিক Note আসবে; টিক না থাকলে Pending (হয়নি)। শুধু ট্র্যাকিং — হিসাব/Print Slip বদলায় না; তালিকায় badge, filter ও গণনায় দেখায়, Cloud/Settings-এ সেভ থাকে।</li><li><strong>Estimate tick:</strong> Trustee অঙ্ক না থাকলে আনুমানিক সুদ/মুনাফা payable-এ ধরার জন্য; এটি Trustee অনুমোদন সাপেক্ষ।</li></ul><h4>Payable Components, Rounding ও Allocation Breakdown</h4><p>PF সব tier-এ প্রযোজ্য। CPF-এর পাশে প্রযোজ্য ধারা দেখায়। Bank Interest whole amount (PF+CPF)-এর ওপর time-weighted; Investment Profit fund year ও Investment Event দুটোতেই cutoff/বিনিয়োগের মাস পর্যন্ত Excel Total জমার Ratio অনুযায়ী, tenure নির্বিশেষে। Trustee অঙ্ক, সমান বণ্টন, tax ও advance set-off আলাদা line-এ দেখায়। সব Amount nearest টাকায় round হয়; প্রতিটি line আলাদা round হওয়ায় যোগফলে ১–২ টাকা পার্থক্য দেখাতে পারে, মোট অঙ্কই প্রযোজ্য। Fund-year table-এ opening/weighted base, share/Ratio ও অঙ্ক থাকে; Bank Interest settlement পর্যন্ত credit হওয়াটাই payable-এ আসে, কিন্তু Investment Profit cutoff মাস পর্যন্ত জমা থাকলে PF Close cutoff/credit তারিখের আগে হলেও payable-এ আসে। অসম্পূর্ণ বছরের estimate Trustee অনুমোদন সাপেক্ষ।</p><h4>Advance, Nominee, Tax ও বিশেষ Case</h4><p><strong>Advance (Rule 23):</strong> জমা মোটের সর্বোচ্চ 80%, আগের বকেয়া থাকলে নতুন advance নয়, সর্বোচ্চ 60 মূল কিস্তি + সুদ হিসেবে অতিরিক্ত ১ কিস্তি, কোনো কিস্তি মাসিক মজুরির ১/৩-এর বেশি নয়। Requested অঙ্ক ও কিস্তি পুরো টাকায়; শেষ মূল কিস্তিতে সমন্বয় হয়। Wage basis Gross/Basic/manual বেছে নিন — Rule 23-এর “monthly wages” কোন ভিত্তিতে হবে তা নিশ্চিত করুন।</p><p><strong>Nominee (Rules 8/9/25):</strong> মৃত্যুতে nominee share মোট 100% হতে হবে; নাবালক হলে appointee লাগবে। Nominee না থাকলে legal representative/heirs-এর certificate যাচাই করুন।</p><p><strong>Tax (Rules 20/24):</strong> কোনো হার ধরে নেওয়া হয়নি; অঙ্ক বা % ও base নিশ্চিত করে বসান, default ০। Balance statement-এ এখন tax কাটা হয় না।</p><p><strong>Rejoin/Forfeiture:</strong> Rejoin-এ আগের employment গণনা হয় না। Forfeiture অর্থ নিজে থেকে বণ্টন হয় না; নিশ্চিত করলেই সমান বণ্টনে যোগ হয়।</p>
       <div class="instruction-actions"><button class="btn navy" type="button" data-goto="detail">Individual Settlement page-এ যান →</button></div>
     </div>
   </details>
@@ -1670,7 +1701,7 @@
   </details>
   <details class="card instruction-topic" id="instruction-list" data-instruction-topic="list">
     <summary>৮ · কর্মীর তালিকা</summary>
-    <div class="instruction-body"><h4>কর্মীর তালিকা ও Payable হিসাব</h4><p class="step-sub">কোনো কর্মীর row-তে click করলেই <strong>Individual Settlement — বিস্তারিত page</strong>-এ (৪) তাঁর settlement খুলবে। Default payable-এর PF/CPF principal Rule 13 অনুযায়ী PF ও CPF থেকে হিসাব করা — file-এর Total column থেকে নয় (তবে Investment Profit-এর মুনাফা ভাগের base ওই Total-এরই cumulative জমা — fund year ও Investment Event দুটোতেই cutoff/বিনিয়োগের মাস পর্যন্ত Excel Total জমা → Ratio → Profit)। Tier হিসাব হয় <strong>PF Membership time</strong> দিয়ে (PF Membership শুরু default প্রথম PF কর্তনের মাসের ১ তারিখ, হাতে বসালে সেই তারিখ; Settlement Date প্রত্যেকের নিজের), আর <strong>CPF প্রাপ্যতা</strong> Service Period ≥2 বছর (Rule 13-I + বিধি ২৬৩(১); প্রত্যাহারে বিধি ২৬৩(২) lock) <strong>অথবা</strong> service &lt;2 বছর ও Membership &gt;1 বছর (Trust Rule 13-II (বিধি ২৬৩(৩)-এর চেয়ে বেশি সুবিধাজনক — আইনি মতামত সাপেক্ষে বহাল)) — যেকোনো একটি হলেই CPFসহ পুরো টাকা; দুটোই কম হলে শুধু নিজের contribution (Rule 13-III + বিধি ২৬৩(৩))। প্রতিটি row-তে <strong>PF Membership Time</strong> ও তার ঠিক পাশে আলাদা কলামে <strong>Service Period</strong> (Join Date → ওই কর্মীর Settlement Date, বছর-মাস-দিনে; Settlement Date বদলালে নিজে থেকে বদলায়) এবং আলাদা কলামে CPF-এর ভিত্তি (ধারা) দেখানো হয়। Bank Interest (whole amount), Investment Profit (সবার, tenure নির্বিশেষে) ও সমান বণ্টনের ভাগও payable-এ ধরা আছে। <strong>সব Amount nearest টাকায় round করে দেখানো হয়</strong> (.৫০ বা তার বেশি হলে উপরের টাকা) — পয়সার ভগ্নাংশ দেখানো হয় না; যেমন 20000 বসালে সব জায়গায় <strong>৳ 20,000</strong>-ই দেখাবে। ভেতরের allocation হিসাব পয়সায় exact থাকে যাতে fund pool মেলে, আর CSV export-এ audit মেলানোর জন্য exact অঙ্ক থাকে। উপরের <strong>Filter panel</strong> থেকে Department, Section, Type, Service Period, PF Membership Time, CPF-এর ভিত্তি, Settlement-এর কারণ ও শেষ PF মাস অনুযায়ী তালিকা ছাঁকা যাবে — filter চালু থাকলে CSV Export-এ শুধু filter করা তালিকাই যাবে।</p><h4>Filter ব্যবহার</h4><p> (AND) কাজ করে; Department বেছে নিলে Section তালিকা সেই Department অনুযায়ী ছোট হয়ে আসবে</p><h4>তালিকার Footer, Filter ও CSV</h4><p>Filter ও search একসঙ্গে (AND) কাজ করে; Department বেছে নিলে Section তালিকা ছোট হয়। Filter চালু থাকলে CSV Export-এ শুধু filter করা তালিকাই যাবে। Footer-এর payable/balance মোট filter করা তালিকার ওপর হিসাব হয়। Row-তে click করলে Individual Settlement খুলবে।</p>
+    <div class="instruction-body"><h4>কর্মীর তালিকা ও Payable হিসাব</h4><p class="step-sub">কোনো কর্মীর row-তে click করলেই <strong>Individual Settlement — বিস্তারিত page</strong>-এ (৪) তাঁর settlement খুলবে। Default payable-এর PF/CPF principal Rule 13 অনুযায়ী PF ও CPF থেকে হিসাব করা — file-এর Total column থেকে নয় (তবে Investment Profit-এর মুনাফা ভাগের base ওই Total-এরই cumulative জমা — fund year ও Investment Event দুটোতেই cutoff/বিনিয়োগের মাস পর্যন্ত Excel Total জমা → Ratio → Profit)। Tier হিসাব হয় <strong>PF Membership time</strong> দিয়ে (PF Membership শুরু default প্রথম PF কর্তনের মাসের ১ তারিখ, হাতে বসালে সেই তারিখ; Settlement Date প্রত্যেকের নিজের), আর <strong>CPF প্রাপ্যতা</strong> Service Period ≥2 বছর (Rule 13-I + বিধি ২৬৩(১); প্রত্যাহারে বিধি ২৬৩(২) lock) <strong>অথবা</strong> service &lt;2 বছর ও Membership &gt;1 বছর (Trust Rule 13-II (বিধি ২৬৩(৩)-এর চেয়ে বেশি সুবিধাজনক — আইনি মতামত সাপেক্ষে বহাল)) — যেকোনো একটি হলেই CPFসহ পুরো টাকা; দুটোই কম হলে শুধু নিজের contribution (Rule 13-III + বিধি ২৬৩(৩))। প্রতিটি row-তে <strong>PF Membership Time</strong> ও তার ঠিক পাশে আলাদা কলামে <strong>Service Period</strong> (Join Date → ওই কর্মীর Settlement Date, বছর-মাস-দিনে; Settlement Date বদলালে নিজে থেকে বদলায়) এবং আলাদা কলামে CPF-এর ভিত্তি (ধারা) দেখানো হয়। Bank Interest (whole amount), Investment Profit (সবার, tenure নির্বিশেষে) ও সমান বণ্টনের ভাগও payable-এ ধরা আছে। <strong>সব Amount nearest টাকায় round করে দেখানো হয়</strong> (.৫০ বা তার বেশি হলে উপরের টাকা) — পয়সার ভগ্নাংশ দেখানো হয় না; যেমন 20000 বসালে সব জায়গায় <strong>৳ 20,000</strong>-ই দেখাবে। ভেতরের allocation হিসাব পয়সায় exact থাকে যাতে fund pool মেলে, আর CSV export-এ audit মেলানোর জন্য exact অঙ্ক থাকে। উপরের <strong>Filter panel</strong> থেকে Department, Section, Type, Service Period, PF Membership Time, CPF-এর ভিত্তি, Settlement-এর কারণ ও শেষ PF মাস অনুযায়ী তালিকা ছাঁকা যাবে — filter চালু থাকলে CSV Export-এ শুধু filter করা তালিকাই যাবে।</p><h4>Filter ব্যবহার</h4><p> (AND) কাজ করে; Department বেছে নিলে Section তালিকা সেই Department অনুযায়ী ছোট হয়ে আসবে</p><h4>তালিকার Footer, Filter ও CSV</h4><p>Filter ও search একসঙ্গে (AND) কাজ করে; Department বেছে নিলে Section তালিকা ছোট হয়। Filter চালু থাকলে CSV Export-এ শুধু filter করা তালিকাই যাবে। Footer-এর payable/balance মোট filter করা তালিকার ওপর হিসাব হয়। Row-তে click করলে Individual Settlement খুলবে।</p><h4>Settlement Status — হয়েছে / হয়নি</h4><p>নামের পাশের কলামে প্রতিটি কর্মীর <strong>Settlement Status badge</strong> থাকে: <strong>✓ Settled — হয়েছে</strong> (তারিখ ও Noteসহ) অথবা <strong>Pending — হয়নি</strong>। তালিকার উপরে মোট <strong>হয়েছে কতজন / হয়নি কতজন</strong> দেখায়; filter চালু থাকলে দেখানো তালিকার মধ্যেও হয়েছে/হয়নি গণনা আসে এবং মোট অঙ্কগুলো filter করা তালিকার ওপরই হিসাব হয়। Filter panel-এর <strong>Settlement Status</strong> থেকে সব / হয়েছে / হয়নি বেছে অন্য filter-এর সঙ্গে একসঙ্গে ছাঁকা যাবে। Status বসাতে ID Settlement বা Individual Settlement page-এ “Settlement হয়েছে” টিক দিন। CSV Export-এ <strong>Settlement Status, Settlement / Payment Date ও Note</strong> column যাবে।</p>
       <div class="instruction-actions"><button class="btn navy" type="button" data-goto="list">কর্মীর তালিকায় যান →</button></div>
     </div>
   </details>
@@ -2168,7 +2199,7 @@ var S={
   /* কর্মীর তালিকা filters (AND-combined with search + lastFilter);
      dept/section/empType hold the exact value from the uploaded data,
      '' = all; the rest hold the fixed option values from the panel */
-  listFilters:{dept:'',section:'',empType:'',service:'all',membership:'all',basis:'all',reason:'all'},
+  listFilters:{dept:'',section:'',empType:'',service:'all',membership:'all',basis:'all',reason:'all',status:'all'},
   fileEarliestMonth:null,fileLatestMonth:null,audit:null,
   profitEvents:[],editingEventId:null,eventSeq:0, /* legacy, unused */
   /* Calculation of Profit setup, entered once, applies to every ID lookup.
@@ -2611,6 +2642,30 @@ function resignDateOf(emp,ov){
    PF Membership Period always runs to the PF Close Date. */
 function serviceEndDateOf(emp,ov){
   return resignFlagOf(ov)?(resignDateOf(emp,ov)||null):pfCloseDateOf(emp);
+}
+/* Settlement Status tracking (per employee, in the override so it
+   persists in the cloud snapshot + settings export/import like the
+   Resign tick): default Pending (হয়নি); ticking Settled (হয়েছে)
+   shows a Settlement / Payment Date cell defaulting to today
+   (editable) plus an optional note. Tracking only — it never
+   changes any calculation and is never printed on the slip. */
+function todayISO(){
+  var d=new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function settlementDoneOf(ov){return !!(ov&&ov.settlementDone);}
+function settlementDoneDateOf(ov){
+  if(!settlementDoneOf(ov)) return '';
+  return (ov.settlementDoneDate&&/^\d{4}-\d{2}-\d{2}$/.test(ov.settlementDoneDate))
+    ?ov.settlementDoneDate:'';
+}
+function settlementStatusLabel(ov){
+  return settlementDoneOf(ov)?'Settled — হয়েছে':'Pending — হয়নি';
+}
+function settlementStatusBadgeHTML(ov){
+  return settlementDoneOf(ov)
+    ?'<span class="tier settled">✓ Settled — হয়েছে</span>'
+    :'<span class="tier pending">Pending — হয়নি</span>';
 }
 function membershipBasisLabel(){return 'PF Close Date অনুযায়ী হিসাব';}
 function serviceBasisLabel(ov){
@@ -3766,6 +3821,7 @@ function ensureOverride(emp){
         membershipEdited:effM.source==='manual',membershipSource:effM.source,
         leaving:effectiveSettlementDate(emp)||'',
         death:false,reason:'separation',resignFlag:false,resignDate:'',withdrawal:'',
+        settlementDone:false,settlementDoneDate:'',settlementDoneNote:'',
         interest:emp.interestTotal,profitAdj:0,
         trusteeInterest:'',trusteeNote:'',includeEstimate:false,
         openingOwn:emp.openingOwn||0,openingEmployer:emp.openingEmployer||0,
@@ -3790,6 +3846,9 @@ function ensureOverride(emp){
     if(ov.withdrawal===undefined) ov.withdrawal='';
     if(ov.resignFlag===undefined) ov.resignFlag=false;
     if(ov.resignDate===undefined) ov.resignDate='';
+    if(ov.settlementDone===undefined) ov.settlementDone=false;
+    if(ov.settlementDoneDate===undefined) ov.settlementDoneDate='';
+    if(ov.settlementDoneNote===undefined) ov.settlementDoneNote='';
   }
   /* Legacy hand-typed Settlement Date + Resign tick on: that date was
      the resign/settlement date — keep it as the Resign Date. The PF
@@ -3880,6 +3939,11 @@ function syncQuickEmployeeInputs(){
     if($('quickResignDateWrap')) $('quickResignDateWrap').classList.add('hidden');
     if($('quickResignDate')){$('quickResignDate').value='';$('quickResignDate').disabled=true;}
     if($('quickResignState')) $('quickResignState').innerHTML='Default <strong>PF Account Off</strong> — শুধু PF Close Date।';
+    if($('quickSettledFlag')){$('quickSettledFlag').checked=false;$('quickSettledFlag').disabled=true;}
+    if($('quickSettledDateWrap')) $('quickSettledDateWrap').classList.add('hidden');
+    if($('quickSettledDate')){$('quickSettledDate').value='';$('quickSettledDate').disabled=true;}
+    if($('quickSettledNote')){$('quickSettledNote').value='';$('quickSettledNote').disabled=true;}
+    if($('quickSettledState')) $('quickSettledState').innerHTML='ID বসালে এই কর্মীর Settlement Status আসবে — default <strong>Pending (হয়নি)</strong>।';
     return;
   }
   var ov=ensureOverride(emp);
@@ -3924,6 +3988,27 @@ function syncQuickEmployeeInputs(){
   if($('quickResignState')) $('quickResignState').innerHTML=resignFlagOf(ov)
     ?'<strong>Resign</strong> — পাশের ঘরে Resign Date বসান; Service Period ওই তারিখ পর্যন্ত হিসাব হবে, PF Close Date-ও আসবে।'
     :'<strong>PF Account Off</strong> — শুধু PF Close Date আসবে; Service Period-ও PF Close Date পর্যন্ত।';
+  if($('quickSettledFlag')){
+    $('quickSettledFlag').disabled=false;
+    if(document.activeElement!==$('quickSettledFlag'))
+      $('quickSettledFlag').checked=settlementDoneOf(ov);
+  }
+  if($('quickSettledDateWrap'))
+    $('quickSettledDateWrap').classList.toggle('hidden',!settlementDoneOf(ov));
+  if($('quickSettledDate')){
+    $('quickSettledDate').disabled=!settlementDoneOf(ov);
+    if(document.activeElement!==$('quickSettledDate'))
+      $('quickSettledDate').value=settlementDoneDateOf(ov);
+  }
+  if($('quickSettledNote')){
+    $('quickSettledNote').disabled=!settlementDoneOf(ov);
+    if(document.activeElement!==$('quickSettledNote'))
+      $('quickSettledNote').value=ov.settlementDoneNote||'';
+  }
+  if($('quickSettledState')) $('quickSettledState').innerHTML=settlementDoneOf(ov)
+    ?'<strong>Settled — হয়েছে</strong>'+(settlementDoneDateOf(ov)
+      ?' · তারিখ: <strong>'+fmtDate(settlementDoneDateOf(ov))+'</strong>':'')
+    :'<strong>Pending — হয়নি</strong> — settlement হয়ে গেলে টিক দিন, তারিখের ঘর আসবে।';
 }
 function conventionLabel(c){
   return c==='monthStart'?'মাসের শুরুতে জমা (July = ১২ মাস, …, June = ১ মাস)'
@@ -4308,6 +4393,9 @@ function renderQuickResult(){
     (emp.dept?'<span class="muted">'+esc(emp.dept)+(emp.section?' · '+esc(emp.section):'')+'</span>':'')+
     '<span>Settlement-এর কারণ: <strong>'+esc(REASON_LABEL[calc.reason])+'</strong></span>'+
     '<span>Resign / PF Account Off: <strong>'+esc(resignStateLabel(ov))+'</strong></span>'+
+    '<span>Settlement Status: '+settlementStatusBadgeHTML(ov)+
+      (settlementDoneDateOf(ov)?' <strong>'+fmtDate(settlementDoneDateOf(ov))+'</strong>':'')+
+      (settlementDoneOf(ov)&&ov.settlementDoneNote?' <span class="muted small">('+esc(ov.settlementDoneNote)+')</span>':'')+'</span>'+
     (resignFlagOf(ov)?'<span>Resign Date: <strong>'+fmtDate(resignDateOf(emp,ov))+'</strong></span>':'')+
     '<span>PF Close Date: <strong>'+fmtDate(ov.leaving)+'</strong> <span class="muted small">(auto — data থেকে)</span></span>'+
     '<span>PF Membership Period: <strong>'+esc(t.display)+'</strong> <span class="muted small">('+esc(membershipBasisLabel())+')</span></span>'+
@@ -4376,6 +4464,25 @@ function applyResignDateChange(emp,value){
   renderEmployees();
   renderDetail();
 }
+function applySettlementStatusChange(emp,patch){
+  /* Settlement Status tracking only: no refreshDefaultPayable, no
+     calculation change, nothing printed. Ticking Settled defaults
+     the Settlement / Payment Date to today (editable); unticking
+     returns to Pending but keeps the typed date/note, so re-ticking
+     restores them. */
+  if(!emp||!patch) return;
+  var ov=ensureOverride(emp);
+  if(patch.done!==undefined){
+    ov.settlementDone=!!patch.done;
+    if(ov.settlementDone&&!ov.settlementDoneDate) ov.settlementDoneDate=todayISO();
+  }
+  if(patch.date!==undefined)
+    ov.settlementDoneDate=(patch.date&&/^\d{4}-\d{2}-\d{2}$/.test(patch.date))?patch.date:'';
+  if(patch.note!==undefined) ov.settlementDoneNote=patch.note;
+  renderQuick();
+  renderEmployees();
+  renderDetail();
+}
 function applySettlementDateChange(emp,value){
   /* PF Close Date is automatic from the data (read-only) — kept as a
      no-op guard so no stray editor can move it. */
@@ -4428,10 +4535,12 @@ function exportSettings(){
         certPayee:ov.certPayee,certPayRef:ov.certPayRef,certPayDate:ov.certPayDate,
         certCpfPayable:ov.certCpfPayable,certRuleRef:ov.certRuleRef,
         certOtherDed:ov.certOtherDed,certOtherDedLabel:ov.certOtherDedLabel,
-        certWitness:ov.certWitness,resignFlag:!!ov.resignFlag,resignDate:ov.resignDate||'',slipChequeNo:ov.slipChequeNo,
+        certWitness:ov.certWitness,resignFlag:!!ov.resignFlag,resignDate:ov.resignDate||'',
+        settlementDone:!!ov.settlementDone,settlementDoneDate:ov.settlementDoneDate||'',
+        settlementDoneNote:ov.settlementDoneNote||'',slipChequeNo:ov.slipChequeNo,
         slipPaymentDate:ov.slipPaymentDate};}
   });
-  var data={app:'PF Settlement Software',version:6,
+  var data={app:'PF Settlement Software',version:7,
     trustee1:S.trustee1||'',trustee2:S.trustee2||'',preparedBy:S.preparedBy||'',
     checkedBy:S.checkedBy||'',trustee1Desig:S.trustee1Desig||'',
     trustee2Desig:S.trustee2Desig||'',fundAddress:S.fundAddress||'',
@@ -4463,6 +4572,7 @@ function exportSettings(){
   $('settingsMsg').textContent='Settings export হয়েছে — '+data.netIncomeYears.length+'টি fund year (Bank Interest + Investment Profit, cutoff মাসসহ), '+data.investmentEvents.length+'টি Investment Event, Rule 13-I নিশ্চিত নিয়ম (service ≥2 বছর হলে CPFসহ পুরো টাকা), '+
     data.equalEvents.length+'টি সমান বণ্টন, convention, '+
     Object.keys(fullById).filter(function(k){return fullById[k].resignFlag;}).length+' জন কর্মীর Resign টিক/Resign Date, '+
+    Object.keys(fullById).filter(function(k){return fullById[k].settlementDone;}).length+' জন কর্মীর Settlement Status (হয়েছে, তারিখ ও noteসহ), '+
     Object.keys(membershipById).length+' জন কর্মীর হাতে বসানো PF Membership শুরুর তারিখ ও '+
     Object.keys(trusteeById).length+' জন কর্মীর Trustee-নির্ধারিত সুদ এবং advance/nominee/tax/flag, Trustee-দের নাম'+
     (S.windingUp?', Winding Up mode':'')+' JSON file-এ সংরক্ষিত। '+
@@ -4597,7 +4707,8 @@ async function importSettings(file){
          'certNo','certDate','certAppDate','certApprovalDate','certApprovalRef',
          'certEffectiveDate','certPayMode','certPayee','certPayRef','certPayDate',
          'certCpfPayable','certRuleRef','certOtherDed','certOtherDedLabel','certWitness',
-         'resignFlag','resignDate','slipChequeNo','slipPaymentDate']
+         'resignFlag','resignDate','settlementDone','settlementDoneDate','settlementDoneNote',
+         'slipChequeNo','slipPaymentDate']
         .forEach(function(k){if(fv[k]!==undefined) ovF[k]=fv[k];});
         if(Array.isArray(fv.nominees)) ovF.nominees=fv.nominees;
       }
@@ -4942,7 +5053,8 @@ function renderSummary(){
 function listFiltersActive(){
   var f=S.listFilters;
   return !!(S.search.trim()||S.lastFilter!=='all'||f.dept||f.section||f.empType||
-    f.service!=='all'||f.membership!=='all'||f.basis!=='all'||f.reason!=='all');
+    f.service!=='all'||f.membership!=='all'||f.basis!=='all'||f.reason!=='all'||
+    (f.status&&f.status!=='all'));
 }
 function employeeMatchesListFilters(e){
   var f=S.listFilters,q=S.search.trim().toLowerCase();
@@ -4957,6 +5069,8 @@ function employeeMatchesListFilters(e){
   if(f.membership==='unknown'&&e.defaultMonths!=null) return false;
   if(f.basis!=='all'&&(e.defaultBasis||'')!==f.basis) return false;
   if(f.reason!=='all'&&(e.defaultReason||'separation')!==f.reason) return false;
+  if(f.status==='settled'&&!settlementDoneOf(S.overrides[e.key])) return false;
+  if(f.status==='pending'&&settlementDoneOf(S.overrides[e.key])) return false;
   if(S.lastFilter==='beforeLatest'&&!e.lastBeforeLatest) return false;
   if(S.lastFilter==='latest'&&e.lastBeforeLatest) return false;
   if(!q) return true;
@@ -5013,13 +5127,13 @@ function syncListFilterOptions(){
 }
 function resetListFilters(){
   S.search='';S.lastFilter='all';
-  S.listFilters={dept:'',section:'',empType:'',service:'all',membership:'all',basis:'all',reason:'all'};
+  S.listFilters={dept:'',section:'',empType:'',service:'all',membership:'all',basis:'all',reason:'all',status:'all'};
   S._filterOptSig=null;
   if($('searchInput')) $('searchInput').value='';
   ['deptFilter','sectionFilter','typeFilter'].forEach(function(id){
     if($(id)) $(id).value='';
   });
-  ['serviceFilter','membershipFilter','basisFilter','reasonFilter','lastFilter'].forEach(function(id){
+  ['serviceFilter','membershipFilter','basisFilter','reasonFilter','statusFilter','lastFilter'].forEach(function(id){
     if($(id)) $(id).value='all';
   });
 }
@@ -5050,7 +5164,13 @@ function updateListResultBar(list){
       :'সবার Settlement CSV Export';
   if(!bar) return;
   if(!S.employees.length){bar.innerHTML='';return;}
-  bar.innerHTML='<span class="count">'+list.length+' জন দেখাচ্ছে, মোট '+S.employees.length+' জনের মধ্যে</span>'+
+  var settledAll=S.employees.filter(function(e){return settlementDoneOf(S.overrides[e.key]);}).length;
+  var settledShown=list.filter(function(e){return settlementDoneOf(S.overrides[e.key]);}).length;
+  bar.innerHTML='<span class="count">'+list.length+' জন দেখাচ্ছে'+
+    (active?' (হয়েছে '+settledShown+' জন, হয়নি '+(list.length-settledShown)+' জন)':'')+
+    ', মোট '+S.employees.length+' জনের মধ্যে</span>'+
+    '<span class="tot status-settled">✓ Settlement হয়েছে <strong>'+settledAll+' জন</strong></span>'+
+    '<span class="tot status-pending">Settlement হয়নি (Pending) <strong>'+(S.employees.length-settledAll)+' জন</strong></span>'+
     '<span class="tot">PF (নিজের) মোট <strong>'+fmtTaka(t.pf)+'</strong></span>'+
     '<span class="tot">CPF প্রাপ্য/জমা মোট <strong>'+fmtTaka(t.cpfPayable)+'</strong></span>'+
     '<span class="tot">Net Payable মোট <strong>'+fmtTaka(t.netPayable)+'</strong></span>'+
@@ -5076,7 +5196,7 @@ function renderEmployees(){
   /* PF Membership Time and Service Period are their own headed columns,
      side by side (cols 5-6) right after the start/settlement dates;
      CPF-এর ভিত্তি (ধারা) keeps its own column before the payable. */
-  var head='<tr><th>কর্মী</th><th>Department / Section</th><th>PF Membership শুরু</th>'+
+  var head='<tr><th>কর্মী</th><th>Settlement Status</th><th>Department / Section</th><th>PF Membership শুরু</th>'+
      '<th>PF Close Date (auto)</th><th>PF Membership Time</th><th class="service-col">Service Period</th><th>PF মাস</th>'+
      '<th class="r">PF (নিজের)</th><th class="r">CPF (Employer)</th><th class="r">Bank Interest (whole amount)</th><th class="r">Investment Profit (13-V)</th><th class="r">সমান বণ্টনের ভাগ</th>'+
      '<th>Settlement-এর কারণ</th><th>CPF-এর ভিত্তি</th><th class="r">Default payable (round করা) / হিসাবে জমা balance</th></tr>';
@@ -5088,6 +5208,9 @@ function renderEmployees(){
       '<td data-label="কর্মী"><strong>'+esc(e.name||'—')+'</strong>'+
         (e.id?'<br><span class="muted small">ID: '+esc(e.id)+'</span>':'')+
         (e.empType?'<br><span class="muted small">'+esc(e.empType)+'</span>':'')+'</td>'+
+      '<td data-label="Settlement Status">'+settlementStatusBadgeHTML(ovE)+
+        (settlementDoneDateOf(ovE)?'<br><span class="muted small">তারিখ: <strong>'+fmtDate(settlementDoneDateOf(ovE))+'</strong></span>':'')+
+        (settlementDoneOf(ovE)&&ovE.settlementDoneNote?'<br><span class="muted small">'+esc(ovE.settlementDoneNote)+'</span>':'')+'</td>'+
       '<td data-label="Department / Section">'+esc(e.dept||'—')+
         (e.section?'<br><span class="muted small">'+esc(e.section)+'</span>':'')+
         (e.designation?'<br><span class="muted small">'+esc(e.designation)+'</span>':'')+'</td>'+
@@ -5137,7 +5260,7 @@ function renderEmployees(){
   var tot=listTotals(list);
   var foot='<tfoot><tr>'+
     '<td data-label="মোট"><strong>মোট ('+list.length+' জন'+(listFiltersActive()?', filter করা তালিকা':'')+')</strong></td>'+
-    '<td></td><td></td><td></td><td></td><td class="service-col"></td><td></td>'+
+    '<td></td><td></td><td></td><td></td><td></td><td class="service-col"></td><td></td>'+
     '<td data-label="PF (নিজের) মোট" class="r num"><strong>'+fmtTaka(tot.pf)+'</strong>'+
       '<br><span class="muted small">openingসহ</span></td>'+
     '<td data-label="CPF প্রাপ্য/জমা মোট" class="r num"><strong>'+fmtTaka(tot.cpfPayable)+'</strong>'+
@@ -5414,6 +5537,20 @@ function renderDetail(){
         '</select>'+
         '<span class="hint">কারণ অনুযায়ী হিসাবের ধরন বদলাবে।</span></label>'+
       '<div class="reason-notice hidden" id="dReasonNotice" role="note"></div>'+
+      '<div style="margin-top:14px">'+
+        '<label class="check-row" style="margin:0"><input type="checkbox" id="dSettledFlag" aria-label="Settlement হয়েছে — টিক দিলে Settled, না দিলে Pending (হয়নি)"'+(settlementDoneOf(ov)?' checked':'')+'>'+
+          '<span class="grow"><strong>Settlement হয়েছে (Settled)</strong><br>'+
+          '<span class="muted small">টিক না থাকলে <strong>Pending (হয়নি)</strong>। শুধু ট্র্যাকিংয়ের জন্য — হিসাব বদলাবে না, Print Slip-এও আসবে না।</span></span>'+
+          '<span class="amt">'+settlementStatusBadgeHTML(ov)+'</span></label>'+
+        '<div id="dSettledDateWrap" class="'+(settlementDoneOf(ov)?'':'hidden')+'">'+
+          '<div class="controls-grid" style="margin-top:10px">'+
+            '<label class="field">Settlement / Payment Date<input type="date" id="dSettledDate" aria-label="Settlement / Payment Date" value="'+esc(settlementDoneDateOf(ov))+'">'+
+              '<span class="hint">টিক দিলে আজকের তারিখ default আসে — দরকার হলে বদলে দিন।</span></label>'+
+            '<label class="field">Note (ঐচ্ছিক)<input type="text" id="dSettledNote" aria-label="Settlement Status note" value="'+esc(ov.settlementDoneNote||'')+'" placeholder="যেমন: Cheque No / Bank transfer" autocomplete="off">'+
+              '<span class="hint">Cheque নম্বর বা payment-এর তথ্য লিখে রাখতে পারেন।</span></label>'+
+          '</div>'+
+        '</div>'+
+      '</div>'+
       '<div id="withdrawalBox" class="hidden" style="margin-top:14px">'+
         '<label class="field">Trustee-অনুমোদিত withdrawal (চাকরি চলমান অবস্থায় তোলা) (৳)'+
           '<input type="number" id="dWithdrawal" aria-label="Trustee-অনুমোদিত withdrawal amount" min="0" step="1" value="'+(ov.withdrawal===''||ov.withdrawal==null?'':ov.withdrawal)+'" placeholder="ঐচ্ছিক — না তুললে খালি রাখুন">'+
@@ -5496,6 +5633,24 @@ function renderDetail(){
   if($('dMembershipReset')) $('dMembershipReset').addEventListener('click',function(){applyMembershipChange(emp,null);});
   /* PF Close Date readonly/auto — only the Resign Date is editable */
   if($('dResignDate')) $('dResignDate').addEventListener('change',function(){applyResignDateChange(emp,this.value);});
+  /* Settlement Status tracking: tick/date re-render (date cell shows
+     only when Settled); note updates the override + list badge on
+     input without re-rendering this panel, so typing keeps focus */
+  $('dSettledFlag').addEventListener('change',function(){
+    applySettlementStatusChange(emp,{done:!!this.checked});});
+  $('dSettledDate').addEventListener('change',function(){
+    applySettlementStatusChange(emp,{date:this.value});});
+  $('dSettledDate').addEventListener('input',function(){
+    if(/^\d{4}-\d{2}-\d{2}$/.test(this.value))
+      applySettlementStatusChange(emp,{date:this.value});});
+  $('dSettledNote').addEventListener('input',function(){
+    ov.settlementDoneNote=this.value;
+    if($('quickSettledNote')&&document.activeElement!==$('quickSettledNote'))
+      $('quickSettledNote').value=this.value;
+    renderEmployees();});
+  $('dSettledNote').addEventListener('change',function(){
+    ov.settlementDoneNote=this.value;
+    renderQuick();renderEmployees();updateDetailSummary();});
   $('dReason').addEventListener('change',function(){
     setReason(ov,this.value);resetIncludeToRule();refreshDefaultPayable(emp);
     renderQuick();renderSummary();renderEmployees();updateDetailSummary();});
@@ -5567,6 +5722,9 @@ function updateDetailSummary(){
     '<span>CPF-এর ভিত্তি: <strong>'+esc(t.entitlementClause)+'</strong></span>'+
     '<span>Settlement-এর কারণ: <strong>'+esc(REASON_LABEL[calc.reason])+'</strong></span>'+
     '<span>Resign / PF Account Off: <strong>'+esc(resignStateLabel(ov))+'</strong></span>'+
+    '<span>Settlement Status: '+settlementStatusBadgeHTML(ov)+
+      (settlementDoneDateOf(ov)?' <strong>'+fmtDate(settlementDoneDateOf(ov))+'</strong>':'')+
+      (settlementDoneOf(ov)&&ov.settlementDoneNote?' <span class="muted small">('+esc(ov.settlementDoneNote)+')</span>':'')+'</span>'+
     (pfStopped?'<span class="tier pfStopped">Balance statement — এখন payable নয়</span>'
       :'<span class="tier '+calc.tier+'">'+esc(TIER_LABEL[calc.tier])+'</span>')+
     '<button class="btn small-btn change-id" type="button" data-goto="id">ID / তারিখ বদলাতে ID Settlement page-এ যান →</button></div>';
@@ -7342,7 +7500,8 @@ function exportBulkCSV(){
   var investEvents=sortedInvestmentEvents();
   var rows=[['Employee ID','Name','Type','Department','Section','Designation','Join Date','PF Membership Start Date',
     'PF Membership Start Source','Default Membership Start (first PF deduction month)','Leaving Date (file)','PF Close Date (auto — end of last PF month)',
-    'PF Close Date Source','Settlement Reason','Resign / PF Account Off','Resign Date (only when Resign ticked)','Death Case','Payable / Balance Flag','First PF Deduction Month','Last PF Month','Last PF Before File Latest Month',
+    'PF Close Date Source','Settlement Reason','Resign / PF Account Off','Resign Date (only when Resign ticked)',
+    'Settlement Status (tracking)','Settlement / Payment Date','Settlement Status Note','Death Case','Payable / Balance Flag','First PF Deduction Month','Last PF Month','Last PF Before File Latest Month',
     'Contribution Months','PF Membership Time (to PF Close Date)','Service Period (Join to Resign Date if ticked, else PF Close Date)','Rule Basis (Trust Rule + বিধি ২৬৩/২৬৪)','বিধি ২৬৩(২) CPF Lock (Membership Withdrawal, Service >=2 Years)','Rule 13-I Confirmed Rule (22 Dec 2026)','Rule Tier','CPF Entitlement Clause',
     'PF Own Contribution','CPF Employer Contribution',
     'PF Opening Balance','CPF Opening Balance']
@@ -7386,6 +7545,8 @@ function exportBulkCSV(){
       e.defaultMembershipDate||'',e.leaving||'',effectiveSettlementDate(e)||'',
       settlementDateSource(e),REASON_LABEL[e.defaultReason||'separation'],
       resignStateLabel(ovB),resignFlagOf(ovB)?resignDateOf(e,ovB):'',
+      settlementStatusLabel(ovB),settlementDoneDateOf(ovB),
+      settlementDoneOf(ovB)?(ovB.settlementDoneNote||''):'',
       (ovB&&ovB.death)?'Yes':'No',
       pfStopped?'Balance — not payable':'Payable (final settlement)',
       e.firstPFMonth?e.firstPFMonth.key:'',e.lastMonth?e.lastMonth.key:'',
@@ -8004,6 +8165,39 @@ $('quickResignFlag').addEventListener('change',function(){
   refreshDefaultPayable(emp);
   renderQuick();renderSummary();renderEmployees();renderDetail();
 });
+/* Settlement Status tracking on the ID Settlement page */
+if($('quickSettledFlag')) $('quickSettledFlag').addEventListener('change',function(){
+  var emp=S.employees.filter(function(e){return e.key===S.quickMatchedKey;})[0];
+  if(!emp){this.checked=false;return;}
+  applySettlementStatusChange(emp,{done:!!this.checked});
+});
+function quickSettledDateChanged(){
+  var emp=S.employees.filter(function(e){return e.key===S.quickMatchedKey;})[0];
+  if(!emp) return;
+  applySettlementStatusChange(emp,{date:this.value});
+}
+if($('quickSettledDate')){
+  $('quickSettledDate').addEventListener('change',quickSettledDateChanged);
+  $('quickSettledDate').addEventListener('input',function(){
+    if(/^\d{4}-\d{2}-\d{2}$/.test(this.value)) quickSettledDateChanged.call(this);
+  });
+}
+if($('quickSettledNote')){
+  $('quickSettledNote').addEventListener('input',function(){
+    var emp=S.employees.filter(function(e){return e.key===S.quickMatchedKey;})[0];
+    if(!emp) return;
+    ensureOverride(emp).settlementDoneNote=this.value;
+    if($('dSettledNote')&&document.activeElement!==$('dSettledNote'))
+      $('dSettledNote').value=this.value;
+    renderEmployees();
+  });
+  $('quickSettledNote').addEventListener('change',function(){
+    var emp=S.employees.filter(function(e){return e.key===S.quickMatchedKey;})[0];
+    if(!emp) return;
+    ensureOverride(emp).settlementDoneNote=this.value;
+    renderQuick();renderEmployees();renderDetail();
+  });
+}
 $('settingsExportBtn').addEventListener('click',exportSettings);
 $('settingsImportBtn').addEventListener('click',function(){$('settingsFileInput').click();});
 $('settingsFileInput').addEventListener('change',function(){
@@ -8019,7 +8213,8 @@ $('lastFilter').addEventListener('change',function(){
    changing Department re-narrows Section options in renderEmployees */
 [['deptFilter','dept'],['sectionFilter','section'],['typeFilter','empType'],
  ['serviceFilter','service'],['membershipFilter','membership'],
- ['basisFilter','basis'],['reasonFilter','reason']].forEach(function(pair){
+ ['basisFilter','basis'],['reasonFilter','reason'],
+ ['statusFilter','status']].forEach(function(pair){
   $(pair[0]).addEventListener('change',function(){
     S.listFilters[pair[1]]=this.value;renderEmployees();
   });
@@ -8860,7 +9055,7 @@ function renderCloudAudit(entries){
 
 /* ---------- change hooks: any real edit schedules a save ---------- */
 var CLOUD_IGNORE_IDS={searchInput:1,lastFilter:1,deptFilter:1,sectionFilter:1,
-  typeFilter:1,serviceFilter:1,membershipFilter:1,basisFilter:1,reasonFilter:1,
+  typeFilter:1,serviceFilter:1,membershipFilter:1,basisFilter:1,reasonFilter:1,statusFilter:1,
   quickIdInput:1,fileInput:1,settingsFileInput:1,headerRowInput:1,
   niYear:1,niBank:1,niInv:1,niOther:1,niExpenses:1,niAmount:1,niNote:1,
   eqDate:1,eqAmount:1,eqCount:1,eqNote:1,annualYearSelect:1,registerYearSelect:1};
@@ -8870,6 +9065,9 @@ function cloudActionFor(el){
   if(id==='quickMembershipDate'||id==='dMembership') return 'PF Membership শুরুর তারিখ পরিবর্তন';
   if(id==='quickReason'||id==='dReason') return 'Settlement-এর কারণ পরিবর্তন';
   if(id==='quickResignFlag') return 'Resign / PF Account Off টিক পরিবর্তন';
+  if(id==='quickSettledFlag'||id==='dSettledFlag') return 'Settlement Status পরিবর্তন (হয়েছে/হয়নি)';
+  if(id==='quickSettledDate'||id==='dSettledDate'||id==='quickSettledNote'||id==='dSettledNote')
+    return 'Settlement Status তারিখ/Note পরিবর্তন';
   if(id==='certCpfPayable') return 'Trustee Certificate CPF সিদ্ধান্ত পরিবর্তন';
   if(id.indexOf('cert')===0) return 'Trustee Certificate তথ্য পরিবর্তন';
   if(id.indexOf('slipPay')===0||id==='slipChequeNo'||id==='slipPaymentDate') return 'Settlement Slip payment তথ্য পরিবর্তন';
