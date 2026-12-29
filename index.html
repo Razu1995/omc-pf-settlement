@@ -597,11 +597,11 @@
     body[data-print="cert"] #page-certificate>#certWrap{display:block!important}
     body[data-print="cert"] #certWrap>*{display:none!important}
     body[data-print="cert"] #certWrap>#certSection{display:block!important;box-shadow:none;border:none;border-radius:0;margin:0;padding:0}
-    body:not([data-print="cert"]):not([data-print="bulk"]) .wrap>#page-slip{display:block!important}
-    body:not([data-print="cert"]):not([data-print="bulk"]) #page-slip>*{display:none!important}
-    body:not([data-print="cert"]):not([data-print="bulk"]) #page-slip>#slipWrap{display:block!important}
-    body:not([data-print="cert"]):not([data-print="bulk"]) #slipWrap>*{display:none!important}
-    body:not([data-print="cert"]):not([data-print="bulk"]) #slipWrap>:is(#slipSection,.bulk-slip){display:block!important;box-shadow:none;margin:0}
+    body:not([data-print="cert"]):not([data-print="bulk"]):not([data-print="report"]) .wrap>#page-slip{display:block!important}
+    body:not([data-print="cert"]):not([data-print="bulk"]):not([data-print="report"]) #page-slip>*{display:none!important}
+    body:not([data-print="cert"]):not([data-print="bulk"]):not([data-print="report"]) #page-slip>#slipWrap{display:block!important}
+    body:not([data-print="cert"]):not([data-print="bulk"]):not([data-print="report"]) #slipWrap>*{display:none!important}
+    body:not([data-print="cert"]):not([data-print="bulk"]):not([data-print="report"]) #slipWrap>:is(#slipSection,.bulk-slip){display:block!important;box-shadow:none;margin:0}
     /* Bulk Print (কর্মীর তালিকা থেকে select করে): only the prepared bulk
        slips print — each slip is the exact single-slip form, one A4
        page per employee, page-break between slips and none after the
@@ -922,6 +922,68 @@
     .app-header,.page-nav,.nav-scrim{display:none!important}
   }
 </style>
+
+<style id="features-12347">
+  /* Dashboard / Report / Append / Backup / Double-payment guard */
+  .dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:12px;margin-top:14px}
+  .dash-card{text-align:left;font:inherit;cursor:pointer;background:var(--surface2);border:1px solid var(--line);
+    border-radius:12px;padding:14px;color:var(--ink);display:block;width:100%}
+  .dash-card:hover{border-color:var(--navy)}
+  .dash-card .k-label{color:var(--muted);font-size:.85rem;font-weight:600}
+  .dash-card .k-value{font-size:1.3rem;font-weight:700;margin-top:2px}
+  .dash-card .k-sub{color:var(--muted);font-size:.82rem;margin-top:2px}
+  .dash-card.settled{border-color:var(--teal)} .dash-card.pending{border-color:var(--warn-line)}
+  .recent-list{margin-top:8px;display:flex;flex-direction:column;gap:8px}
+  .recent-item{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;text-align:left;font:inherit;cursor:pointer;
+    background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--ink);width:100%}
+  .recent-item:hover{border-color:var(--navy)}
+  .recent-item .r-amt{margin-left:auto;font-weight:700}
+  .append-box{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);padding:14px}
+  .append-box .mode-row{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+  .append-box label.mode{display:inline-flex;gap:8px;align-items:flex-start;font-weight:600;cursor:pointer;max-width:100%}
+  .append-box label.mode small{display:block;font-weight:400;color:var(--muted)}
+  .append-result{margin-top:12px;border:1px solid var(--teal);background:var(--ok-bg);border-radius:12px;padding:14px}
+  .append-result table{width:100%;border-collapse:collapse}
+  .append-result td{padding:3px 0;vertical-align:top}
+  .append-result td.num{text-align:right;font-weight:700}
+  .backup-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+  .restore-preview{margin-top:12px;border:2px solid var(--warn-line);background:var(--warn-bg);border-radius:12px;padding:14px}
+  .guard-overlay{position:fixed;inset:0;z-index:200;background:rgba(10,25,40,.55);
+    display:flex;align-items:center;justify-content:center;padding:18px}
+  .guard-overlay.hidden{display:none}
+  .guard-box{background:var(--surface);color:var(--ink);border:2px solid var(--warn-line);border-radius:14px;
+    max-width:560px;width:100%;padding:20px;box-shadow:0 18px 50px rgba(0,0,0,.35);max-height:88dvh;overflow-y:auto}
+  .guard-box h3{margin:0 0 10px;font-size:1.1rem}
+  .guard-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:16px}
+  .report-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:14px}
+  .report-controls .field{flex:1 1 220px}
+  .report-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:12px;margin:14px 0}
+  .report-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+  table.report-table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:0}
+  table.report-table th,table.report-table td{padding:7px 9px;border-bottom:1px solid var(--line);
+    text-align:left;vertical-align:top;overflow-wrap:anywhere}
+  table.report-table th{background:var(--surface2);font-weight:700}
+  table.report-table td.r,table.report-table th.r{text-align:right;white-space:nowrap}
+  table.report-table tr.tot td{font-weight:700;background:var(--surface2);border-top:2px solid var(--navy)}
+  @media(max-width:640px){
+    table.report-table{font-size:.8rem}
+    table.report-table th,table.report-table td{padding:5px 6px}
+    table.report-table .hide-phone{display:none}
+    .guard-actions .btn{flex:1 1 auto;justify-content:center}
+  }
+  @media print{
+    body[data-print="report"] .wrap>#page-report{display:block!important}
+    body[data-print="report"] #page-report>*{display:none!important}
+    body[data-print="report"] #page-report>#reportPrintArea{display:block!important}
+    #reportPrintArea{page:reportPage;color:#111;background:#fff}
+    #reportPrintArea .report-table-wrap{overflow:visible;border:none;border-radius:0}
+    #reportPrintArea table.report-table{font-size:9pt}
+    #reportPrintArea table.report-table th,#reportPrintArea table.report-table td{border-bottom:1px solid #999}
+    #reportPrintArea .hide-phone{display:table-cell!important}
+    #reportPrintArea .kpi{border:1px solid #bbb;background:#fff}
+    @page reportPage{size:A4 landscape;margin:10mm}
+  }
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -941,6 +1003,8 @@
       <img src="data:image/png;base64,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" alt="">
       <div><div class="b-name">PF Settlement</div><div class="b-sub">OMC Footwear Limited</div></div>
     </div>
+    <div class="side-group" aria-hidden="true">সারসংক্ষেপ</div>
+    <button type="button" role="tab" data-goto="dashboard" aria-selected="false"><span class="pno">⌂</span>Dashboard</button>
     <div class="side-group" aria-hidden="true">কাজ</div>
     <button type="button" role="tab" data-goto="upload" aria-selected="true" class="active"><span class="pno">১</span>Upload</button>
     <button type="button" role="tab" data-goto="setup" aria-selected="false"><span class="pno">২</span>Setup — একবার বসান</button>
@@ -952,6 +1016,7 @@
     <button type="button" role="tab" data-goto="certificate" aria-selected="false"><span class="pno">৭</span>Trustee Certificate</button>
     <div class="side-group" aria-hidden="true">তালিকা ও Register</div>
     <button type="button" role="tab" data-goto="list" aria-selected="false"><span class="pno">৮</span>কর্মীর তালিকা</button>
+    <button type="button" role="tab" data-goto="report" aria-selected="false"><span class="pno">≡</span>Settlement Report</button>
     <button type="button" role="tab" data-goto="register" aria-selected="false"><span class="pno">৯</span>Register ও Rules</button>
     <div class="side-group" aria-hidden="true">ব্যবস্থাপনা</div>
     <button type="button" role="tab" data-goto="access" aria-selected="false"><span class="pno">A</span>Access ও Users</button>
@@ -960,6 +1025,23 @@
       <button type="button" role="tab" data-goto="instruction" aria-selected="false"><span class="pno">i</span>Instruction</button>
     </details>
   </nav>
+
+
+<div class="page hidden" id="page-dashboard">
+  <div class="empty page-empty" data-page-empty>আগে <strong>Upload page</strong>-এ Excel file আপলোড করুন — তারপর এখানে Dashboard-এ মোট কর্মী, Settled/Pending ও payable-এর সারসংক্ষেপ আসবে। Cloud-এ সেভ করা ডাটা থাকলে <strong>Access ও Users</strong> page থেকে Login করুন।<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:10px"><button class="btn navy" type="button" data-goto="upload">← Upload page-এ যান</button><button class="btn" type="button" data-goto="access">Access ও Users →</button></div></div>
+  <section class="card hidden" id="dashCard">
+    <div class="step-head"><span class="step-no">⌂</span><h2>Dashboard — এক নজরে PF Settlement</h2></div>
+    <p class="step-sub">কার্ডে click করলেই সংশ্লিষ্ট তালিকা/report খুলবে। অঙ্কগুলো প্রতিটি কর্মীর নিজের হিসাব (Net Payable, round করা টাকা) থেকে যোগ করা।</p>
+    <div class="dash-grid" id="dashGrid"></div>
+    <h3 style="margin-top:22px">সাম্প্রতিক Settlement</h3>
+    <div class="recent-list" id="dashRecent"></div>
+    <div class="backup-actions">
+      <button class="btn navy" type="button" data-goto="report">Settlement Report →</button>
+      <button class="btn" type="button" data-goto="list">কর্মীর তালিকা →</button>
+      <button class="btn" type="button" id="dashBackupBtn">Backup ডাউনলোড (JSON)</button>
+    </div>
+  </section>
+</div>
 
 <div class="page" id="page-upload">
   <header class="intro">
@@ -986,6 +1068,25 @@
       <input type="file" id="fileInput" accept=".xlsx,.csv" class="hidden" aria-label="Excel বা CSV file বেছে নিন">
     </div>
     <div class="file-status" id="fileStatus" aria-live="polite"></div>
+    <div class="append-box" id="uploadModeBox">
+      <strong>নতুন file আপলোডের ধরন</strong>
+      <div class="mode-row" style="margin-top:10px">
+        <label class="mode"><input type="radio" name="uploadMode" id="uploadModeReplace" value="replace" checked aria-label="Replace — আগের data বদলে নতুন file">
+          <span>Replace — আগের data বদলে নতুন file<small>আগের কর্মী-তথ্য, Settlement Status, Resign/Payment তথ্য মুছে যাবে (Setup থাকবে)।</small></span></label>
+        <label class="mode"><input type="radio" name="uploadMode" id="uploadModeAppend" value="append" aria-label="Append — নতুন মাস যোগ করুন">
+          <span>Append — নতুন মাস যোগ করুন<small>আগের data থাকবে; শুধু নতুন ID+মাসের row যোগ হবে। Status/Resign/Payment তথ্য অপরিবর্তিত থাকবে।</small></span></label>
+      </div>
+      <div class="mode-row" style="margin-top:12px">
+        <label class="field" style="flex:1 1 260px">Append-এ একই ID+মাস আবার এলে (duplicate)
+          <select id="dupPolicy" aria-label="Duplicate ID-month নীতি" disabled>
+            <option value="skip">Skip — আগের row-ই থাকবে (সুপারিশকৃত)</option>
+            <option value="replace">Replace — নতুন file-এর row দিয়ে বদলে দিন</option>
+          </select>
+        </label>
+      </div>
+      <div class="hint small muted" id="uploadModeHint" style="margin-top:8px"></div>
+    </div>
+    <div class="append-result hidden" id="appendResult" aria-live="polite"></div>
     <div class="controls-grid hidden" id="fileControls">
       <label class="field">Sheet
         <select id="sheetSelect"></select>
@@ -1014,6 +1115,18 @@
     </div>
   </section>
 
+
+  <section class="card" id="backupCard">
+    <div class="step-head"><span class="step-no">⤓</span><h2>Backup ও Restore</h2></div>
+    <p class="step-sub">এক click-এ পুরো data (Excel data + Setup + প্রতিটি কর্মীর Status/Resign/Payment তথ্য) JSON file-এ backup নিন। Restore করলে সেই অবস্থায় ফিরে যাবেন; Restore-এর আগে বর্তমান data-র safety backup নেওয়ার option থাকবে।</p>
+    <div class="backup-actions">
+      <button class="btn primary" id="backupDownloadBtn" type="button">Backup ডাউনলোড করুন (JSON)</button>
+      <button class="btn navy" id="restorePickBtn" type="button">Backup file থেকে Restore…</button>
+      <input type="file" id="restoreFileInput" accept=".json,application/json" class="hidden" aria-label="Backup JSON file বেছে নিন">
+    </div>
+    <div class="restore-preview hidden" id="restorePreview" role="alert"></div>
+    <div class="form-msg" id="backupMsg" aria-live="polite" style="margin-top:10px"></div>
+  </section>
 
   <section class="card hidden" id="uploadSummaryCard">
     <div class="step-head"><h2>Upload Summary ও Reconciliation</h2></div>
@@ -1450,6 +1563,7 @@
       <div class="bulk-warn hidden" id="bulkWarn" role="alert">
         <span class="bulk-warn-text" id="bulkWarnText"></span>
         <button class="btn primary" id="bulkWarnConfirmBtn" type="button">তবুও চালিয়ে যান</button>
+        <button class="btn navy hidden" id="bulkWarnExcludeBtn" type="button">Settled বাদ দিয়ে চালিয়ে যান</button>
         <button class="btn" id="bulkWarnCancelBtn" type="button">বাতিল</button>
       </div>
     </div>
@@ -1461,6 +1575,25 @@
 
 
   <div class="page-nav-row"><button class="btn" type="button" data-goto="certificate">← আগের page: Trustee Certificate</button><button class="btn primary" type="button" data-goto="register">পরের page: Register ও Rules →</button></div>
+</div>
+
+
+<div class="page hidden" id="page-report">
+  <div class="empty page-empty" data-page-empty>আগে <strong>Upload page</strong>-এ Excel file আপলোড করুন — তারপর এখানে মাসভিত্তিক Settlement Report আসবে।<div style="margin-top:12px"><button class="btn navy" type="button" data-goto="upload">← Upload page-এ যান</button></div></div>
+  <section class="card hidden" id="reportCard">
+    <div class="step-head"><span class="step-no">≡</span><h2>Settlement Report — মাসভিত্তিক সারসংক্ষেপ</h2></div>
+    <p class="step-sub">Settlement / Payment Date-এর মাস অনুযায়ী Settled কর্মীদের তালিকা ও মোট। অঙ্ক প্রতিটি কর্মীর নিজের হিসাব থেকে — Slip-এর Net Payable-এর সঙ্গে মিলবে।</p>
+    <div class="report-controls">
+      <label class="field">মাস বেছে নিন
+        <select id="reportMonth" aria-label="Report-এর মাস"></select>
+        <span class="hint">“সব মাস” = সব Settled; “Pending” = এখনো settlement হয়নি এমন সবাই।</span>
+      </label>
+      <button class="btn navy" id="reportCsvBtn" type="button">Excel (CSV) Export</button>
+      <button class="btn primary" id="reportPrintBtn" type="button">Print / PDF (A4 landscape)</button>
+    </div>
+  </section>
+  <section class="card hidden" id="reportPrintArea" aria-label="Printable settlement report"></section>
+  <div class="page-nav-row"><button class="btn" type="button" data-goto="list">← কর্মীর তালিকা</button><button class="btn primary" type="button" data-goto="register">পরের page: Register ও Rules →</button></div>
 </div>
 
 <div class="page hidden" id="page-register">
@@ -1772,9 +1905,32 @@
       <div class="instruction-actions"><button class="btn navy" type="button" data-goto="register">Register ও Rules page-এ যান →</button></div>
     </div>
   </details>
+  <details class="card instruction-topic" id="instruction-features" data-instruction-topic="features">
+    <summary>Dashboard, Append, Backup, Report ও Double Payment Guard</summary>
+    <div class="instruction-body">
+      <h4>Dashboard</h4><p>Sidebar-এর একদম উপরে Dashboard — মোট কর্মী, Settled/Pending সংখ্যা ও অঙ্ক, এই মাসে payment, PF/CPF মোট, Investment Profit pool, সর্বশেষ PF মাস ও সাম্প্রতিক Settlement এক page-এ। কার্ডে click করলেই সংশ্লিষ্ট filter করা তালিকা বা report খুলবে।</p>
+      <h4>Monthly data Append</h4><p>নতুন মাসের Excel আপলোডের আগে Upload page-এ <strong>Append</strong> বেছে নিন — আগের data, Settlement Status, Resign ও Payment তথ্য থাকবে, শুধু নতুন ID+মাসের row যোগ হবে, নতুন কর্মী যোগ হবে। একই ID+মাস আবার এলে duplicate ধরা পড়বে: default <strong>Skip</strong> (আগের row থাকবে), চাইলে <strong>Replace</strong> বেছে নতুন row বসাতে পারেন। Append-এর পর যোগ/duplicate/নতুন কর্মীর summary ও reconciliation দেখা যাবে।</p>
+      <h4>Backup ও Restore</h4><p>Upload page-এর <strong>Backup ও Restore</strong> অংশ থেকে এক click-এ পুরো data (Excel data + Setup + Status/Resign/Payment) তারিখসহ JSON file-এ backup নিন। Restore-এ file বাছলে আগে preview (তারিখ, কর্মী সংখ্যা, Settled সংখ্যা) দেখাবে; নিশ্চিত করার আগে বর্তমান data-র safety backup download-এর option থাকবে। Login করা থাকলে Restore-এর পর Cloud-এ sync হবে।</p>
+      <h4>Settlement Report</h4><p>Sidebar-এর <strong>Settlement Report</strong> page-এ Settlement তারিখের মাস বেছে (বা সব মাস / Pending) summary ও কর্মীভিত্তিক তালিকা দেখুন; <strong>Excel (CSV) Export</strong> ও A4 landscape <strong>Print/PDF</strong> দুটোই আছে। মোট অঙ্ক প্রতিটি কর্মীর Slip-এর Net Payable থেকে যোগ করা।</p>
+      <h4>Double Payment Guard</h4><p>যাঁর Settlement <strong>হয়েছে (Settled)</strong> mark করা, তাঁর slip আবার print/download, Settled tick তোলা/আবার দেওয়া, বা তারিখ/Note/Cheque No/Payment Date বদলানোর আগে সতর্কতা আসবে — Settled তারিখ ও Note দেখিয়ে নিশ্চিত করতে হবে। Bulk Print-এ Settled থাকলে তাঁদের ID তালিকাসহ সতর্কতা আসবে; Settled বাদ দিয়ে print করা যাবে, আবার reprint দরকার হলে তবুও চালিয়ে যাওয়া যাবে।</p>
+      <div class="instruction-actions"><button class="btn navy" type="button" data-goto="dashboard">Dashboard page-এ যান →</button></div>
+    </div>
+  </details>
   <div class="page-nav-row"><button class="btn" type="button" data-goto="upload">← Upload page-এ ফিরুন</button><span class="spacer"></span></div>
 </div>
 
+</div>
+
+
+<div class="guard-overlay hidden" id="guardOverlay" role="alertdialog" aria-modal="true" aria-labelledby="guardTitle">
+  <div class="guard-box">
+    <h3 id="guardTitle">⚠ Double Payment সতর্কতা</h3>
+    <div id="guardText"></div>
+    <div class="guard-actions">
+      <button class="btn" id="guardCancelBtn" type="button">বাতিল</button>
+      <button class="btn primary" id="guardConfirmBtn" type="button">তবুও চালিয়ে যান</button>
+    </div>
+  </div>
 </div>
 <script>
 'use strict';
@@ -3925,7 +4081,7 @@ function ensureOverride(emp){
 <script>
 'use strict';
 /* ============================== rendering ============================== */
-var PAGES=['upload','setup','id','detail','ledger','slip','certificate','list','register','access','instruction'];
+var PAGES=['dashboard','upload','setup','id','detail','ledger','slip','certificate','list','report','register','access','instruction'];
 function showPage(page){
   if(PAGES.indexOf(page)<0) page='upload';
   S.page=page;
@@ -3938,12 +4094,14 @@ function showPage(page){
     btn.setAttribute('aria-selected',active?'true':'false');
   });
   if(page==='instruction'){var more=$('sideMore'); if(more) more.open=true;}
+  if(page==='dashboard'&&typeof renderDashboard==='function') renderDashboard();
+  if(page==='report'&&typeof renderReport==='function') renderReport();
   window.scrollTo({top:0,left:0,behavior:'instant'});
 }
 function renderAll(){
   var has=S.sheets.length>0;
   ['setupCard','idCard','detailCard','ledgerCard','slipWrap','certWrap','listCard','investCard','mappingCard',
-   'uploadSummaryCard','auditCard','fundControlsCard','annualStatementCard'].forEach(function(id){
+   'uploadSummaryCard','auditCard','fundControlsCard','annualStatementCard','dashCard','reportCard'].forEach(function(id){
     $(id).classList.toggle('hidden',!has);
   });
   document.querySelectorAll('[data-page-empty]').forEach(function(el){
@@ -3952,13 +4110,19 @@ function renderAll(){
   $('quickDemoTag').classList.toggle('hidden',!(has&&S.isDemo));
   $('fileControls').classList.toggle('hidden',!has);
   $('demoTag').classList.toggle('hidden',!S.isDemo);
-  if(!has){$('slipSection').innerHTML='';$('certSection').innerHTML='';$('certPanelBox').innerHTML='';$('certNotice').innerHTML='';S._certPanelKey=null;return;}
+  if($('reportPrintArea')) $('reportPrintArea').classList.toggle('hidden',!has);
+  if(typeof syncUploadModeHint==='function') syncUploadModeHint();
+  if(!has){$('slipSection').innerHTML='';$('certSection').innerHTML='';$('certPanelBox').innerHTML='';$('certNotice').innerHTML='';S._certPanelKey=null;
+    if($('dashGrid')) $('dashGrid').innerHTML=''; if($('dashRecent')) $('dashRecent').innerHTML='';
+    if($('reportPrintArea')) $('reportPrintArea').innerHTML=''; return;}
   renderMapping();
   renderQuick();
   renderSummary();
   renderInvestRegister();
   renderEmployees();
   renderDetail();
+  if(typeof renderDashboard==='function') renderDashboard();
+  if(typeof renderReport==='function') renderReport();
 }
 /* ============================== quick settlement ============================== */
 function normalizeIdKey(v){
@@ -5281,9 +5445,11 @@ function syncBulkBar(list){
   });
   if(total<=50) hideBulkWarn();
 }
-var bulkPendingAction=null; /* 'print' | 'download' awaiting >50 confirm */
+var bulkPendingAction=null; /* 'print' | 'download' awaiting confirm */
+var bulkPendingOpts=null;
 function hideBulkWarn(){
-  bulkPendingAction=null;
+  bulkPendingAction=null; bulkPendingOpts=null;
+  var ex=$('bulkWarnExcludeBtn'); if(ex) ex.classList.add('hidden');
   var w=$('bulkWarn'); if(w) w.classList.add('hidden');
 }
 function bulkSlipItems(logoDataUrl){
@@ -5326,12 +5492,40 @@ function bulkSlipsStandaloneHTML(logoDataUrl){
   return doc.replace(/<section id="slipSection">[\s\S]*<\/section><\/body>/,
     sections+'</body>');
 }
-function runBulkAction(action){
+function bulkSettledSelected(){
+  return bulkSelectedEmployees().filter(function(e){
+    return settlementDoneOf(S.overrides[e.key]);});
+}
+function runBulkAction(action,opts){
+  opts=opts||{};
   var total=bulkSelectedEmployees().length;
   if(!total) return;
-  if(total>50&&bulkPendingAction!==action){
+  /* Double-payment guard first: Settled employees in the selection */
+  var settled=bulkSettledSelected();
+  if(settled.length&&!opts.settledOk){
+    bulkPendingAction=action; bulkPendingOpts=opts;
+    var ids=settled.slice(0,20).map(function(e){
+      var ov=S.overrides[e.key];
+      return '<strong>'+esc(e.id||e.name||'')+'</strong>'+
+        (settlementDoneDateOf(ov)?' ('+fmtDate(settlementDoneDateOf(ov))+')':'');
+    }).join(', ')+(settled.length>20?' … আরও '+(settled.length-20)+' জন':'');
+    $('bulkWarnText').innerHTML='⚠ <strong>Double Payment সতর্কতা:</strong> select করা '+total+
+      ' জনের মধ্যে <strong>'+settled.length+' জনের Settlement ইতিমধ্যে হয়েছে (Settled)</strong>: '+ids+
+      '। আবার slip '+(action==='print'?'print':'ডাউনলোড')+' করলে একই কর্মীকে দুইবার payment হওয়ার ঝুঁকি থাকে। '+
+      'শুধু reprint দরকার হলে তবুও চালিয়ে যান; নাহলে Settled বাদ দিন।';
+    $('bulkWarnConfirmBtn').textContent='তবুও সবগুলো '+(action==='print'?'Print':'ডাউনলোড')+' করুন ('+total+')';
+    var ex=$('bulkWarnExcludeBtn');
+    if(ex){ex.classList.remove('hidden');
+      ex.textContent='Settled '+settled.length+' জন বাদ দিয়ে '+(action==='print'?'Print':'ডাউনলোড')+
+        ' করুন ('+(total-settled.length)+')';
+      ex.disabled=(total-settled.length)===0;}
+    $('bulkWarn').classList.remove('hidden');
+    $('bulkWarn').scrollIntoView({block:'nearest'});
+    return;
+  }
+  if(total>50&&!opts.largeOk){
     /* in-page confirm (alert/confirm do not work in the host shell) */
-    bulkPendingAction=action;
+    bulkPendingAction=action; bulkPendingOpts=opts;
     $('bulkWarnText').innerHTML='<strong>'+total+' জন</strong> select করা হয়েছে — '+
       (action==='print'
         ?'print-এ <strong>'+total+' page</strong> আসবে (প্রতি slip ১টি A4 page)।'
@@ -5339,6 +5533,7 @@ function runBulkAction(action){
       ' চালিয়ে যাবেন?';
     $('bulkWarnConfirmBtn').textContent=
       action==='print'?'তবুও Print করুন ('+total+' page)':'তবুও ডাউনলোড করুন';
+    var ex2=$('bulkWarnExcludeBtn'); if(ex2) ex2.classList.add('hidden');
     $('bulkWarn').classList.remove('hidden');
     $('bulkWarn').scrollIntoView({block:'nearest'});
     return;
@@ -5860,11 +6055,19 @@ function renderDetail(){
      only when Settled); note updates the override + list badge on
      input without re-rendering this panel, so typing keeps focus */
   $('dSettledFlag').addEventListener('change',function(){
-    applySettlementStatusChange(emp,{done:!!this.checked});});
+    var box=this,want=!!this.checked;
+    guardSettledToggle(emp,want,function(){
+      applySettlementStatusChange(emp,{done:want});
+    },function(){box.checked=!want;});});
   $('dSettledDate').addEventListener('change',function(){
-    applySettlementStatusChange(emp,{date:this.value});});
+    var el=this,newVal=this.value,oldVal=fieldFocusValue(el);
+    guardSettledField(emp,'Settlement / Payment Date',oldVal,newVal,function(){
+      applySettlementStatusChange(emp,{date:newVal});
+    },function(){el.value=oldVal||'';});});
   $('dSettledDate').addEventListener('input',function(){
-    if(/^\d{4}-\d{2}-\d{2}$/.test(this.value))
+    /* live-apply only when no guard applies (first date entry) */
+    if(/^\d{4}-\d{2}-\d{2}$/.test(this.value)&&
+       !(settlementDoneOf(ov)&&fieldFocusValue(this)&&fieldFocusValue(this)!==this.value))
       applySettlementStatusChange(emp,{date:this.value});});
   $('dSettledNote').addEventListener('input',function(){
     ov.settlementDoneNote=this.value;
@@ -5872,8 +6075,14 @@ function renderDetail(){
       $('quickSettledNote').value=this.value;
     renderEmployees();});
   $('dSettledNote').addEventListener('change',function(){
-    ov.settlementDoneNote=this.value;
-    renderQuick();renderEmployees();updateDetailSummary();});
+    var el=this,newVal=this.value,oldVal=fieldFocusValue(el);
+    guardSettledField(emp,'Settlement Status Note',oldVal,newVal,function(){
+      ov.settlementDoneNote=newVal;
+      renderQuick();renderEmployees();updateDetailSummary();
+    },function(){
+      ov.settlementDoneNote=oldVal||''; el.value=oldVal||'';
+      renderQuick();renderEmployees();updateDetailSummary();
+    });});
   $('dReason').addEventListener('change',function(){
     setReason(ov,this.value);resetIncludeToRule();refreshDefaultPayable(emp);
     renderQuick();renderSummary();renderEmployees();updateDetailSummary();});
@@ -7074,8 +7283,8 @@ function bindFullSetup(){
   on('slipPayBank',function(){S.payBank=this.value;updateDetailSummary();});
   on('slipPayAccountTitle',function(){S.payAccountTitle=this.value;updateDetailSummary();});
   on('slipPayAccountNumber',function(){S.payAccountNumber=this.value;updateDetailSummary();});
-  on('slipChequeNo',function(){var e=slipEmp();if(e){ensureOverride(e).slipChequeNo=this.value;updateDetailSummary();}});
-  on('slipPaymentDate',function(){var e=slipEmp();if(e){ensureOverride(e).slipPaymentDate=this.value;updateDetailSummary();}});
+  bindGuardedPaymentField('slipChequeNo','slipChequeNo','Cheque No',slipEmp);
+  bindGuardedPaymentField('slipPaymentDate','slipPaymentDate','Payment Date',slipEmp);
   /* PF Close Date on the slip panel is auto/read-only; the Resign
      Date cell (shown only when ticked) is the editable one. */
   var resignEl=$('slipResignDate');
@@ -7219,6 +7428,630 @@ function renderFullRulesTests(){
         '</td><td data-label="বিস্তারিত">'+esc(t.detail)+'</td></tr>';
     }).join('')+'</tbody></table></div>';
 }
+/* ================= Dashboard / Report / Append / Backup / Guard =================
+   Added 29 Dec 2026 (items 1,2,3,4,7): double-payment guard, monthly
+   data append, backup & restore, dashboard, monthly settlement report.
+   No calculation rule changes: every amount comes from the existing
+   calcDetail()/defaultPayable machinery. */
+
+/* ---------- 1. Double-payment guard ---------- */
+var _guardConfirm=null,_guardCancel=null;
+function showGuard(html,confirmLabel,onConfirm,onCancel){
+  $('guardText').innerHTML=html;
+  $('guardConfirmBtn').textContent=confirmLabel||'তবুও চালিয়ে যান';
+  _guardConfirm=onConfirm||null; _guardCancel=onCancel||null;
+  $('guardOverlay').classList.remove('hidden');
+  $('guardCancelBtn').focus();
+}
+function hideGuard(){
+  $('guardOverlay').classList.add('hidden');
+  _guardConfirm=null; _guardCancel=null;
+}
+$('guardConfirmBtn').addEventListener('click',function(){
+  var fn=_guardConfirm; hideGuard(); if(fn) fn();
+});
+$('guardCancelBtn').addEventListener('click',function(){
+  var fn=_guardCancel; hideGuard(); if(fn) fn();
+});
+document.addEventListener('keydown',function(ev){
+  if(ev.key==='Escape'&&!$('guardOverlay').classList.contains('hidden')){
+    var fn=_guardCancel; hideGuard(); if(fn) fn();
+  }
+});
+function settledInfoHTML(emp){
+  var ov=S.overrides[emp.key]||{};
+  var bits=[];
+  if(settlementDoneDateOf(ov)) bits.push('Settlement তারিখ: <strong>'+fmtDate(settlementDoneDateOf(ov))+'</strong>');
+  if(ov.settlementDoneNote) bits.push('Note: <strong>'+esc(ov.settlementDoneNote)+'</strong>');
+  if(ov.slipChequeNo) bits.push('Cheque No: <strong>'+esc(ov.slipChequeNo)+'</strong>');
+  if(ov.slipPaymentDate) bits.push('Payment Date: <strong>'+fmtDate(ov.slipPaymentDate)+'</strong>');
+  return '<p><strong>'+esc(emp.id||'')+' · '+esc(emp.name||'')+'</strong>-এর Settlement ইতিমধ্যে '+
+    '<strong>হয়েছে (Settled)</strong> বলে mark করা আছে।</p>'+
+    (bits.length?'<p>'+bits.join(' · ')+'</p>':'')+
+    '<p>একই কর্মীকে দুইবার payment হয়ে যাওয়ার ঝুঁকি এড়াতে নিশ্চিত করুন — '+
+    'শুধু reprint/সংশোধন দরকার হলেই চালিয়ে যান।</p>';
+}
+/* warn before reprinting/downloading a Settled employee's slip */
+function guardSettledPrint(emp,actionLabel,proceed){
+  if(!settlementDoneOf(S.overrides[emp.key])){proceed();return;}
+  showGuard(settledInfoHTML(emp)+'<p>তবুও <strong>'+esc(actionLabel)+'</strong> করবেন?</p>',
+    'হ্যাঁ, তবুও '+actionLabel,proceed,null);
+}
+/* warn before un-marking Settled, or re-marking after a previous settlement */
+function guardSettledToggle(emp,wantDone,proceed,revert){
+  var ov=S.overrides[emp.key]||{};
+  var wasDone=settlementDoneOf(ov);
+  if(wantDone&&!wasDone&&(ov.settlementDoneDate||ov.settlementDoneNote)){
+    showGuard('<p><strong>'+esc(emp.id||'')+' · '+esc(emp.name||'')+'</strong>-এর আগের Settlement-এর তথ্য রয়ে গেছে'+
+      (ov.settlementDoneDate?' — তারিখ: <strong>'+fmtDate(ov.settlementDoneDate)+'</strong>':'')+
+      (ov.settlementDoneNote?' · Note: <strong>'+esc(ov.settlementDoneNote)+'</strong>':'')+
+      '। আবার <strong>Settled</strong> mark করলে double payment-এর ঝুঁকি থাকে।</p><p>নিশ্চিত হয়ে চালিয়ে যান।</p>',
+      'হ্যাঁ, আবার Settled mark করুন',proceed,revert);
+    return;
+  }
+  if(!wantDone&&wasDone){
+    showGuard(settledInfoHTML(emp)+
+      '<p><strong>Settled</strong> tick তুলে <strong>Pending</strong> করলে এই কর্মী আবার payment-এর তালিকায় আসবেন। নিশ্চিত?</p>',
+      'হ্যাঁ, Pending করুন',proceed,revert);
+    return;
+  }
+  proceed();
+}
+/* warn before changing an existing payment/status field of a Settled employee */
+function guardSettledField(emp,label,oldVal,newVal,proceed,revert){
+  var ov=S.overrides[emp.key]||{};
+  if(settlementDoneOf(ov)&&oldVal&&String(oldVal)!==String(newVal||'')){
+    showGuard(settledInfoHTML(emp)+
+      '<p><strong>'+esc(label)+'</strong> বদলাচ্ছেন: <strong>'+esc(oldVal)+'</strong> → <strong>'+
+      esc(newVal||'(খালি)')+'</strong>। নিশ্চিত?</p>',
+      'হ্যাঁ, বদলে দিন',proceed,revert);
+    return;
+  }
+  proceed();
+}
+/* remember a field's value on focus so change handlers know the old value */
+var _fieldFocusVals={};
+document.addEventListener('focusin',function(ev){
+  var el=ev.target;
+  if(el&&el.id&&/^(quickSettledDate|quickSettledNote|dSettledDate|dSettledNote|slipChequeNo|slipPaymentDate)$/.test(el.id))
+    _fieldFocusVals[el.id]=el.value;
+});
+function fieldFocusValue(el){return el?_fieldFocusVals[el.id]:undefined;}
+function bindGuardedPaymentField(id,field,label,empFn){
+  var el=$(id); if(!el) return;
+  el.addEventListener('input',function(){
+    var e=empFn(); if(!e) return;
+    var ov=ensureOverride(e);
+    /* live-update the slip, but a Settled employee's existing value is
+       only committed after the change-event guard confirms */
+    if(settlementDoneOf(ov)&&fieldFocusValue(el)&&fieldFocusValue(el)!==this.value) return;
+    ov[field]=this.value; updateDetailSummary();
+  });
+  el.addEventListener('change',function(){
+    var e=empFn(); if(!e) return;
+    var newVal=this.value,oldVal=fieldFocusValue(el);
+    guardSettledField(e,label,oldVal,newVal,function(){
+      ensureOverride(e)[field]=newVal; updateDetailSummary();
+    },function(){
+      ensureOverride(e)[field]=oldVal||''; el.value=oldVal||'';
+      updateDetailSummary();
+    });
+  });
+}
+
+/* ---------- shared payable / report row ---------- */
+function payableOf(emp){
+  var ov=S.overrides[emp.key];
+  if(ov) return calcDetail(emp,ov).payable;
+  return emp.defaultPayable||0;
+}
+function reportRowData(emp){
+  var ov=S.overrides[emp.key]||null;
+  var eff=effectiveSettlementDate(emp);
+  var pfStopped=!!emp.defaultIsBalance;
+  var d=pfStopped?{employer:true,interest:true,profit:true,trustee:false,equal:true}
+    :tierDefaults(emp.defaultTier,emp.defaultEmployerEntitled);
+  if(ov&&ov.include&&!pfStopped) d=ov.include;
+  var parts=interestPartsFor(emp,ov,eff);
+  if(pfStopped) parts.estimateIncluded=false;
+  var interest=round2((d.interest?parts.bankInterest+emp.interestTotal+(ov?ov.profitAdj||0:0):0)+
+    (d.trustee?parts.trustee:0)+(parts.estimateIncluded?parts.estimate:0));
+  var net=payableOf(emp);
+  var pf=round2(emp.ownTotal+(emp.openingOwn||0));
+  var cpf=d.employer?round2(emp.employerTotal+(emp.openingEmployer||0)):0;
+  var profit=d.profit?parts.investmentProfit:0;
+  var equal=d.equal?(emp.equalShareTotal||0):0;
+  var deduction=round2(pf+cpf+interest+profit+equal-net);
+  return {emp:emp,ov:ov,pf:pf,cpf:cpf,interest:interest,profit:profit,equal:equal,
+    deduction:deduction,net:net,settled:settlementDoneOf(ov),
+    settledDate:settlementDoneDateOf(ov),note:ov?(ov.settlementDoneNote||''):'',
+    cheque:ov?(ov.slipChequeNo||''):''};
+}
+
+/* ---------- 4. Dashboard ---------- */
+function dashCardHTML(action,label,value,sub,cls){
+  return '<button type="button" class="dash-card '+(cls||'')+'" data-dash="'+action+'">'+
+    '<span class="k-label">'+esc(label)+'</span>'+
+    '<span class="k-value num" style="display:block">'+esc(value)+'</span>'+
+    '<span class="k-sub" style="display:block">'+esc(sub)+'</span></button>';
+}
+function renderDashboard(){
+  var grid=$('dashGrid'); if(!grid) return;
+  if(!S.employees.length){grid.innerHTML='';if($('dashRecent'))$('dashRecent').innerHTML='';return;}
+  var settled=[],pending=[];
+  S.employees.forEach(function(e){
+    (settlementDoneOf(S.overrides[e.key])?settled:pending).push(e);});
+  var settledAmt=settled.reduce(function(a,e){return a+payableOf(e);},0);
+  var pendingAmt=pending.reduce(function(a,e){return a+payableOf(e);},0);
+  var thisMonth=todayISO().slice(0,7);
+  var paidMonth=settled.filter(function(e){
+    return settlementDoneDateOf(S.overrides[e.key]).slice(0,7)===thisMonth;});
+  var paidMonthAmt=paidMonth.reduce(function(a,e){return a+payableOf(e);},0);
+  var pfTotal=sumEmployees(function(e){return e.ownTotal+(e.openingOwn||0);});
+  var cpfTotal=sumEmployees(function(e){return e.employerTotal+(e.openingEmployer||0);});
+  var profitPool=round2(S.netIncomeYears.reduce(function(a,y){return a+(+y.invProfit||0);},0)+
+    S.investmentEvents.reduce(function(a,ev){return a+(+ev.profitAmount||0);},0));
+  var profitAllocated=sumEmployees(function(e){return e.investmentProfitTotal||0;});
+  var bankPool=round2(S.netIncomeYears.reduce(function(a,y){return a+(+y.bankInterest||0);},0));
+  var lastMonth=S.fileLatestMonth?S.fileLatestMonth.label:'—';
+  grid.innerHTML=
+    dashCardHTML('all','মোট কর্মী',S.employees.length+' জন',
+      (S.isDemo?'ডেমো data — ':'')+(S.sourceName||''),'')+
+    dashCardHTML('settled','✓ Settlement হয়েছে (Settled)',settled.length+' জন',
+      'মোট payment: '+fmtTaka(settledAmt),'settled')+
+    dashCardHTML('pending','Settlement হয়নি (Pending)',pending.length+' জন',
+      'Payable বাকি: '+fmtTaka(pendingAmt),'pending')+
+    dashCardHTML('paidMonth','এই মাসে payment ('+monthKeyLabel(thisMonth)+')',paidMonth.length+' জন',
+      'মোট: '+fmtTaka(paidMonthAmt),'settled')+
+    dashCardHTML('all','মোট Payable (সবাই)',fmtTaka(settledAmt+pendingAmt),
+      'Settled '+fmtTaka(settledAmt)+' + Pending '+fmtTaka(pendingAmt),'')+
+    dashCardHTML('all','PF মোট (নিজের) / CPF মোট (Employer)',fmtTaka(pfTotal),
+      'CPF: '+fmtTaka(cpfTotal)+' · PF+CPF: '+fmtTaka(pfTotal+cpfTotal),'')+
+    dashCardHTML('register','Investment Profit pool',fmtTaka(profitPool),
+      'বণ্টিত: '+fmtTaka(profitAllocated)+' · Bank Interest pool: '+fmtTaka(bankPool),'')+
+    dashCardHTML('latest','সর্বশেষ PF মাস',lastMonth,
+      'এই মাস পর্যন্ত PF আছে এমন কর্মীদের তালিকা দেখুন','');
+  var recent=settled.slice().sort(function(a,b){
+    return settlementDoneDateOf(S.overrides[b.key]).localeCompare(
+           settlementDoneDateOf(S.overrides[a.key]));}).slice(0,8);
+  $('dashRecent').innerHTML=recent.length?recent.map(function(e){
+    var ov=S.overrides[e.key];
+    return '<button type="button" class="recent-item" data-dash-emp="'+esc(e.key)+'">'+
+      '<strong>'+esc(e.id||'')+'</strong><span>'+esc(e.name||'')+'</span>'+
+      '<span class="muted small">'+(settlementDoneDateOf(ov)?fmtDate(settlementDoneDateOf(ov)):'তারিখ নেই')+
+      (ov&&ov.settlementDoneNote?' · '+esc(ov.settlementDoneNote):'')+'</span>'+
+      '<span class="r-amt num">'+fmtTaka(payableOf(e))+'</span></button>';
+  }).join(''):'<div class="empty">এখনো কারো Settlement mark করা হয়নি — ID Settlement page-এ “Settlement হয়েছে” tick দিলে এখানে আসবে।</div>';
+}
+document.addEventListener('click',function(ev){
+  var empBtn=ev.target.closest?ev.target.closest('[data-dash-emp]'):null;
+  if(empBtn){
+    var emp=S.employees.filter(function(e){return e.key===empBtn.getAttribute('data-dash-emp');})[0];
+    if(emp){selectEmployee(emp,false);showPage('id');}
+    return;
+  }
+  var card=ev.target.closest?ev.target.closest('[data-dash]'):null;
+  if(!card) return;
+  var act=card.getAttribute('data-dash');
+  if(act==='register'){showPage('register');return;}
+  if(act==='paidMonth'){
+    showPage('report');
+    var sel=$('reportMonth');
+    if(sel){sel.value=todayISO().slice(0,7);renderReport();}
+    return;
+  }
+  resetListFilters();
+  if(act==='settled'||act==='pending'){
+    S.listFilters.status=act;
+    if($('statusFilter')) $('statusFilter').value=act;
+  }
+  if(act==='latest'){
+    S.lastFilter='latest';
+    if($('lastFilter')) $('lastFilter').value='latest';
+  }
+  renderEmployees();
+  showPage('list');
+});
+if($('dashBackupBtn')) $('dashBackupBtn').addEventListener('click',function(){
+  if(!S.sheets.length||S.isDemo) showPage('upload');
+  downloadBackup(false);
+});
+
+/* ---------- 7. Monthly settlement report ---------- */
+function reportMonths(){
+  var seen={};
+  S.employees.forEach(function(e){
+    var d=settlementDoneDateOf(S.overrides[e.key]);
+    if(d) seen[d.slice(0,7)]=1;
+  });
+  return Object.keys(seen).sort().reverse();
+}
+function reportSelection(){
+  var sel=$('reportMonth');
+  var v=sel?sel.value:'all';
+  var rows=S.employees.map(reportRowData);
+  if(v==='pending') rows=rows.filter(function(r){return !r.settled;});
+  else if(v==='all') rows=rows.filter(function(r){return r.settled;});
+  else rows=rows.filter(function(r){return r.settled&&r.settledDate.slice(0,7)===v;});
+  rows.sort(function(a,b){
+    return (a.settledDate||'9999').localeCompare(b.settledDate||'9999')||
+      String(a.emp.id||a.emp.name).localeCompare(String(b.emp.id||b.emp.name),undefined,{numeric:true});
+  });
+  return {value:v,rows:rows};
+}
+function reportTitle(v){
+  if(v==='pending') return 'Settlement Report — Pending (হয়নি) তালিকা';
+  if(v==='all') return 'Settlement Report — সব মাস (Settled সবাই)';
+  return 'Settlement Report — '+monthKeyLabel(v);
+}
+function renderReport(){
+  var area=$('reportPrintArea'),sel=$('reportMonth');
+  if(!area||!sel) return;
+  if(!S.employees.length){area.innerHTML='';return;}
+  var months=reportMonths(),cur=sel.value||'all';
+  var opts='<option value="all">সব মাস — Settled সবাই</option>'+
+    months.map(function(m){
+      var n=S.employees.filter(function(e){
+        return settlementDoneDateOf(S.overrides[e.key]).slice(0,7)===m;}).length;
+      return '<option value="'+m+'">'+monthKeyLabel(m)+' ('+n+' জন)</option>';
+    }).join('')+
+    '<option value="pending">Pending — settlement হয়নি</option>';
+  if(sel.innerHTML!==opts) sel.innerHTML=opts;
+  sel.value=(cur==='all'||cur==='pending'||months.indexOf(cur)>=0)?cur:'all';
+  var seln=reportSelection(),rows=seln.rows;
+  var tot={pf:0,cpf:0,interest:0,profit:0,equal:0,deduction:0,net:0};
+  rows.forEach(function(r){
+    ['pf','cpf','interest','profit','equal','deduction','net'].forEach(function(k){tot[k]+=r[k];});
+  });
+  var body=rows.map(function(r,i){
+    return '<tr><td class="num">'+(i+1)+'</td>'+
+      '<td><strong>'+esc(r.emp.id||'')+'</strong><br>'+esc(r.emp.name||'')+'</td>'+
+      '<td class="hide-phone">'+esc(r.emp.dept||'')+(r.emp.section?'<br>'+esc(r.emp.section):'')+'</td>'+
+      '<td>'+(r.settled?(r.settledDate?fmtDate(r.settledDate):'তারিখ নেই'):'Pending')+
+        (r.cheque?'<br><span class="muted small">Cheque: '+esc(r.cheque)+'</span>':'')+'</td>'+
+      '<td class="r num">'+fmtTaka(r.pf)+'</td>'+
+      '<td class="r num">'+fmtTaka(r.cpf)+'</td>'+
+      '<td class="r num">'+fmtTaka(r.interest+r.profit+r.equal)+'</td>'+
+      '<td class="r num">'+fmtTaka(r.deduction)+'</td>'+
+      '<td class="r num"><strong>'+fmtTaka(r.net)+'</strong></td>'+
+      '<td class="hide-phone">'+esc(r.note||'')+'</td></tr>';
+  }).join('');
+  area.innerHTML=
+    '<h2 style="font-size:1.15rem">'+esc(reportTitle(seln.value))+'</h2>'+
+    '<p class="small muted" style="margin:4px 0 0">OMC Footwear Limited · Employees Contributory Provident Fund'+
+    (S.sourceName?' · Source: '+esc(S.sourceName):'')+' · Report তারিখ: '+fmtDate(todayISO())+'</p>'+
+    '<div class="report-summary">'+
+      '<div class="kpi"><div class="k-label">কর্মী</div><div class="k-value num">'+rows.length+' জন</div></div>'+
+      '<div class="kpi"><div class="k-label">PF (নিজের) মোট</div><div class="k-value num">'+fmtTaka(tot.pf)+'</div></div>'+
+      '<div class="kpi"><div class="k-label">CPF (Employer) মোট</div><div class="k-value num">'+fmtTaka(tot.cpf)+'</div></div>'+
+      '<div class="kpi"><div class="k-label">Interest + Profit + সমান ভাগ</div><div class="k-value num">'+
+        fmtTaka(tot.interest+tot.profit+tot.equal)+'</div></div>'+
+      '<div class="kpi"><div class="k-label">Net Payable মোট</div><div class="k-value num">'+fmtTaka(tot.net)+'</div></div>'+
+    '</div>'+
+    (rows.length?
+      '<div class="report-table-wrap"><table class="report-table"><thead><tr>'+
+      '<th>#</th><th>ID / নাম</th><th class="hide-phone">Department / Section</th><th>Settlement তারিখ</th>'+
+      '<th class="r">PF (নিজের)</th><th class="r">CPF</th><th class="r">Interest+Profit</th>'+
+      '<th class="r">কর্তন (Tax/Advance/round)</th><th class="r">Net Payable</th><th class="hide-phone">Note</th>'+
+      '</tr></thead><tbody>'+body+
+      '<tr class="tot"><td colspan="4">মোট ('+rows.length+' জন)</td>'+
+      '<td class="r num">'+fmtTaka(tot.pf)+'</td><td class="r num">'+fmtTaka(tot.cpf)+'</td>'+
+      '<td class="r num">'+fmtTaka(tot.interest+tot.profit+tot.equal)+'</td>'+
+      '<td class="r num">'+fmtTaka(tot.deduction)+'</td>'+
+      '<td class="r num">'+fmtTaka(tot.net)+'</td><td class="hide-phone"></td></tr>'+
+      '</tbody></table></div>'
+      :'<div class="empty">এই মাসে/তালিকায় কোনো কর্মী নেই।</div>');
+}
+if($('reportMonth')) $('reportMonth').addEventListener('change',renderReport);
+if($('reportPrintBtn')) $('reportPrintBtn').addEventListener('click',function(){
+  renderReport(); printDocument('report');
+});
+if($('reportCsvBtn')) $('reportCsvBtn').addEventListener('click',function(){
+  var seln=reportSelection(),rows=seln.rows;
+  var out=[[reportTitle(seln.value)],['Source File',S.sourceName||''],['Export Date',todayISO()],[],
+    ['Employee ID','Name','Department','Section','Designation','Settlement Status',
+     'Settlement / Payment Date','Cheque No','PF Own Contribution','CPF Employer Contribution (included)',
+     'Bank Interest + Adjustment','Investment Profit','Equal Distribution Share',
+     'Deduction (Tax/Advance/Rounding)','Net Payable (Rounded Taka)','Settlement Note']];
+  var tot={pf:0,cpf:0,interest:0,profit:0,equal:0,deduction:0,net:0};
+  rows.forEach(function(r){
+    ['pf','cpf','interest','profit','equal','deduction','net'].forEach(function(k){tot[k]+=r[k];});
+    out.push([r.emp.id,r.emp.name,r.emp.dept,r.emp.section,r.emp.designation,
+      r.settled?'Settled':'Pending',r.settledDate,r.cheque,
+      fmtPlain(r.pf),fmtPlain(r.cpf),fmtPlain(r.interest),fmtPlain(r.profit),
+      fmtPlain(r.equal),fmtPlain(r.deduction),String(r.net),r.note]);
+  });
+  out.push(['TOTAL ('+rows.length+' employees)','','','','','','','',
+    fmtPlain(tot.pf),fmtPlain(tot.cpf),fmtPlain(tot.interest),fmtPlain(tot.profit),
+    fmtPlain(tot.equal),fmtPlain(tot.deduction),String(tot.net),'']);
+  var name=seln.value==='all'?'PF-Settlement-Report-All-Months.csv'
+    :seln.value==='pending'?'PF-Settlement-Report-Pending.csv'
+    :'PF-Settlement-Report-'+seln.value+'.csv';
+  downloadFile(name,toCSV(out),'text/csv;charset=utf-8');
+});
+
+/* ---------- 2. Monthly data append ---------- */
+function uploadModeIsAppend(){
+  var r=$('uploadModeAppend');
+  return !!(r&&r.checked);
+}
+function syncUploadModeHint(){
+  var hint=$('uploadModeHint'),dup=$('dupPolicy');
+  if(!hint) return;
+  var append=uploadModeIsAppend();
+  if(dup) dup.disabled=!append;
+  if(append&&S.employees.length&&!S.isDemo)
+    hint.textContent='Append চালু: বর্তমান '+S.employees.length+' জনের data থাকবে — নতুন file থেকে শুধু নতুন ID+মাস যোগ হবে; '+
+      'duplicate ID+মাস '+(dup&&dup.value==='replace'?'নতুন row দিয়ে বদলাবে':'skip হবে')+
+      '। Settlement Status, Resign ও Payment তথ্য অপরিবর্তিত থাকবে।';
+  else if(append)
+    hint.textContent='Append বেছে নিয়েছেন, কিন্তু এখনো কোনো আসল data নেই — প্রথম file-টি Replace হিসেবেই লোড হবে; পরের মাস থেকে Append কাজ করবে।';
+  else
+    hint.textContent='Replace চালু: নতুন file আপলোড করলে আগের data বদলে যাবে। নতুন মাস যোগ করতে Append বেছে নিন।';
+}
+['uploadModeReplace','uploadModeAppend','dupPolicy'].forEach(function(id){
+  if($(id)) $(id).addEventListener('change',syncUploadModeHint);
+});
+function blankStats(){
+  return {dataRows:0,blankRows:0,summaryRows:0,grandTotalRows:0,skippedNoIdentity:0,zeroRows:0,
+    unknownMonth:0,negativeRows:0,derivedFromBasic:0,fileTotal:0,allocatedTotal:0,
+    columnSums:{own:0,employer:0,single:0,sourceTotal:0},
+    grandTotals:{own:0,employer:0,single:0,sourceTotal:0}};
+}
+function parseSheetsToEmployees(sheets){
+  var monthNamed=sheets.filter(function(sh){return parseMonthValue(sh.name);}).length;
+  var useAll=sheets.length>1&&monthNamed>=Math.ceil(sheets.length/2);
+  var best=0;
+  sheets.forEach(function(sh,i){if(sh.rows.length>sheets[best].rows.length)best=i;});
+  var list=useAll?sheets:[sheets[best]];
+  var empMap={},stats=blankStats();
+  var savedLayout=S.effectiveLayout,savedSingle=S.singleMeaning;
+  list.forEach(function(sheet){
+    var hIdx=detectHeaderRow(sheet.rows);
+    var headers=sheet.rows[hIdx]||[];
+    /* identical headers to the current file -> reuse the user's mapping */
+    var sameHeaders=S.headers.length===headers.length&&headers.every(function(h,i){
+      return normHeader(h)===normHeader(S.headers[i]);});
+    var mapping=sameHeaders?S.mapping:autoMap(headers);
+    var monthCols=detectMonthCols(headers,mapping);
+    S.effectiveLayout=(monthCols.length>=2&&(mapping.month<0||monthCols.length>=3))?'wide':'long';
+    S.singleMeaning=savedSingle;
+    if(!sameHeaders&&mapping.singlePF>=0&&/total/.test(normHeader(headers[mapping.singlePF])))
+      S.singleMeaning='total';
+    processSheet(sheet.rows,hIdx,mapping,sheet.name,empMap,stats);
+  });
+  S.effectiveLayout=savedLayout; S.singleMeaning=savedSingle;
+  return {empMap:empMap,stats:stats};
+}
+function synthesizedMergedSheet(employees){
+  var headers=['Employee ID','Employee Name','Employee Type','Department','Section','Designation',
+    'Joining Date','PF Membership Date','Leaving Date','Month','Employee PF','Employer PF',
+    'Bank Interest','Investment Profit','Basic Salary','Gross Salary','Total'];
+  var rows=[headers];
+  employees.forEach(function(emp){
+    var meta=[emp.id||'',emp.name||'',emp.empType||'',emp.dept||'',emp.section||'',
+      emp.designation||'',emp.joining||'',emp.membershipFile||'',emp.leaving||''];
+    if(!emp.entries.length){
+      rows.push(meta.concat(['','','','','','','','']));
+      return;
+    }
+    emp.entries.forEach(function(e){
+      rows.push(meta.concat([
+        e.month?e.month.key:'',e.own||0,e.employer||0,e.interest||0,e.profit||0,
+        e.basic==null?'':e.basic,emp.gross==null?'':emp.gross,
+        e.sourceTotal==null?'':e.sourceTotal]));
+    });
+  });
+  return {name:'Merged PF Data (Append)',rows:rows};
+}
+function appendSheets(sheets,sourceName){
+  var dupPolicy=($('dupPolicy')&&$('dupPolicy').value==='replace')?'replace':'skip';
+  var parsed=parseSheetsToEmployees(sheets);
+  var newEmps=Object.keys(parsed.empMap).map(function(k){return parsed.empMap[k];});
+  if(!newEmps.length){
+    $('fileStatus').innerHTML='<span class="err">Append হয়নি: নতুন file-এ কোনো কর্মীর row পাওয়া যায়নি — আগের data অপরিবর্তিত আছে।</span>';
+    return;
+  }
+  var byKey={},byNorm={};
+  S.employees.forEach(function(e){
+    byKey[e.key]=e;
+    byNorm[normalizeIdKey(e.id||e.name)]=e;
+  });
+  var added=0,duplicates=0,replaced=0,newEmployees=0,updatedEmployees=0,changed=false;
+  var addedMonths={},dupExamples=[];
+  newEmps.forEach(function(ne){
+    var emp=byKey[ne.key]||byNorm[normalizeIdKey(ne.id||ne.name)];
+    if(!emp){
+      emp=ne; newEmployees++; changed=true;
+      S.employees.push(emp); byKey[emp.key]=emp;
+      added+=emp.entries.length;
+      emp.entries.forEach(function(e){if(e.month)addedMonths[e.month.key]=1;});
+      return;
+    }
+    var touched=false;
+    ['empType','dept','section','designation'].forEach(function(f){
+      if(ne[f]&&!emp[f]){emp[f]=ne[f];touched=true;}
+    });
+    if(ne.joining&&(!emp.joining||ne.joining<emp.joining)){emp.joining=ne.joining;touched=true;}
+    if(ne.membershipFile&&(!emp.membershipFile||ne.membershipFile<emp.membershipFile)){
+      emp.membershipFile=ne.membershipFile;touched=true;}
+    if(ne.leaving&&(!emp.leaving||ne.leaving>emp.leaving)){emp.leaving=ne.leaving;touched=true;}
+    if(ne.basic!=null&&ne.basic!==emp.basic){emp.basic=ne.basic;touched=true;}
+    if(ne.gross!=null&&ne.gross!==emp.gross){emp.gross=ne.gross;touched=true;}
+    ne.entries.forEach(function(e){
+      var dupIdx=[];
+      emp.entries.forEach(function(x,i){
+        if(e.month&&x.month&&x.month.key===e.month.key) dupIdx.push(i);
+        else if(!e.month&&e.adjustment&&x.adjustment) dupIdx.push(i);
+      });
+      if(dupIdx.length){
+        duplicates++;
+        if(dupExamples.length<10)
+          dupExamples.push((emp.id||emp.name)+' · '+(e.month?e.month.label:'adjustment'));
+        if(dupPolicy==='replace'){
+          dupIdx.reverse().forEach(function(i){emp.entries.splice(i,1);});
+          emp.entries.push(e); replaced++; touched=true;
+        }
+        return;
+      }
+      emp.entries.push(e); added++; touched=true;
+      if(e.month) addedMonths[e.month.key]=1;
+    });
+    if(touched){updatedEmployees++;changed=true;}
+  });
+  var monthsAdded=Object.keys(addedMonths).sort();
+  if(!changed){
+    $('appendResult').classList.remove('hidden');
+    $('appendResult').innerHTML='<strong>Append: কোনো নতুন data যোগ হয়নি।</strong> '+
+      'নতুন file-এর '+duplicates+'টি row-ই আগের data-তে ছিল (duplicate ID+মাস, Skip নীতি) — আগের data অপরিবর্তিত।'+
+      (dupExamples.length?'<br><span class="small">উদাহরণ: '+esc(dupExamples.join(', '))+'</span>':'');
+    $('fileStatus').innerHTML='<strong>'+esc(sourceName)+'</strong> — Append যাচাই হয়েছে, নতুন row নেই।';
+    showPage('upload');
+    return;
+  }
+  /* Persist the merged data as the new source sheet, so Cloud sync,
+     backup and any re-processing keep the appended months. Overrides
+     (Status/Resign/Payment/Setup) are keyed by employee and untouched. */
+  var oldSource=S.sourceName;
+  S.sheets=[synthesizedMergedSheet(S.employees)];
+  S.sourceName=(oldSource?oldSource+' + ':'')+sourceName;
+  S.sheetSel='0'; S.headerManual=true; S.headerRow=0; S.layout='long';
+  if($('layoutSelect')) $('layoutSelect').value='long';
+  var sel=$('sheetSelect');
+  if(sel) sel.innerHTML='<option value="0">Merged PF Data (Append) ('+
+    (S.sheets[0].rows.length-1)+' row)</option>';
+  processData(false);
+  var pfAfter=sumEmployees(function(e){return e.ownTotal;});
+  var cpfAfter=sumEmployees(function(e){return e.employerTotal;});
+  $('appendResult').classList.remove('hidden');
+  $('appendResult').innerHTML='<strong>✓ Append সম্পন্ন — '+esc(sourceName)+'</strong>'+
+    '<table>'+
+    '<tr><td>নতুন যোগ হওয়া row (ID+মাস)</td><td class="num">'+added+'টি</td></tr>'+
+    '<tr><td>নতুন মাস</td><td class="num">'+(monthsAdded.length?monthsAdded.map(monthKeyLabel).join(', '):'—')+'</td></tr>'+
+    '<tr><td>নতুন কর্মী যোগ</td><td class="num">'+newEmployees+' জন</td></tr>'+
+    '<tr><td>আগের কর্মী update</td><td class="num">'+updatedEmployees+' জন</td></tr>'+
+    '<tr><td>Duplicate ID+মাস ('+(dupPolicy==='replace'?'Replace করা':'Skip করা')+')</td><td class="num">'+
+      duplicates+'টি'+(dupPolicy==='replace'?' ('+replaced+'টি বদলানো)':'')+'</td></tr>'+
+    '<tr><td>এখন মোট কর্মী</td><td class="num">'+S.employees.length+' জন</td></tr>'+
+    '<tr><td>Append-এর পর PF মোট / CPF মোট (reconciliation)</td><td class="num">'+
+      fmt(pfAfter)+' / '+fmt(cpfAfter)+'</td></tr>'+
+    '</table>'+
+    (dupExamples.length?'<div class="small" style="margin-top:6px">Duplicate উদাহরণ: '+
+      esc(dupExamples.join(', '))+(duplicates>dupExamples.length?' …':'')+'</div>':'')+
+    '<div class="small" style="margin-top:6px">Settlement Status, Resign ও Payment তথ্য আগের মতোই আছে। '+
+    'নিচে Upload Summary ও Reconciliation দেখুন।</div>';
+  $('fileStatus').innerHTML='<strong>'+esc(sourceName)+'</strong> Append হয়েছে — '+
+    added+'টি নতুন row, '+newEmployees+' জন নতুন কর্মী, '+duplicates+'টি duplicate '+
+    (dupPolicy==='replace'?'replace':'skip')+'।';
+  if(typeof scheduleSave==='function')
+    scheduleSave('Monthly data append: '+sourceName+' (+'+added+' row, +'+newEmployees+' কর্মী)');
+  showPage('upload');
+}
+
+/* ---------- 3. Backup & restore ---------- */
+function backupPayload(){
+  if(typeof snapshotState!=='function') return null;
+  return {app:'PF Settlement Software',kind:'pf-settlement-backup',version:1,
+    exportedAt:new Date().toISOString(),sourceName:S.sourceName||'',
+    employeeCount:S.employees.length,state:snapshotState()};
+}
+function downloadBackup(isSafety){
+  var msg=$('backupMsg');
+  if(!S.sheets.length||S.isDemo){
+    if(msg) msg.innerHTML='<span class="err">Backup নেওয়ার মতো আসল data নেই — আগে Excel আপলোড করুন (ডেমো data backup হয় না)।</span>';
+    return false;
+  }
+  var payload=backupPayload();
+  if(!payload){if(msg)msg.innerHTML='<span class="err">Backup তৈরি করা যায়নি।</span>';return false;}
+  var d=new Date();
+  var stamp=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+
+    String(d.getDate()).padStart(2,'0')+'-'+String(d.getHours()).padStart(2,'0')+
+    String(d.getMinutes()).padStart(2,'0');
+  downloadFile('PF-Settlement-Backup-'+(isSafety?'Safety-':'')+stamp+'.json',
+    JSON.stringify(payload,null,2),'application/json;charset=utf-8');
+  if(msg) msg.innerHTML='✓ Backup ডাউনলোড হয়েছে ('+S.employees.length+' জন কর্মী, '+
+    esc(S.sourceName||'')+') — file-টি নিরাপদ জায়গায় রাখুন।';
+  return true;
+}
+if($('backupDownloadBtn')) $('backupDownloadBtn').addEventListener('click',function(){downloadBackup(false);});
+var _restorePending=null;
+function restorePreviewHTML(payload){
+  var st=payload.state||{};
+  var overrides=st.overrides||{};
+  var settled=Object.keys(overrides).filter(function(k){
+    return overrides[k]&&overrides[k].settlementDone;}).length;
+  var rows=(st.sheets||[]).reduce(function(a,sh){return a+((sh.rows||[]).length);},0);
+  var when=payload.exportedAt?new Date(payload.exportedAt):null;
+  return '<strong>Restore preview — এই backup বসালে বর্তমান data বদলে যাবে</strong>'+
+    '<table style="width:100%;border-collapse:collapse;margin-top:8px">'+
+    '<tr><td>Backup-এর তারিখ</td><td class="num" style="text-align:right;font-weight:700">'+
+      (when&&!isNaN(when)?esc(when.toLocaleString()):'জানা নেই')+'</td></tr>'+
+    '<tr><td>Source file</td><td class="num" style="text-align:right;font-weight:700">'+
+      esc(payload.sourceName||st.sourceName||'—')+'</td></tr>'+
+    '<tr><td>কর্মী (backup-এর সময়)</td><td class="num" style="text-align:right;font-weight:700">'+
+      (payload.employeeCount!=null?payload.employeeCount+' জন':'—')+'</td></tr>'+
+    '<tr><td>Data row (সব sheet)</td><td class="num" style="text-align:right;font-weight:700">'+rows+'টি</td></tr>'+
+    '<tr><td>Settled mark করা</td><td class="num" style="text-align:right;font-weight:700">'+settled+' জন</td></tr>'+
+    '<tr><td>Setup (fund year / Investment Event / সমান বণ্টন)</td><td class="num" style="text-align:right;font-weight:700">'+
+      ((st.netIncomeYears||[]).length)+' / '+((st.investmentEvents||[]).length)+' / '+
+      ((st.equalEvents||[]).length)+'</td></tr></table>'+
+    '<label class="check-row" style="margin-top:12px"><input type="checkbox" id="restoreSafetyCheck" checked>'+
+    '<span>Restore-এর আগে <strong>বর্তমান data-র safety backup</strong> download করুন (সুপারিশকৃত)</span></label>'+
+    '<div class="backup-actions">'+
+    '<button class="btn primary" id="restoreConfirmBtn" type="button">হ্যাঁ, Restore করুন</button>'+
+    '<button class="btn" id="restoreCancelBtn" type="button">বাতিল</button></div>';
+}
+function handleRestoreFile(file){
+  if(!file) return;
+  var msg=$('backupMsg'),box=$('restorePreview');
+  var readText=file.text?file.text():new Promise(function(resolve,reject){
+    var r=new FileReader();
+    r.onload=function(){resolve(String(r.result||''));};
+    r.onerror=function(){reject(new Error('File পড়া যায়নি।'));};
+    r.readAsText(file);
+  });
+  readText.then(function(text){
+    var payload;
+    try{payload=JSON.parse(text);}
+    catch(e){throw new Error('JSON file পড়া যায়নি — সঠিক backup file বেছে নিন।');}
+    if(!payload||typeof payload!=='object') throw new Error('Backup file ঠিক নেই।');
+    if(!payload.state&&payload.sheets) payload={state:payload,sourceName:payload.sourceName};
+    if(!payload.state||!Array.isArray(payload.state.sheets)||!payload.state.sheets.length)
+      throw new Error('এই file-এ PF data পাওয়া যায়নি — PF Settlement Backup JSON বেছে নিন।');
+    _restorePending=payload;
+    box.innerHTML=restorePreviewHTML(payload);
+    box.classList.remove('hidden');
+    box.scrollIntoView({block:'nearest'});
+    $('restoreCancelBtn').addEventListener('click',function(){
+      _restorePending=null; box.classList.add('hidden'); box.innerHTML='';
+      msg.textContent='Restore বাতিল — বর্তমান data অপরিবর্তিত।';
+    });
+    $('restoreConfirmBtn').addEventListener('click',function(){
+      var safety=$('restoreSafetyCheck');
+      if(safety&&safety.checked&&S.sheets.length&&!S.isDemo) downloadBackup(true);
+      try{
+        restoreState(_restorePending.state);
+      }catch(err){
+        msg.innerHTML='<span class="err">Restore হয়নি: '+esc(err.message||err)+'</span>';
+        return;
+      }
+      _restorePending=null; box.classList.add('hidden'); box.innerHTML='';
+      if(typeof scheduleSave==='function')
+        scheduleSave('Backup restore ('+S.employees.length+' জন কর্মী)');
+      msg.innerHTML='✓ Restore সম্পন্ন — '+S.employees.length+' জন কর্মীর data ফিরে এসেছে।'+
+        (typeof CLOUD!=='undefined'&&CLOUD.user?' Cloud-এ sync হচ্ছে…':'');
+      showPage('dashboard');
+    });
+  }).catch(function(err){
+    msg.innerHTML='<span class="err">'+esc(err.message||err)+'</span>';
+  });
+}
+if($('restorePickBtn')) $('restorePickBtn').addEventListener('click',function(){
+  $('restoreFileInput').click();});
+if($('restoreFileInput')) $('restoreFileInput').addEventListener('change',function(){
+  handleRestoreFile(this.files[0]); this.value='';});
+syncUploadModeHint();
+
 bindFullSetup();
 renderFullRulesTests();
 </script>
@@ -8161,7 +8994,13 @@ async function handleFile(file){
     }else{
       throw new Error('শুধু .xlsx বা .csv file আপলোড করা যাবে।');
     }
-    loadSheets(sheets,name,false); /* auto-moves to Setup page */
+    if(typeof uploadModeIsAppend==='function'&&uploadModeIsAppend()&&S.employees.length&&!S.isDemo){
+      appendSheets(sheets,name); /* stays on Upload: summary + reconciliation */
+    }else{
+      if(typeof uploadModeIsAppend==='function'&&uploadModeIsAppend()&&S.isDemo)
+        $('fileStatus').innerHTML='<span class="err">ডেমো data-র ওপর Append হয় না — file-টি Replace হিসেবে লোড হচ্ছে।</span>';
+      loadSheets(sheets,name,false); /* auto-moves to Setup page */
+    }
   }catch(err){
     $('fileStatus').innerHTML='<span class="err">File পড়া যায়নি: '+esc(err.message||err)+'</span>';
   }
@@ -8393,12 +9232,18 @@ $('quickResignFlag').addEventListener('change',function(){
 if($('quickSettledFlag')) $('quickSettledFlag').addEventListener('change',function(){
   var emp=S.employees.filter(function(e){return e.key===S.quickMatchedKey;})[0];
   if(!emp){this.checked=false;return;}
-  applySettlementStatusChange(emp,{done:!!this.checked});
+  var box=this,want=!!this.checked;
+  guardSettledToggle(emp,want,function(){
+    applySettlementStatusChange(emp,{done:want});
+  },function(){box.checked=!want;});
 });
 function quickSettledDateChanged(){
   var emp=S.employees.filter(function(e){return e.key===S.quickMatchedKey;})[0];
   if(!emp) return;
-  applySettlementStatusChange(emp,{date:this.value});
+  var el=this,newVal=this.value,oldVal=fieldFocusValue(el);
+  guardSettledField(emp,'Settlement / Payment Date',oldVal,newVal,function(){
+    applySettlementStatusChange(emp,{date:newVal});
+  },function(){el.value=oldVal||'';});
 }
 if($('quickSettledDate')){
   $('quickSettledDate').addEventListener('change',quickSettledDateChanged);
@@ -8418,8 +9263,15 @@ if($('quickSettledNote')){
   $('quickSettledNote').addEventListener('change',function(){
     var emp=S.employees.filter(function(e){return e.key===S.quickMatchedKey;})[0];
     if(!emp) return;
-    ensureOverride(emp).settlementDoneNote=this.value;
-    renderQuick();renderEmployees();renderDetail();
+    var el=this,newVal=this.value,oldVal=fieldFocusValue(el);
+    guardSettledField(emp,'Settlement Status Note',oldVal,newVal,function(){
+      ensureOverride(emp).settlementDoneNote=newVal;
+      renderQuick();renderEmployees();renderDetail();
+    },function(){
+      ensureOverride(emp).settlementDoneNote=oldVal||'';
+      el.value=oldVal||'';
+      renderQuick();renderEmployees();renderDetail();
+    });
   });
 }
 $('settingsExportBtn').addEventListener('click',exportSettings);
@@ -8457,8 +9309,22 @@ $('bulkClearBtn').addEventListener('click',function(){
 $('bulkPrintBtn').addEventListener('click',function(){runBulkAction('print');});
 $('bulkDownloadBtn').addEventListener('click',function(){runBulkAction('download');});
 $('bulkWarnConfirmBtn').addEventListener('click',function(){
-  var action=bulkPendingAction;
-  if(action) runBulkAction(action); /* pending flag set = confirmed */
+  var action=bulkPendingAction,opts=bulkPendingOpts||{};
+  if(!action) return;
+  /* whichever warning is showing, this confirm accepts it; the other
+     guard (settled / >50) still gets its own confirm if it applies */
+  if(bulkSettledSelected().length&&!opts.settledOk) opts.settledOk=true;
+  else opts.largeOk=true;
+  hideBulkWarn();
+  runBulkAction(action,opts);
+});
+if($('bulkWarnExcludeBtn')) $('bulkWarnExcludeBtn').addEventListener('click',function(){
+  var action=bulkPendingAction,opts=bulkPendingOpts||{};
+  bulkSettledSelected().forEach(function(e){delete S.bulkSelected[e.key];});
+  opts.settledOk=true;
+  hideBulkWarn();
+  renderEmployees();
+  if(action&&bulkSelectedEmployees().length) runBulkAction(action,opts);
 });
 $('bulkWarnCancelBtn').addEventListener('click',hideBulkWarn);
 $('demoBtn').addEventListener('click',function(){
@@ -8504,12 +9370,14 @@ function withSlipLogo(done){
 $('slipDownloadBtn').addEventListener('click',function(){
   var emp=S.employees.filter(function(e){return e.key===S.quickMatchedKey;})[0];
   if(!emp) return;
+  guardSettledPrint(emp,'Slip HTML ডাউনলোড',function(){
   var ov=ensureOverride(emp);
   var calc=calcDetail(emp,ov);
   withSlipLogo(function(logoDataUrl){
     downloadFile((calc.reason==='pfStopped'?'PF-Balance-Statement-':'PF-Settlement-Slip-')+
       (emp.id||emp.name||'employee')+'.html',
       slipStandaloneHTML(emp,ov,calc,logoDataUrl),'text/html;charset=utf-8');
+  });
   });
 });
 /* Print buttons: set the print target, then attempt window.print().
@@ -8527,10 +9395,11 @@ document.addEventListener('click',function(ev){
     var emp=S.employees.filter(function(e){return e.key===S.quickMatchedKey;})[0];
     if(!emp) return;
     if(calcDetail(emp,ensureOverride(emp)).reason!=='memberResign') return;
-    printDocument('cert');
+    guardSettledPrint(emp,'Certificate print',function(){printDocument('cert');});
   }else if(slipBtn&&!slipBtn.disabled){
-    if(!S.employees.some(function(e){return e.key===S.quickMatchedKey;})) return;
-    printDocument('slip');
+    var emp2=S.employees.filter(function(e){return e.key===S.quickMatchedKey;})[0];
+    if(!emp2) return;
+    guardSettledPrint(emp2,'Slip print (reprint)',function(){printDocument('slip');});
   }
 });
 $('certDownloadBtn').addEventListener('click',function(){
@@ -8539,9 +9408,11 @@ $('certDownloadBtn').addEventListener('click',function(){
   var ov=ensureOverride(emp);
   var calc=calcDetail(emp,ov);
   if(calc.reason!=='memberResign') return;
-  downloadFile('PF-Trustee-Certificate-Membership-Withdrawal-'+
-    (emp.id||emp.name||'employee')+'.html',
-    certStandaloneHTML(emp,ov,calc),'text/html;charset=utf-8');
+  guardSettledPrint(emp,'Certificate HTML ডাউনলোড',function(){
+    downloadFile('PF-Trustee-Certificate-Membership-Withdrawal-'+
+      (emp.id||emp.name||'employee')+'.html',
+      certStandaloneHTML(emp,ov,calc),'text/html;charset=utf-8');
+  });
 });
 /* print isolation: certificate page prints only the certificate,
    কর্মীর তালিকা page with a Bulk Print selection prints the selected
@@ -8552,7 +9423,9 @@ $('certDownloadBtn').addEventListener('click',function(){
 window.addEventListener('beforeprint',function(){
   var current=document.body.getAttribute('data-print');
   if(current==='bulk'&&$('bulkPrintWrap').children.length) return;
-  if(S.page==='certificate'){
+  if(S.page==='report'){
+    document.body.setAttribute('data-print','report');
+  }else if(S.page==='certificate'){
     document.body.setAttribute('data-print','cert');
   }else if(S.page==='list'&&bulkSelectedEmployees().length&&prepareBulkPrint()){
     document.body.setAttribute('data-print','bulk');
@@ -9309,6 +10182,7 @@ var CLOUD_IGNORE_IDS={searchInput:1,lastFilter:1,deptFilter:1,sectionFilter:1,
   typeFilter:1,serviceFilter:1,membershipFilter:1,basisFilter:1,reasonFilter:1,statusFilter:1,
   quickIdInput:1,fileInput:1,settingsFileInput:1,headerRowInput:1,
   niYear:1,niBank:1,niInv:1,niOther:1,niExpenses:1,niAmount:1,niNote:1,
+  reportMonth:1,uploadModeReplace:1,uploadModeAppend:1,dupPolicy:1,restoreFileInput:1,
   eqDate:1,eqAmount:1,eqCount:1,eqNote:1,annualYearSelect:1,registerYearSelect:1};
 function cloudActionFor(el){
   var id=el&&el.id||'';
@@ -9634,7 +10508,7 @@ window.PFCloud={rules:CLOUD_RULES,defaultConfig:CLOUD_DEFAULT_CONFIG,
   var titles={upload:'১ · Upload',setup:'২ · Setup — একবার বসান',id:'৩ · ID Settlement',
     detail:'৪ · Individual Settlement — বিস্তারিত',ledger:'৫ · Month-wise PF Ledger',
     slip:'৬ · Settlement Slip',certificate:'৭ · Trustee Certificate',
-    list:'৮ · কর্মীর তালিকা',register:'৯ · Register ও Rules',
+    list:'৮ · কর্মীর তালিকা',dashboard:'Dashboard',report:'Settlement Report',register:'৯ · Register ও Rules',
     access:'Access ও Users',instruction:'Instruction'};
   function refreshHeader(){
     var active=nav?nav.querySelector('button.active'):null;
