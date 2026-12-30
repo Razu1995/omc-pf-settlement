@@ -1361,7 +1361,7 @@
         <div class="field"><span style="font-weight:600;font-size:.9rem">Resign / PF Account Off (Print Slip)</span>
           <label class="check-row" style="margin:0"><input type="checkbox" id="quickResignFlag" aria-label="Resign — টিক দিলে Resign, না দিলে PF Account Off">
             <span class="grow"><strong>Resign</strong><br>
-            <span class="muted small" id="quickResignState">টিক নেই — <strong>PF Account Off (PF Close)</strong>: কোথাও Resign Date আসবে না; PF Membership Period ও Service Period <strong>PF Close Date অনুযায়ী হিসাব</strong> হবে।</span></span></label>
+            <span class="muted small" id="quickResignState">টিক নেই — <strong>PF Account Off (PF Membership Close)</strong>: কোথাও Resign Date আসবে না; PF Membership Period ও Service Period <strong>PF Close Date অনুযায়ী হিসাব</strong> হবে।</span></span></label>
           <div class="resign-date-cell hidden" id="quickResignDateWrap">
             <label class="rd-label" for="quickResignDate">Resign Date</label>
             <input type="date" id="quickResignDate" aria-label="Resign Date — Service Period এই তারিখ পর্যন্ত হিসাব হবে">
@@ -1865,7 +1865,7 @@
   <details class="card instruction-topic" id="instruction-id" data-instruction-topic="id">
     <summary>৩ · ID Settlement</summary>
     <div class="instruction-body"><h4>ID Settlement-এর নিয়ম</h4><p class="step-sub">শুধু কর্মীর <strong>ID</strong> আর তাঁর নিজের <strong>Settlement Date</strong> বসালেই পুরো settlement calculation চলে আসবে।
-    <strong>CPF-এর নিয়ম:</strong> <strong>Service Period (Join Date → Settlement Date) ২ বছর পূর্ণ বা বেশি হলে CPFসহ পুরো টাকা প্রাপ্য (Rule 13-I + বিধি ২৬৩(১), নিশ্চিত নিয়ম 22 Dec 2026; সদস্যপদ প্রত্যাহারে বিধি ২৬৩(২) lock)</strong>; service &lt;2 বছর কিন্তু PF Membership &gt;1 বছর হলেও CPF প্রাপ্য (Trust Rule 13-II (বিধি ২৬৩(৩)-এর চেয়ে বেশি সুবিধাজনক — আইনি মতামত সাপেক্ষে বহাল)); দুটোই কম হলে শুধু নিজের contribution (Rule 13-III + বিধি ২৬৩(৩))। PF Membership শুরু <strong>default হিসেবে প্রথম PF কর্তনের মাসের ১ তারিখ</strong> (যে মাস থেকে PF কাটা শুরু হয়েছে); চাইলে নিচে হাতে সঠিক তারিখ বসানো যাবে। Join Date থেকে Service Period হিসাব হয় — Join Date ঠিক থাকা জরুরি। <strong>Settlement-এর কারণ</strong> বেছে নিন: separation (final settlement), মৃত্যু (Rule 13-IV), অথবা <strong>PF বন্ধ, চাকরি চলমান</strong> — শেষের ক্ষেত্রে final settlement হবে না, CPF বাদ যাবে না, হিসাবে জমা balance-এর statement দেখাবে। ID বসানোর পর উপরের মূল navigation-এর পরের তিনটি আলাদা page-এ <strong>৪ Individual Settlement — বিস্তারিত</strong>, <strong>৫ Month-wise PF Ledger</strong> ও <strong>৬ Settlement Slip</strong> দেখা যাবে — কর্মী ও হিসাব সব page-এই একই থাকবে, আবার বসাতে হবে না।</p><h4>Employee ID / নাম খোঁজা</h4><p>ID লিখলেই হিসাব চলে আসবে — আলাদা button চাপতে হবে না। শুরুর শূন্য ছাড়াও চলবে (যেমন <strong>7</strong> লিখলে <strong>0000007</strong> মিলবে); নাম লিখেও খোঁজা যাবে।</p><h4>PF Close Date (auto — data থেকে)</h4><p>PF Close Date <strong>automatically data থেকে আসে</strong> — এই কর্মীর <strong>শেষ PF মাসের শেষ দিন</strong>; হাতে বসাতে বা বদলাতে হয় না (ঘরটি read-only)। PF Membership Period সবসময় এই তারিখ পর্যন্তই হিসাব হবে। ID বদলালে প্রতিটি কর্মীর নিজের শেষ PF মাস অনুযায়ী তারিখটি নিজে নিজে বদলে যাবে।</p><h4>Settlement-এর কারণ</h4><p>Separation হলে Rule 13 অনুযায়ী final settlement; মৃত্যু হলে Membership time নির্বিশেষে CPF + whole amount-এর Bank Interest + Investment Profit (Rule 13-IV ও V)। PF বন্ধ করে চাকরি চলমান থাকলে final settlement হবে না — account balance statement দেখাবে।</p><h4>Resign / PF Account Off ও Resign Date-এর ঘর</h4><p>এই কর্মীর জন্য আলাদা করে সেভ থাকবে (Cloud/Settings Export-এও যাবে)। <strong>Resign-এ টিক দিলেই টিকের পাশে Resign Date বসানোর ঘর আসবে</strong> — যে তারিখে resign দিয়েছেন সেই তারিখ বসান (default: PF Close Date)। তখন <strong>Service Period = Join Date → Resign Date</strong> ধরে হিসাব হবে এবং CPF-এর service ভিত্তি (Rule 13-I / বিধি ২৬৩(২)) ওই তারিখেই যাচাই হবে — Resign Date বদলালে Service Period ও tier/প্রাপ্যতা সঙ্গে সঙ্গে বদলাবে। PF Membership Period তবু <strong>PF Close Date পর্যন্তই</strong> থাকবে। Print Slip/detail/তালিকা/CSV-তে <strong>Resign Date ও PF Close Date দুটোই</strong> এবং Settlement Reason-এ <strong>Resign</strong> আসবে। টিক না দিলে (default) <strong>Resign-এর কোনো date-ই দেখাবে না</strong> — শুধু <strong>PF Close Date</strong> ও Settlement Reason-এ <strong>PF Close</strong> আসবে, আর Service Period-ও হিসাব হবে <strong>PF Close Date পর্যন্ত</strong>।</p><h4>Settlement Status ট্র্যাকিং (হয়েছে / হয়নি)</h4><p>যাদের PF settlement হয়ে গেছে তাদের track রাখতে <strong>Settlement Status</strong>-এ <strong>“Settlement হয়েছে (Settled)”</strong> টিক দিন — টিক দিলেই <strong>Settlement / Payment Date</strong>-এর ঘর আসবে (default আজকের তারিখ, বদলানো যাবে) এবং চাইলে Cheque নম্বরসহ <strong>Note</strong> লিখে রাখা যাবে। টিক না থাকলে <strong>Pending (হয়নি)</strong> ধরা হবে। একই option <strong>Individual Settlement page</strong>-এও আছে। কর্মীর তালিকায় প্রতিটি row-তে <strong>Settled/Pending badge ও তারিখ</strong> দেখাবে, উপরে <strong>হয়েছে কতজন / হয়নি কতজন</strong> গণনা থাকবে, আর <strong>Filter</strong> থেকে শুধু হয়েছে বা শুধু হয়নি তালিকা আলাদা করা যাবে (অন্য সব filter-এর সঙ্গে একসঙ্গে কাজ করে; CSV Export-এও status ও তারিখ যাবে)। Status প্রতি কর্মীর জন্য আলাদা সেভ থাকে — <strong>Cloud Sync ও Settings Export/Import-এও</strong> যাবে। এটি শুধু ট্র্যাকিং: <strong>হিসাব বদলায় না এবং Print Slip-এ ছাপা হয় না।</strong></p><h4>তারিখ, Membership ও Resign অবস্থা</h4><p>PF Membership শুরুর default তারিখ প্রথম PF কর্তনের মাসের ১ তারিখ। হাতে তারিখ বসালে সেটিই প্রযোজ্য হবে এবং Default-এ ফেরা যাবে। প্রথম PF মাস file-এর সবচেয়ে আগের মাস হলে আসল Membership আগেই শুরু হয়ে থাকতে পারে — সতর্কতা দেখালে সঠিক তারিখ বসান। PF Close Date automatically শেষ PF মাসের শেষ দিন (data থেকে, read-only)। Resign টিক থাকলে পাশের ঘরে Resign Date বসান — Service Period Resign Date পর্যন্ত, PF Membership Period PF Close Date পর্যন্ত; টিক না থাকলে PF Account Off ধরে দুটো period-ই PF Close Date পর্যন্ত হিসাব হয় এবং Resign Date দেখায় না। Resign Date বদলালে Service Period, tier ও payable সঙ্গে সঙ্গে বদলায়।</p><h4>CPF প্রাপ্যতার নিয়ম (Rule 13)</h4><p>CPF-এর নিয়ম: Service Period ২ বছর পূর্ণ/বেশি হলে CPFসহ পুরো টাকা (Rule 13-I + বিধি ২৬৩(১); সদস্যপদ প্রত্যাহারে বিধি ২৬৩(২) অনুযায়ী Payable lock); service &lt;2 বছর কিন্তু Membership &gt;1 বছর হলেও CPF প্রাপ্য (Trust Rule 13-II (বিধি ২৬৩(৩)-এর চেয়ে বেশি সুবিধাজনক — আইনি মতামত সাপেক্ষে বহাল)); দুটোই কম হলে শুধু নিজের contribution (Rule 13-III + বিধি ২৬৩(৩)); মৃত্যুতে Rule 13-IV + বিধি ২৬৩(৩) শর্তাংশ ও ২৬৪, ফান্ড বন্ধে Rule 27 + বিধি ২৬৩(৩) শর্তাংশ।</p>
+    <strong>CPF-এর নিয়ম:</strong> <strong>Service Period (Join Date → Settlement Date) ২ বছর পূর্ণ বা বেশি হলে CPFসহ পুরো টাকা প্রাপ্য (Rule 13-I + বিধি ২৬৩(১), নিশ্চিত নিয়ম 22 Dec 2026; সদস্যপদ প্রত্যাহারে বিধি ২৬৩(২) lock)</strong>; service &lt;2 বছর কিন্তু PF Membership &gt;1 বছর হলেও CPF প্রাপ্য (Trust Rule 13-II (বিধি ২৬৩(৩)-এর চেয়ে বেশি সুবিধাজনক — আইনি মতামত সাপেক্ষে বহাল)); দুটোই কম হলে শুধু নিজের contribution (Rule 13-III + বিধি ২৬৩(৩))। PF Membership শুরু <strong>default হিসেবে প্রথম PF কর্তনের মাসের ১ তারিখ</strong> (যে মাস থেকে PF কাটা শুরু হয়েছে); চাইলে নিচে হাতে সঠিক তারিখ বসানো যাবে। Join Date থেকে Service Period হিসাব হয় — Join Date ঠিক থাকা জরুরি। <strong>Settlement-এর কারণ</strong> বেছে নিন: separation (final settlement), মৃত্যু (Rule 13-IV), অথবা <strong>PF বন্ধ, চাকরি চলমান</strong> — শেষের ক্ষেত্রে final settlement হবে না, CPF বাদ যাবে না, হিসাবে জমা balance-এর statement দেখাবে। ID বসানোর পর উপরের মূল navigation-এর পরের তিনটি আলাদা page-এ <strong>৪ Individual Settlement — বিস্তারিত</strong>, <strong>৫ Month-wise PF Ledger</strong> ও <strong>৬ Settlement Slip</strong> দেখা যাবে — কর্মী ও হিসাব সব page-এই একই থাকবে, আবার বসাতে হবে না।</p><h4>Employee ID / নাম খোঁজা</h4><p>ID লিখলেই হিসাব চলে আসবে — আলাদা button চাপতে হবে না। শুরুর শূন্য ছাড়াও চলবে (যেমন <strong>7</strong> লিখলে <strong>0000007</strong> মিলবে); নাম লিখেও খোঁজা যাবে।</p><h4>PF Close Date (auto — data থেকে)</h4><p>PF Close Date <strong>automatically data থেকে আসে</strong> — এই কর্মীর <strong>শেষ PF মাসের শেষ দিন</strong>; হাতে বসাতে বা বদলাতে হয় না (ঘরটি read-only)। PF Membership Period সবসময় এই তারিখ পর্যন্তই হিসাব হবে। ID বদলালে প্রতিটি কর্মীর নিজের শেষ PF মাস অনুযায়ী তারিখটি নিজে নিজে বদলে যাবে।</p><h4>Settlement-এর কারণ</h4><p>Separation হলে Rule 13 অনুযায়ী final settlement; মৃত্যু হলে Membership time নির্বিশেষে CPF + whole amount-এর Bank Interest + Investment Profit (Rule 13-IV ও V)। PF বন্ধ করে চাকরি চলমান থাকলে final settlement হবে না — account balance statement দেখাবে।</p><h4>Resign / PF Account Off ও Resign Date-এর ঘর</h4><p>এই কর্মীর জন্য আলাদা করে সেভ থাকবে (Cloud/Settings Export-এও যাবে)। <strong>Resign-এ টিক দিলেই টিকের পাশে Resign Date বসানোর ঘর আসবে</strong> — যে তারিখে resign দিয়েছেন সেই তারিখ বসান (default: PF Close Date)। তখন <strong>Service Period = Join Date → Resign Date</strong> ধরে হিসাব হবে এবং CPF-এর service ভিত্তি (Rule 13-I / বিধি ২৬৩(২)) ওই তারিখেই যাচাই হবে — Resign Date বদলালে Service Period ও tier/প্রাপ্যতা সঙ্গে সঙ্গে বদলাবে। PF Membership Period তবু <strong>PF Close Date পর্যন্তই</strong> থাকবে। Print Slip/detail/তালিকা/CSV-তে <strong>Resign Date ও PF Close Date দুটোই</strong> এবং Settlement Reason-এ <strong>Resign</strong> আসবে। টিক না দিলে (default) <strong>Resign-এর কোনো date-ই দেখাবে না</strong> — শুধু <strong>PF Close Date</strong> ও Settlement Reason-এ <strong>PF Membership Close</strong> আসবে, আর Service Period-ও হিসাব হবে <strong>PF Close Date পর্যন্ত</strong>।</p><h4>Settlement Status ট্র্যাকিং (হয়েছে / হয়নি)</h4><p>যাদের PF settlement হয়ে গেছে তাদের track রাখতে <strong>Settlement Status</strong>-এ <strong>“Settlement হয়েছে (Settled)”</strong> টিক দিন — টিক দিলেই <strong>Settlement / Payment Date</strong>-এর ঘর আসবে (default আজকের তারিখ, বদলানো যাবে) এবং চাইলে Cheque নম্বরসহ <strong>Note</strong> লিখে রাখা যাবে। টিক না থাকলে <strong>Pending (হয়নি)</strong> ধরা হবে। একই option <strong>Individual Settlement page</strong>-এও আছে। কর্মীর তালিকায় প্রতিটি row-তে <strong>Settled/Pending badge ও তারিখ</strong> দেখাবে, উপরে <strong>হয়েছে কতজন / হয়নি কতজন</strong> গণনা থাকবে, আর <strong>Filter</strong> থেকে শুধু হয়েছে বা শুধু হয়নি তালিকা আলাদা করা যাবে (অন্য সব filter-এর সঙ্গে একসঙ্গে কাজ করে; CSV Export-এও status ও তারিখ যাবে)। Status প্রতি কর্মীর জন্য আলাদা সেভ থাকে — <strong>Cloud Sync ও Settings Export/Import-এও</strong> যাবে। এটি শুধু ট্র্যাকিং: <strong>হিসাব বদলায় না এবং Print Slip-এ ছাপা হয় না।</strong></p><h4>তারিখ, Membership ও Resign অবস্থা</h4><p>PF Membership শুরুর default তারিখ প্রথম PF কর্তনের মাসের ১ তারিখ। হাতে তারিখ বসালে সেটিই প্রযোজ্য হবে এবং Default-এ ফেরা যাবে। প্রথম PF মাস file-এর সবচেয়ে আগের মাস হলে আসল Membership আগেই শুরু হয়ে থাকতে পারে — সতর্কতা দেখালে সঠিক তারিখ বসান। PF Close Date automatically শেষ PF মাসের শেষ দিন (data থেকে, read-only)। Resign টিক থাকলে পাশের ঘরে Resign Date বসান — Service Period Resign Date পর্যন্ত, PF Membership Period PF Close Date পর্যন্ত; টিক না থাকলে PF Account Off ধরে দুটো period-ই PF Close Date পর্যন্ত হিসাব হয় এবং Resign Date দেখায় না। Resign Date বদলালে Service Period, tier ও payable সঙ্গে সঙ্গে বদলায়।</p><h4>CPF প্রাপ্যতার নিয়ম (Rule 13)</h4><p>CPF-এর নিয়ম: Service Period ২ বছর পূর্ণ/বেশি হলে CPFসহ পুরো টাকা (Rule 13-I + বিধি ২৬৩(১); সদস্যপদ প্রত্যাহারে বিধি ২৬৩(২) অনুযায়ী Payable lock); service &lt;2 বছর কিন্তু Membership &gt;1 বছর হলেও CPF প্রাপ্য (Trust Rule 13-II (বিধি ২৬৩(৩)-এর চেয়ে বেশি সুবিধাজনক — আইনি মতামত সাপেক্ষে বহাল)); দুটোই কম হলে শুধু নিজের contribution (Rule 13-III + বিধি ২৬৩(৩)); মৃত্যুতে Rule 13-IV + বিধি ২৬৩(৩) শর্তাংশ ও ২৬৪, ফান্ড বন্ধে Rule 27 + বিধি ২৬৩(৩) শর্তাংশ।</p>
       <div class="instruction-actions"><button class="btn navy" type="button" data-goto="id">ID Settlement page-এ যান →</button></div>
     </div>
   </details>
@@ -2836,13 +2836,31 @@ function reasonOf(ov){
    ticked = Resign — slip/detail/list/CSV show Resign Date (typed,
    default = PF Close Date) + PF Close Date, reason "Resign", and the
    Service Period (Join -> Resign Date) drives the Rule 13-I / বিধি
-   ২৬৩(২) service basis. Unticked (default) = PF Account Off / PF
-   Close — NO Resign Date anywhere; Service Period runs Join -> PF
+   ২৬৩(২) service basis. Unticked (default) = PF Account Off, printed
+   Settlement Reason "PF Membership Close" — NO Resign Date anywhere;
+   Service Period runs Join -> PF
    Close Date. PF Membership Period ALWAYS runs membership start ->
    PF Close Date, and the PF Close Date itself is automatic from the
    data (end of the employee's last PF month, read-only). */
 function resignFlagOf(ov){return !!(ov&&ov.resignFlag);}
 function resignStateLabel(ov){return resignFlagOf(ov)?'Resign':'PF Account Off';}
+/* Display Settlement Reason (single source for slip screen/print/HTML/
+   bulk, ID/detail, list and CSV): ordinary final settlement follows
+   the Resign tick — ticked "Resign", unticked (default)
+   "PF Membership Close". Death / PF-stopped / membership-withdrawal
+   keep their specific reason. Display only — no calculation change,
+   and the PF Close Date field name is unchanged. */
+function settlementReasonEN(reason,ov){
+  if(reason==='separation') return resignFlagOf(ov)?'Resign':'PF Membership Close';
+  return ({death:'Death (Rule 13-IV)',pfStopped:'PF stopped, employment continues',
+    memberResign:'Membership withdrawal (Rule 7)'}[reason]||reason);
+}
+/* Bengali surfaces keep the rule label and append the display reason
+   for separation, so ID/detail/list/CSV match the slip. */
+function settlementReasonLabel(reason,ov){
+  var base=REASON_LABEL[reason]||reason;
+  return reason==='separation'?base+' — '+settlementReasonEN(reason,ov):base;
+}
 /* PF Close Date: automatic from the data — end of the employee's last
    PF month (emp.defaultLeavingDate, set in buildEmployees). Read-only
    everywhere; no manual settlement-date override any more. */
@@ -4215,7 +4233,7 @@ function syncQuickEmployeeInputs(){
   }
   if($('quickResignState')) $('quickResignState').innerHTML=resignFlagOf(ov)
     ?'<strong>Resign</strong> — পাশের ঘরে Resign Date বসান; Service Period ওই তারিখ পর্যন্ত হিসাব হবে, PF Close Date-ও আসবে।'
-    :'<strong>PF Account Off</strong> — শুধু PF Close Date আসবে; Service Period-ও PF Close Date পর্যন্ত।';
+    :'<strong>PF Account Off</strong> — Settlement Reason: <strong>PF Membership Close</strong>; শুধু PF Close Date আসবে, Service Period-ও PF Close Date পর্যন্ত।';
   if($('quickSettledFlag')){
     $('quickSettledFlag').disabled=false;
     if(document.activeElement!==$('quickSettledFlag'))
@@ -4619,7 +4637,7 @@ function renderQuickResult(){
   '<div class="id-selected-summary">'+
     '<span class="who">'+esc(emp.name||'—')+' <span class="muted">· ID '+esc(emp.id||'—')+'</span></span>'+
     (emp.dept?'<span class="muted">'+esc(emp.dept)+(emp.section?' · '+esc(emp.section):'')+'</span>':'')+
-    '<span>Settlement-এর কারণ: <strong>'+esc(REASON_LABEL[calc.reason])+'</strong></span>'+
+    '<span>Settlement-এর কারণ: <strong>'+esc(settlementReasonLabel(calc.reason,ov))+'</strong></span>'+
     '<span>Resign / PF Account Off: <strong>'+esc(resignStateLabel(ov))+'</strong></span>'+
     '<span>Settlement Status: '+settlementStatusBadgeHTML(ov)+
       (settlementDoneDateOf(ov)?' <strong>'+fmtDate(settlementDoneDateOf(ov))+'</strong>':'')+
@@ -5638,7 +5656,7 @@ function renderEmployees(){
         ((e.investmentEventRecs||[]).length?'<br><span class="muted small">'+e.investmentEventRecs.map(function(r){return 'Event '+monthKeyLabel(r.investMonth)+' (base '+fmt(r.baseBalance)+' ÷ মোট '+fmt(r.totalBase)+' · Ratio '+r.sharePct.toFixed(4)+'%): '+fmt(r.profitAllocated);}).join('<br>')+'</span>':'')+'</td>'+
       '<td data-label="সমান বণ্টনের ভাগ" class="r num">'+fmt(e.equalShareTotal||0)+
         (e.profitTotal?'<br><span class="muted small">file-এর profit (reference): '+fmt(e.profitTotal)+'</span>':'')+'</td>'+
-      '<td data-label="Settlement-এর কারণ">'+esc(REASON_LABEL[e.defaultReason||'separation'])+
+      '<td data-label="Settlement-এর কারণ">'+esc(settlementReasonLabel(e.defaultReason||'separation',ovE))+
         (e.defaultIsBalance?'<br><span class="last-flag">Balance — এখন payable নয়</span>':'')+'</td>'+
       '<td data-label="CPF-এর ভিত্তি">'+
         (e.defaultIsBalance?'<span class="tier pfStopped">Balance statement</span>'
@@ -6152,7 +6170,7 @@ function updateDetailSummary(){
     '<span>PF Membership Period: <strong>'+esc(t.display)+'</strong> <span class="muted small">('+esc(membershipBasisLabel())+')</span></span>'+
     '<span>Service Period: <strong>'+esc(t.serviceDisplay)+'</strong> <span class="muted small">('+esc(serviceBasisLabel(ov))+')</span></span>'+
     '<span>CPF-এর ভিত্তি: <strong>'+esc(t.entitlementClause)+'</strong></span>'+
-    '<span>Settlement-এর কারণ: <strong>'+esc(REASON_LABEL[calc.reason])+'</strong></span>'+
+    '<span>Settlement-এর কারণ: <strong>'+esc(settlementReasonLabel(calc.reason,ov))+'</strong></span>'+
     '<span>Resign / PF Account Off: <strong>'+esc(resignStateLabel(ov))+'</strong></span>'+
     '<span>Settlement Status: '+settlementStatusBadgeHTML(ov)+
       (settlementDoneDateOf(ov)?' <strong>'+fmtDate(settlementDoneDateOf(ov))+'</strong>':'')+
@@ -7027,7 +7045,7 @@ function renderCertificatePage(emp,ov,calc){
     if(pr) pr.disabled=true;
     notice.innerHTML='<div class="reason-notice" style="margin-top:18px">'+
       '<strong>Trustee Certificate শুধু Membership প্রত্যাহারের (Rule 7) জন্য।</strong> '+
-      'এই কর্মীর বর্তমান Settlement-এর কারণ: <strong>'+esc(REASON_LABEL[calc.reason])+'</strong> — '+
+      'এই কর্মীর বর্তমান Settlement-এর কারণ: <strong>'+esc(settlementReasonLabel(calc.reason,ov))+'</strong> — '+
       'তাই এখানে certificate তৈরি হচ্ছে না। হিসাবের document হিসেবে <strong>Settlement Slip page (৬)</strong> ব্যবহার করুন। '+
       'চাকরি চলমান রেখে membership প্রত্যাহার হলে কারণ বদলে নিন — তখন এই page-এ Certificate No., আবেদন/অনুমোদন, '+
       'payment ও CPF Payable/Not payable সিদ্ধান্ত বসিয়ে formal certificate ছাপা যাবে।'+
@@ -7374,8 +7392,11 @@ function fullRulesTests(){
     /২৬৪/.test(basisLabel('death'))&&/২৬৩\(৩\) শর্তাংশ/.test(basisLabel('winding')),
     basisLabel('service','separation')+' | '+basisLabel('membership'));
   var resignDef=ensureFullOverride({},null),resignOn=ensureFullOverride({resignFlag:true},null);
-  check('Resign টিক: default PF Account Off (PF Close), টিক দিলে Resign; সেভ করা টিক থাকবে',
+  check('Resign টিক: default PF Account Off (Settlement Reason: PF Membership Close), টিক দিলে Resign; সেভ করা টিক থাকবে',
     resignDef.resignFlag===false&&resignStateLabel(resignDef)==='PF Account Off'&&
+    settlementReasonEN('separation',resignDef)==='PF Membership Close'&&
+    settlementReasonEN('separation',resignOn)==='Resign'&&
+    /PF Membership Close$/.test(settlementReasonLabel('separation',resignDef))&&
     resignOn.resignFlag===true&&resignStateLabel(resignOn)==='Resign'&&
     periodBasisLabel(resignDef)==='PF Close Date অনুযায়ী হিসাব'&&
     serviceBasisLabel(resignOn)==='Resign Date অনুযায়ী হিসাব'&&
@@ -8314,14 +8335,9 @@ function slipInnerHTML(emp,ov,calc,standalone){
       (suffix?' <span style="font-weight:400;font-size:.85em">('+esc(suffix)+')</span>':'')+
       '</span></div>';
   }
-  /* Printed Settlement Reason: for the ordinary final settlement the
-     Resign tick decides — ticked "Resign", unticked (default)
-     "PF Close". Death / PF-stopped / membership-withdrawal keep their
-     specific reason; the tick never changes reason logic or amounts. */
-  var reasonEN=calc.reason==='separation'
-    ?(resignFlagOf(ov)?'Resign':'PF Close')
-    :({death:'Death (Rule 13-IV)',pfStopped:'PF stopped, employment continues',
-    memberResign:'Membership withdrawal (Rule 7)'}[calc.reason]||calc.reason);
+  /* Printed Settlement Reason via settlementReasonEN (see its note):
+     ticked "Resign", unticked (default) "PF Membership Close". */
+  var reasonEN=settlementReasonEN(calc.reason,ov);
   var deathNote='';
   if(death){
     var nv=nomineeValidation(ov);
@@ -8599,7 +8615,7 @@ function exportBulkCSV(){
       effectiveMembership(e).date||'',
       effectiveMembership(e).source==='manual'?'Manual (typed)':'Default (first PF deduction month)',
       e.defaultMembershipDate||'',e.leaving||'',effectiveSettlementDate(e)||'',
-      settlementDateSource(e),REASON_LABEL[e.defaultReason||'separation'],
+      settlementDateSource(e),settlementReasonLabel(e.defaultReason||'separation',ovB),
       resignStateLabel(ovB),resignFlagOf(ovB)?resignDateOf(e,ovB):'',
       settlementStatusLabel(ovB),settlementDoneDateOf(ovB),
       settlementDoneOf(ovB)?(ovB.settlementDoneNote||''):'',
@@ -8753,7 +8769,7 @@ function exportLedgerCSV(emp,ov){
     ['First PF Deduction Month',emp.firstPFMonth?emp.firstPFMonth.key:''],
     ['PF Close Date (auto — end of last PF month)',ov.leaving||''],
     ['PF Close Date Source',settlementDateSource(emp)],
-    ['Settlement Reason',REASON_LABEL[calc.reason]],
+    ['Settlement Reason',settlementReasonLabel(calc.reason,ov)],
     ['Resign / PF Account Off',resignStateLabel(ov)]]
     .concat(resignFlagOf(ov)?[['Resign Date',resignDateOf(emp,ov)]]:[])
     .concat([['Payable / Balance Flag',calc.isBalance?'Balance — not payable (PF stopped, employment continues)':'Payable (final settlement)'],
