@@ -1001,8 +1001,187 @@
     @page reportPage{size:A4 landscape;margin:10mm}
   }
 </style>
+<style id="auth-gate">
+  /* ===== Full-screen security gate: app stays hidden until the user is
+     signed in AND approved as a workspace member. Body starts locked in
+     the markup, so no page/data can flash before Firebase Auth answers. */
+  body.auth-locked{overflow:hidden}
+  body.auth-locked .wrap{display:none!important}
+  #authGate{display:none}
+  body.auth-locked #authGate{display:flex;position:fixed;inset:0;z-index:200;overflow-y:auto;
+    align-items:flex-start;justify-content:center;padding:28px 16px
+      max(28px,env(safe-area-inset-bottom,0px));
+    background:#0a2e4a;color:#eaf2f9}
+  .gate-card{width:min(460px,100%);margin:auto;background:var(--surface);color:var(--ink);
+    border-radius:18px;padding:26px 26px 22px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+  .gate-brand{display:flex;align-items:center;gap:14px}
+  .gate-brand img{width:52px;height:52px;object-fit:contain;flex:none}
+  .gate-brand .g-name{font-size:1.22rem;font-weight:800;line-height:1.25;color:var(--navy2)}
+  @media(prefers-color-scheme:dark){.gate-brand .g-name{color:var(--ink)}}
+  .gate-brand .g-sub{color:var(--muted);font-size:.9rem}
+  .gate-lead{margin:14px 0 0;color:var(--muted);font-size:.95rem;line-height:1.55}
+  .gate-tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin-top:18px;
+    background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:4px}
+  .gate-tabs button{appearance:none;border:none;background:none;font:inherit;font-weight:700;
+    font-size:.92rem;color:var(--muted);border-radius:9px;padding:10px 4px;min-height:44px;cursor:pointer}
+  .gate-tabs button[aria-selected="true"]{background:var(--navy);color:#fff}
+  .gate-tabs button:focus-visible,.gate-link:focus-visible,.pw-toggle:focus-visible{
+    outline:3px solid var(--teal);outline-offset:2px}
+  .gate-panel{margin-top:16px}
+  .gate-panel .field{margin-top:12px}
+  .gate-panel .field:first-child{margin-top:0}
+  .pw-wrap{position:relative;display:block}
+  .pw-wrap input{padding-right:76px}
+  .pw-toggle{position:absolute;right:5px;top:50%;transform:translateY(-50%);appearance:none;
+    border:1px solid var(--line);background:var(--surface2);color:var(--navy);font:inherit;
+    font-size:.82rem;font-weight:700;border-radius:8px;padding:6px 10px;min-height:36px;cursor:pointer}
+  @media(prefers-color-scheme:dark){.pw-toggle{color:#93c4f2}}
+  .gate-actions{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+  .gate-actions .btn{width:100%;justify-content:center;min-height:48px;font-size:1rem}
+  .gate-actions .btn[disabled]{opacity:.6;cursor:wait}
+  .gate-or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.88rem;margin:2px 0}
+  .gate-or::before,.gate-or::after{content:"";flex:1;border-top:1px solid var(--line)}
+  .gate-link{appearance:none;border:none;background:none;font:inherit;font-size:.93rem;font-weight:700;
+    color:var(--navy);cursor:pointer;padding:8px 2px;min-height:40px;text-align:left;
+    text-decoration:underline;text-underline-offset:3px}
+  @media(prefers-color-scheme:dark){.gate-link{color:#93c4f2}}
+  .gate-note{margin-top:14px;background:var(--warn-bg);border:1px solid var(--warn-line);
+    border-radius:12px;padding:12px 14px;font-size:.92rem;line-height:1.55}
+  .gate-msg{margin-top:14px;font-size:.94rem;line-height:1.55;overflow-wrap:break-word}
+  .gate-msg:empty{display:none}
+  .gate-msg .err{color:var(--red);font-weight:600}
+  .gate-msg .ok{color:var(--teal);font-weight:600}
+  .gate-center{text-align:center;padding:22px 4px 8px}
+  .gate-spinner{width:42px;height:42px;margin:0 auto 16px;border-radius:50%;
+    border:4px solid var(--line);border-top-color:var(--teal);animation:gate-spin .9s linear infinite}
+  @keyframes gate-spin{to{transform:rotate(360deg)}}
+  @media(prefers-reduced-motion:reduce){.gate-spinner{animation:none}}
+  .gate-center h2{margin:0 0 8px;font-size:1.15rem}
+  .gate-center p{margin:6px 0;color:var(--muted);line-height:1.6;overflow-wrap:anywhere}
+  .gate-foot{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);
+    color:var(--muted);font-size:.86rem;line-height:1.55;text-align:center}
+  /* signed-in account card + change password (Access page, secondary) */
+  .account-card{margin-top:16px;border:1px solid var(--line);border-radius:14px;
+    background:var(--surface2);padding:16px}
+  .account-card h3{margin:0 0 8px;font-size:1rem}
+  .account-meta{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:.94rem}
+  .account-meta .who{overflow-wrap:anywhere}
+  .change-pw{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+  .change-pw h4{margin:0 0 4px;font-size:.98rem}
+  .header-account{flex:none}
+  @media(max-width:560px){
+    body.auth-locked #authGate{padding:14px 10px max(14px,env(safe-area-inset-bottom,0px))}
+    .gate-card{padding:20px 16px 16px;border-radius:14px}
+    .gate-tabs button{font-size:.85rem}
+    .header-account{display:none}
+  }
+  @media print{
+    #authGate{display:none!important}
+    body.auth-locked .wrap{display:none!important}
+  }
+</style>
 </head>
-<body>
+<body class="auth-locked">
+<div id="authGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="gate-card">
+    <div class="gate-brand">
+      <img src="data:image/png;base64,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" alt="">
+      <div>
+        <div class="g-name" id="gateTitle">PF Settlement</div>
+        <div class="g-sub">OMC Footwear Limited · নিরাপদ প্রবেশ</div>
+      </div>
+    </div>
+
+    <div id="gateChecking" class="gate-center" aria-live="polite">
+      <div class="gate-spinner" aria-hidden="true"></div>
+      <h2>Login যাচাই হচ্ছে…</h2>
+      <p>একটু অপেক্ষা করুন — আপনার account ও অনুমতি যাচাই করা হচ্ছে।</p>
+      <p class="hidden" id="gateCheckingHint">বেশি সময় লাগছে — internet সংযোগ যাচাই করুন। সংযোগ ফিরলেই নিজে নিজে এগিয়ে যাবে।</p>
+    </div>
+
+    <div id="gateAuth" class="hidden">
+      <p class="gate-lead">Software-এ ঢুকতে আগে <strong>Sign In</strong> করুন। নতুন হলে <strong>Create Account</strong> খুলুন — admin অনুমতি দিলেই ভেতরে ঢুকতে পারবেন।</p>
+      <div class="gate-tabs" role="tablist" aria-label="Sign In, Create Account ও Forgot Password">
+        <button type="button" role="tab" id="gateTab-signin" data-auth-tab="signin" aria-selected="true" aria-controls="gatePanel-signin">Sign In</button>
+        <button type="button" role="tab" id="gateTab-create" data-auth-tab="create" aria-selected="false" aria-controls="gatePanel-create">Create Account</button>
+        <button type="button" role="tab" id="gateTab-forgot" data-auth-tab="forgot" aria-selected="false" aria-controls="gatePanel-forgot">Forgot Password</button>
+      </div>
+
+      <section class="gate-panel" id="gatePanel-signin" role="tabpanel" aria-labelledby="gateTab-signin">
+        <label class="field">Email / Gmail
+          <input type="email" id="cloudEmail" autocomplete="username" placeholder="you@example.com" aria-label="Sign In email">
+        </label>
+        <label class="field">Password
+          <span class="pw-wrap"><input type="password" id="cloudPassword" autocomplete="current-password" aria-label="Sign In password">
+          <button class="pw-toggle" type="button" data-pw-toggle="cloudPassword" aria-pressed="false">দেখান</button></span>
+          <span class="hint">Password শুধু Firebase Auth-এ যাচাই হয় — software কোথাও সেভ করে না।</span>
+        </label>
+        <div class="gate-actions">
+          <button class="btn primary" id="cloudLoginBtn" type="button">Sign In করুন</button>
+          <div class="gate-or">অথবা</div>
+          <button class="btn google" id="cloudGoogleBtn" type="button"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Google দিয়ে Sign In</button>
+        </div>
+        <button class="gate-link" type="button" data-auth-tab="forgot">Password ভুলে গেছেন? Email দিয়ে recover করুন →</button>
+      </section>
+
+      <section class="gate-panel hidden" id="gatePanel-create" role="tabpanel" aria-labelledby="gateTab-create">
+        <label class="field">Email / Gmail
+          <input type="email" id="createEmail" autocomplete="username" placeholder="you@example.com" aria-label="নতুন account-এর email">
+          <span class="hint">যে email/Gmail ব্যবহার করবেন সেটাই বসান — password ভুলে গেলে এই email-এই recover link যাবে।</span>
+        </label>
+        <label class="field">নতুন Password
+          <span class="pw-wrap"><input type="password" id="createPassword" autocomplete="new-password" aria-label="নতুন password">
+          <button class="pw-toggle" type="button" data-pw-toggle="createPassword" aria-pressed="false">দেখান</button></span>
+          <span class="hint">কমপক্ষে ৬ অক্ষর — লম্বা ও শক্ত password দিন, কারো সঙ্গে share করবেন না।</span>
+        </label>
+        <label class="field">Password আবার লিখুন (Confirm)
+          <span class="pw-wrap"><input type="password" id="createConfirm" autocomplete="new-password" aria-label="Password confirm">
+          <button class="pw-toggle" type="button" data-pw-toggle="createConfirm" aria-pressed="false">দেখান</button></span>
+        </label>
+        <div class="gate-note"><strong>Account খুললেই ঢোকা যাবে না</strong> — নিরাপত্তার জন্য admin-কে আপনার UID দিয়ে অনুমতি (role) নিতে হবে। অনুমতি পেলেই এই screen নিজে নিজে খুলে যাবে।</div>
+        <div class="gate-actions">
+          <button class="btn primary" id="cloudSignupBtn" type="button">Create Account করুন</button>
+        </div>
+        <button class="gate-link" type="button" data-auth-tab="signin">আগেই account আছে? Sign In করুন →</button>
+      </section>
+
+      <section class="gate-panel hidden" id="gatePanel-forgot" role="tabpanel" aria-labelledby="gateTab-forgot">
+        <p class="small muted" style="margin:0;line-height:1.6">Account খোলার সময় যে <strong>Email/Gmail</strong> ব্যবহার করেছেন সেটা বসান — ওই email-এ password reset (recover) link পাঠানো হবে। Link-এ click করে নতুন password বসিয়ে আবার Sign In করুন।</p>
+        <label class="field">আপনার Email / Gmail
+          <input type="email" id="forgotEmail" autocomplete="username" placeholder="you@example.com" aria-label="Password recover-এর email">
+        </label>
+        <div class="gate-actions">
+          <button class="btn primary" id="cloudResetBtn" type="button">Reset Link পাঠান</button>
+        </div>
+        <button class="gate-link" type="button" data-auth-tab="signin">← Sign In-এ ফিরুন</button>
+      </section>
+    </div>
+
+    <div id="gateWaiting" class="hidden">
+      <div class="gate-center">
+        <h2>অনুমতির অপেক্ষায় আছেন</h2>
+        <p id="gateUserInfo">Sign In হয়েছে।</p>
+        <p>আপনার account তৈরি হয়েছে, কিন্তু এখনো workspace-এর <strong>member অনুমতি</strong> পাননি। উপরের <strong>UID</strong> (Copy চেপে পুরোটা) ও email admin-কে পাঠান — তিনি Access ও Users page থেকে যোগ করলেই এই screen নিজে নিজে খুলে যাবে, আবার Sign In করতে হবে না।</p>
+      </div>
+      <div class="gate-actions">
+        <button class="btn" id="gateLogoutBtn" type="button">Sign Out করে অন্য account দিয়ে ঢুকুন</button>
+      </div>
+    </div>
+
+    <div id="gateError" class="hidden">
+      <div class="gate-center">
+        <h2>সংযোগ পাওয়া যাচ্ছে না</h2>
+        <p id="gateErrorText">Firebase সংযোগ তৈরি হয়নি — internet সংযোগ যাচাই করে আবার চেষ্টা করুন। নিরাপত্তার জন্য Sign In ছাড়া software খুলবে না।</p>
+      </div>
+      <div class="gate-actions">
+        <button class="btn primary" id="gateRetryBtn" type="button">আবার চেষ্টা করুন (Reload)</button>
+      </div>
+    </div>
+
+    <div class="gate-msg" id="gateMsg" aria-live="polite"></div>
+    <div class="gate-foot">শুধু অনুমোদিত member-রাই PF ডাটা দেখতে পারবেন।<br>প্রত্যেকের আলাদা account — password কারো সঙ্গে share করবেন না।</div>
+  </div>
+</div>
 <div class="wrap">
   <header class="app-header">
     <button class="menu-btn" id="menuBtn" type="button" aria-label="Page menu খুলুন" aria-expanded="false" aria-controls="sideNav">☰</button>
@@ -1013,6 +1192,7 @@
     <span class="h-spacer"></span>
     <span class="emp-chip hidden" id="headerEmp"></span>
     <span class="cloud-pill warn" id="headerSyncPill">Login দরকার</span>
+    <button class="btn small-btn header-account" type="button" data-goto="access">Account</button>
   </header>
   <div class="nav-scrim" id="navScrim" aria-hidden="true"></div>
   <nav class="page-nav" id="sideNav" role="tablist" aria-label="PF Settlement page navigation">
@@ -1045,7 +1225,7 @@
 
 
 <div class="page hidden" id="page-dashboard">
-  <div class="empty page-empty" data-page-empty>আগে <strong>Upload page</strong>-এ Excel file আপলোড করুন — তারপর এখানে Dashboard-এ মোট কর্মী, Settled/Pending ও payable-এর সারসংক্ষেপ আসবে। Cloud-এ সেভ করা ডাটা থাকলে <strong>Access ও Users</strong> page থেকে Login করুন।<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:10px"><button class="btn navy" type="button" data-goto="upload">← Upload page-এ যান</button><button class="btn" type="button" data-goto="access">Access ও Users →</button></div></div>
+  <div class="empty page-empty" data-page-empty>আগে <strong>Upload page</strong>-এ Excel file আপলোড করুন — তারপর এখানে Dashboard-এ মোট কর্মী, Settled/Pending ও payable-এর সারসংক্ষেপ আসবে। Cloud-এ সেভ করা ডাটা Sign In-এর পর নিজে নিজে লোড হবে।<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:10px"><button class="btn navy" type="button" data-goto="upload">← Upload page-এ যান</button><button class="btn" type="button" data-goto="access">Access ও Users →</button></div></div>
   <section class="card hidden" id="dashCard">
     <div class="step-head"><span class="step-no">⌂</span><h2>Dashboard — এক নজরে PF Settlement</h2></div>
     <p class="step-sub">কার্ডে click করলেই সংশ্লিষ্ট তালিকা/report খুলবে। অঙ্কগুলো প্রতিটি কর্মীর নিজের হিসাব (Net Payable, round করা টাকা) থেকে যোগ করা।</p>
@@ -1070,7 +1250,7 @@
     </div>
     <div class="privacy">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z" stroke="currentColor" stroke-width="1.8"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-      <span><strong>Privacy:</strong> Login না করলে ডাটা এই browser-এই থাকে; Cloud Sync-এর জন্য <strong>Access ও Users</strong> page থেকে Login করুন।</span>
+      <span><strong>Privacy:</strong> Sign In ও admin অনুমতি ছাড়া software খোলে না; ডাটা শুধু অনুমোদিত member-রাই দেখতে পারেন।</span>
     </div>
   </header>
 
@@ -1161,7 +1341,7 @@
 </div>
 
 <div class="page hidden" id="page-setup">
-  <div class="empty page-empty" data-page-empty>আগে <strong>Upload page</strong>-এ Excel file আপলোড করুন — তারপর এখানে Setup বসাতে পারবেন। Cloud-এ সেভ করা ডাটা থাকলে <strong>Access ও Users</strong> page থেকে Login করুন।<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:10px"><button class="btn navy" type="button" data-goto="upload">← Upload page-এ যান</button><button class="btn" type="button" data-goto="access">Access ও Users →</button></div></div>
+  <div class="empty page-empty" data-page-empty>আগে <strong>Upload page</strong>-এ Excel file আপলোড করুন — তারপর এখানে Setup বসাতে পারবেন। Cloud-এ সেভ করা ডাটা Sign In-এর পর নিজে নিজে লোড হবে।<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:10px"><button class="btn navy" type="button" data-goto="upload">← Upload page-এ যান</button><button class="btn" type="button" data-goto="access">Access ও Users →</button></div></div>
   <section class="card hidden" id="setupCard">
     <div class="step-head"><span class="step-no">২</span><h2>Setup — একবার বসান <span class="demo-tag hidden" id="quickDemoTag">ডেমো setup — কাল্পনিক অঙ্ক</span></h2></div>
     <p class="help-link-row"><button class="help-link" type="button" data-help="setup">বিস্তারিত নির্দেশনা — Instruction page-এ পড়ুন →</button></p>
@@ -1744,12 +1924,12 @@
 <div class="page hidden" id="page-access">
   <section class="card access-head">
     <div class="step-head"><span class="step-no">A</span><h2>Access ও Users</h2></div>
-    <p class="access-lead">Login, Cloud Sync, member ও role — সব এখানে। Setup page-এ শুধু হিসাবের settings থাকবে।</p>
+    <p class="access-lead">Sign In software খোলার প্রথম screen-এই (security gate) — এই page-এ আপনার account, Password Change, Cloud Sync, member ও role থাকবে। Setup page-এ শুধু হিসাবের settings থাকবে।</p>
     <ol class="access-steps">
-      <li><strong>নতুন user Login/Sign up করবেন</strong><span>Google অথবা email/password দিয়ে এই page থেকেই।</span></li>
-      <li><strong>তিনি UID পাঠাবেন</strong><span>Login-এর পর তাঁর panel-এ ছোট UID badge দেখাবে — Copy চেপে পুরো UID পাঠাবেন।</span></li>
+      <li><strong>নতুন user Create Account করবেন</strong><span>প্রথম screen-এ email/password অথবা Google দিয়ে।</span></li>
+      <li><strong>তিনি UID পাঠাবেন</strong><span>অনুমতির অপেক্ষার screen-এ ছোট UID badge দেখাবে — Copy চেপে পুরো UID পাঠাবেন।</span></li>
       <li><strong>Admin member যোগ করবেন</strong><span>নিচের Members অংশে UID, email ও role বসিয়ে।</span></li>
-      <li><strong>Access চালু হবে</strong><span>User refresh/Login করলেই role অনুযায়ী ডাটা পাবেন।</span></li>
+      <li><strong>Access চালু হবে</strong><span>অনুমতি পেলেই তাঁর screen নিজে নিজে খুলে যাবে — role অনুযায়ী ডাটা পাবেন।</span></li>
     </ol>
     <div class="role-row" aria-label="Role পরিচিতি">
       <span class="role-chip"><strong>Admin</strong> — member ও role বদলাতে পারেন</span>
@@ -1761,29 +1941,47 @@
   <div class="cloud-status-bar" id="cloudStatusBar" aria-live="polite">
     <strong>Cloud Sync (Firebase):</strong>
     <span class="cloud-pill warn" id="cloudStatusPill">Login দরকার</span>
-    <span class="muted" id="cloudStatusText">Cloud ডাটার জন্য নিচে Login করুন। Login ছাড়া software local-ভাবেই চলবে।</span>
+    <span class="muted" id="cloudStatusText">Sign In ও admin অনুমতি ছাড়া software খুলবে না।</span>
     <span class="cloud-notice hidden" id="cloudNotice"></span>
   </div>
   <details class="card cloud-card" id="cloudCard" open>
-    <summary>Login ও Cloud Sync (Firebase) <span class="cloud-pill warn" id="cloudPanelPill">Login দরকার</span></summary>
-    <p class="small muted" style="margin:0">Project আগে থেকেই সংযুক্ত — শুধু Login করুন। ডেমো ডাটা Cloud-এ সেভ হয় না।</p>
+    <summary>আমার Account ও Cloud Sync (Firebase) <span class="cloud-pill warn" id="cloudPanelPill">Login দরকার</span></summary>
+    <p class="small muted" style="margin:0">Project আগে থেকেই সংযুক্ত। Sign In প্রথম screen-এই হয়; এখানে account, Password Change ও sync। ডেমো ডাটা Cloud-এ সেভ হয় না।</p>
     <p class="small" id="cloudProjectInfo" style="margin:8px 0 0"><strong>সংযুক্ত project:</strong> <span class="num">omc-pf-settlement</span> · <strong>Workspace:</strong> <span class="num">omc-pf-main</span> · Database: asia-southeast1 (locked, member-only Rules)</p>
     <div class="cloud-admin-note" id="cloudAdminNote"><strong>প্রথমে নিজে login করে admin হোন, তারপর অন্যদের যোগ করুন।</strong><br>
     Workspace <span class="num">omc-pf-main</span>-এ <strong>প্রথম login করা user-ই admin</strong> হবেন। তাই অন্য কাউকে login করতে বলার <strong>আগেই</strong> আপনি নিজে (Google অথবা email/password দিয়ে) login করে admin হয়ে নিন। Admin হওয়ার পর নিচের Members অংশ থেকে অন্যদের editor/viewer হিসেবে যোগ করতে পারবেন।</div>
     <div class="cloud-conflict hidden" id="cloudConflict" role="alert"></div>
-    <h3 style="margin-top:18px;font-size:1rem">১. Login করুন — Google অথবা Email/Password</h3>
-    <p class="small muted" style="margin:0">Google অথবা email/password দিয়ে Login করুন; account না থাকলে Sign up করুন।</p>
-    <div class="cloud-grid">
-      <label class="field">Email<input type="email" id="cloudEmail" autocomplete="username" placeholder="you@example.com" aria-label="Login email"></label>
-      <label class="field">Password<input type="password" id="cloudPassword" autocomplete="current-password" aria-label="Login password">
-        <span class="hint">Password শুধু Firebase Auth-এ যাচাই হয় — software কোথাও সেভ করে না।</span></label>
-    </div>
-    <div class="cloud-actions">
-      <button class="btn google" id="cloudGoogleBtn" type="button"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Google দিয়ে Login</button>
-      <button class="btn primary" id="cloudLoginBtn" type="button">Email দিয়ে Login</button>
-      <button class="btn" id="cloudSignupBtn" type="button">নতুন account খুলুন (Sign up)</button>
-      <button class="btn hidden" id="cloudLogoutBtn" type="button">Logout</button>
-      <span id="cloudUserInfo" class="small muted">Login করা নেই।</span>
+    <div class="account-card" id="cloudAccountCard">
+      <h3>১. আমার Account</h3>
+      <div class="account-meta" id="cloudUserInfo">Login করা নেই।</div>
+      <div class="cloud-actions">
+        <button class="btn" id="cloudLogoutBtn" type="button">Sign Out</button>
+        <span class="small muted">Sign Out করলেই software আবার প্রথম Sign In screen-এ ফিরে যাবে।</span>
+      </div>
+      <div class="change-pw hidden" id="cloudChangeBox">
+        <h4>Password Change করুন</h4>
+        <p class="small muted" style="margin:0">বর্তমান password দিয়ে যাচাই করে নতুন password বসান। বদলানোর পর অন্য device-এ আবার Sign In করতে হতে পারে।</p>
+        <div class="cloud-grid">
+          <label class="field">বর্তমান Password
+            <span class="pw-wrap"><input type="password" id="changeCurrent" autocomplete="current-password" aria-label="বর্তমান password">
+            <button class="pw-toggle" type="button" data-pw-toggle="changeCurrent" aria-pressed="false">দেখান</button></span>
+          </label>
+          <label class="field">নতুন Password
+            <span class="pw-wrap"><input type="password" id="changeNew" autocomplete="new-password" aria-label="নতুন password">
+            <button class="pw-toggle" type="button" data-pw-toggle="changeNew" aria-pressed="false">দেখান</button></span>
+            <span class="hint">কমপক্ষে ৬ অক্ষর — লম্বা ও শক্ত password দিন।</span>
+          </label>
+          <label class="field">নতুন Password আবার লিখুন (Confirm)
+            <span class="pw-wrap"><input type="password" id="changeConfirm" autocomplete="new-password" aria-label="নতুন password confirm">
+            <button class="pw-toggle" type="button" data-pw-toggle="changeConfirm" aria-pressed="false">দেখান</button></span>
+          </label>
+        </div>
+        <div class="cloud-actions">
+          <button class="btn primary" id="cloudChangeBtn" type="button">Password Change করুন</button>
+          <button class="btn" id="cloudOwnResetBtn" type="button">বর্তমান password মনে নেই — আমার email-এ Reset Link পাঠান</button>
+        </div>
+      </div>
+      <div class="gate-note hidden" id="cloudGooglePwNote"><strong>আপনি Google দিয়ে Sign In করেছেন</strong> — এই account-এর password Google-ই পরিচালনা করে, এখানে বদলানো যাবে না। Password বদলাতে/ভুলে গেলে Google Account-এর নিরাপত্তা settings থেকে recover করুন।</div>
     </div>
     <div class="cloud-actions">
       <button class="btn" id="cloudSaveNowBtn" type="button">এখনই Cloud-এ সেভ</button>
@@ -1821,10 +2019,10 @@
     <h3 style="margin-top:14px;font-size:1rem">Firebase setup — যা ইতিমধ্যে করা আছে</h3>
     <ol class="cloud-guide">
       <li>আলাদা Firebase project <strong>omc-pf-settlement</strong> (Spark free) তৈরি করা হয়েছে — Factory Fair Shop demo-র project নয়, PF ডাটার জন্য সম্পূর্ণ আলাদা। Web config software-এর ভেতরেই বসানো আছে, paste করতে হবে না।</li>
-      <li><strong>Authentication</strong>-এ <strong>Email/Password</strong> ও <strong>Google</strong> — দুটোই চালু আছে। Google দিয়ে login করা যাবে, অথবা উপরে “নতুন account খুলুন (Sign up)” দিয়ে email/password account খোলা যাবে। প্রত্যেকের আলাদা account থাকবে — password কারো সঙ্গে share করবেন না।</li>
+      <li><strong>Authentication</strong>-এ <strong>Email/Password</strong> ও <strong>Google</strong> — দুটোই চালু আছে। প্রথম Sign In screen-এ Google দিয়ে Sign In, “Create Account” tab-এ email/password account খোলা, আর “Forgot Password” tab-এ email দিয়ে password recover — সবই করা যাবে। নতুন account-এর জন্য admin অনুমতি লাগবে। প্রত্যেকের আলাদা account থাকবে — password কারো সঙ্গে share করবেন না।</li>
       <li><strong>Realtime Database</strong> (asia-southeast1, locked mode) তৈরি এবং নিচের member-only <strong>Rules publish করা আছে</strong> — public read/write সম্পূর্ণ বন্ধ; শুধু workspace member-রাই ডাটা দেখতে পারবেন, editor/admin বদলাতে পারবেন, viewer শুধু দেখতে পারবেন।</li>
-      <li>আপনার কাজ শুধু একটাই: উপরে <strong>Login</strong> করা। <strong>প্রথমে নিজে login করে admin হোন, তারপর অন্যদের যোগ করুন</strong> — প্রথম login করা user-ই workspace <span class="num">omc-pf-main</span>-এর admin হবেন, তাই অন্য কেউ আগে login করলে তিনিই admin হয়ে যাবেন।</li>
-      <li>অন্য user যোগ করতে: তিনি একবার login করলে তাঁর panel-এ নিজের <strong>UID</strong>-এর ছোট badge দেখাবে — পাশের <strong>Copy</strong> চেপে পুরো UID admin-কে পাঠালে admin Members অংশ থেকে তাঁকে editor/viewer হিসেবে যোগ করতে পারবেন।</li>
+      <li>আপনার কাজ শুধু একটাই: software খুলে প্রথম screen-এ <strong>Sign In</strong> করা। <strong>প্রথমে নিজে Sign In করে admin হোন, তারপর অন্যদের যোগ করুন</strong> — প্রথম Sign In করা user-ই workspace <span class="num">omc-pf-main</span>-এর admin হবেন, তাই অন্য কেউ আগে Sign In করলে তিনিই admin হয়ে যাবেন।</li>
+      <li>অন্য user যোগ করতে: তিনি Create Account/Sign In করলে অনুমতির অপেক্ষার screen-এ নিজের <strong>UID</strong>-এর ছোট badge দেখাবে — পাশের <strong>Copy</strong> চেপে পুরো UID admin-কে পাঠালে admin Members অংশ থেকে তাঁকে editor/viewer হিসেবে যোগ করতে পারবেন।</li>
       <li>আসল কর্মীদের PF ডাটা Cloud-এ তোলার আগে <strong>কোম্পানির ব্যবস্থাপনার অনুমতি</strong> নিন। Backup হিসেবে Settings Export (JSON) মাঝে মাঝে download করে রাখুন।</li>
     </ol>
     <h3 style="margin-top:20px;font-size:1rem">Realtime Database Rules (copy করে Firebase Console-এ paste করুন)</h3>
@@ -1863,7 +2061,7 @@
   </section>
   <details class="card instruction-topic" id="instruction-upload" data-instruction-topic="upload">
     <summary>১ · Upload</summary>
-    <div class="instruction-body"><h4>কাজের ধাপ ও মূল নিয়ম</h4><p>কাজটি <strong>আলাদা আলাদা page</strong>-এ ভাগ করা: <strong>১ Upload → ২ Setup (একবার বসান) → ৩ ID Settlement → ৪ Individual Settlement — বিস্তারিত → ৫ Month-wise PF Ledger → ৬ Settlement Slip → ৭ Trustee Certificate → ৮ কর্মীর তালিকা → ৯ Register ও Rules</strong>। প্রথমে এই page-এ Excel file আপলোড করুন — আপলোড হলেই Setup page-এ নিয়ে যাওয়া হবে। <strong>PF = নিজের (Employee) contribution, CPF = Employer contribution</strong>; CPF পাওয়ার নিয়ম (নিশ্চিত, 22 Dec 2026): <strong>Service Period (Join Date থেকে Settlement Date) ২ বছর পূর্ণ বা তার বেশি হলে CPFসহ পুরো টাকা প্রাপ্য (Rule 13-I + বিধি ২৬৩(১); সদস্যপদ প্রত্যাহারে বিধি ২৬৩(২) অনুযায়ী CPF Payable lock)</strong>; service &lt;2 বছর কিন্তু PF Membership &gt;1 বছর হলেও CPF প্রাপ্য (Trust Rule 13-II (বিধি ২৬৩(৩)-এর চেয়ে বেশি সুবিধাজনক — আইনি মতামত সাপেক্ষে বহাল)); Membership ≤1 বছর ও service &lt;2 বছর — দুটোই কম হলে শুধু নিজের contribution (Rule 13-III + বিধি ২৬৩(৩))। ঠিক ২ বছর service হলেও CPF প্রাপ্য। <strong>Bank Interest সব tier-এই whole amount (PF+CPF)-এর ওপর</strong> — Membership ≤1 বছর ও service &lt;2 বছর হলে CPF principal বাদ গেলেও সুদ পুরো অঙ্কের ওপর; <strong>Investment Profit সব সদস্যের, tenure নির্বিশেষে</strong> (Rule 13-V)। PF Membership শুরু <strong>default হিসেবে যে মাস থেকে PF কাটা শুরু হয়েছে সেই মাসের ১ তারিখ</strong> ধরা হবে — চাইলে প্রতিটি কর্মীর জন্য হাতে তারিখ বসানো যাবে। Settlement Date প্রতিটি কর্মীর জন্য আলাদা। সম্পূর্ণ <strong>Trust Rules (Rules 1–30, কার্যকর ১ জুলাই ২০২৪)</strong> অনুযায়ী Advance (Rule 23), Membership প্রত্যাহার (Rule 7), Nomination (Rules 8/9/25), Tax (Rules 20/24), আলাদা Trustee Certificate page (Rule 24 — Settlement Slip থেকে সম্পূর্ণ আলাদা document), Annual Statement (Rules 15/16), Investment 50% limit (Rule 17), Forfeiture (Rule 22) ও Winding Up (Rule 27)-ও আছে — Register ও Rules page-এ পূর্ণ সারসংক্ষেপ।</p><h4>Privacy ও Cloud Sync</h4><p><strong>Privacy:</strong> File-টি আপনার browser-এই process হয়। <strong>Login না করলে</strong> কোনো ডেটা server-এ পাঠানো বা সংরক্ষণ করা হয় না এবং page reload করলে ডেটা মুছে যাবে। Firebase project <strong>omc-pf-settlement</strong> software-এর সঙ্গেই সংযুক্ত আছে — Setup page-এ শুধু Login করলেই ডাটা Cloud-এ সেভ ও realtime sync হবে, বের হয়ে আবার ঢুকলেও ডাটা ফিরে আসবে।</p><h4>Excel / CSV layout ও Total column</h4><p class="step-sub">.xlsx বা .csv file দিন। দুই ধরনের layout-ই চলবে: (ক) প্রতি মাসের জন্য আলাদা row (long format), (খ) প্রতি কর্মীর এক row-তে মাস অনুযায়ী column (wide format — Jan-25, Jan 2025, 2025-01 ইত্যাদি)। <strong>PF / CPF / Total</strong> column-এর file-ও সরাসরি চলবে — PF = Employee (own), CPF = Employer (company), Total column settlement-এর PF/CPF principal হিসেবে ধরা হবে না (সেটি PF ও CPF থেকে Rule 13 দিয়ে হিসাব হয়), তবে <strong>Investment Profit ভাগের base হবে এই Excel Total column-এরই cumulative জমা</strong> — fund year-এর Investment Profit ও Investment Event দুটোতেই cutoff/বিনিয়োগের মাস পর্যন্ত Excel Total জমা (আপনার Profit_calculation.xlsx-এর নিয়ম: Ratio = নিজের Total জমা ÷ সবার মোট Total জমা, Profit = pool × Ratio; opening balance বা আগের credit হওয়া সুদ/মুনাফা base-এ নয়, Total না থাকা row-তে PF+CPF fallback)। “Year,Month” column-এ “11,2025” ধরনের MM,YYYY মানও চেনা হবে। একাধিক sheet থাকলে নিচ থেকে sheet বেছে নেওয়া যাবে।</p><h4>Upload Summary ও Reconciliation</h4><p>আপলোড করা file থেকে হিসাব করা সারসংক্ষেপ। Audit warning দেখতে <strong>Register ও Rules</strong> page-এ যান; এরপর <strong>Setup page</strong>-এ fund year অনুযায়ী Bank Interest ও Investment Profit বসান।</p><h4>Column Mapping</h4><p>Column-গুলো auto-detect করা হয়েছে। কোনোটি ভুল হলে dropdown থেকে ঠিক করে দিন — হিসাব সঙ্গে সঙ্গে update হবে। যে তথ্য file-এ নেই, সেখানে “— নেই —” রাখুন।</p>
+    <div class="instruction-body"><h4>কাজের ধাপ ও মূল নিয়ম</h4><p>কাজটি <strong>আলাদা আলাদা page</strong>-এ ভাগ করা: <strong>১ Upload → ২ Setup (একবার বসান) → ৩ ID Settlement → ৪ Individual Settlement — বিস্তারিত → ৫ Month-wise PF Ledger → ৬ Settlement Slip → ৭ Trustee Certificate → ৮ কর্মীর তালিকা → ৯ Register ও Rules</strong>। প্রথমে এই page-এ Excel file আপলোড করুন — আপলোড হলেই Setup page-এ নিয়ে যাওয়া হবে। <strong>PF = নিজের (Employee) contribution, CPF = Employer contribution</strong>; CPF পাওয়ার নিয়ম (নিশ্চিত, 22 Dec 2026): <strong>Service Period (Join Date থেকে Settlement Date) ২ বছর পূর্ণ বা তার বেশি হলে CPFসহ পুরো টাকা প্রাপ্য (Rule 13-I + বিধি ২৬৩(১); সদস্যপদ প্রত্যাহারে বিধি ২৬৩(২) অনুযায়ী CPF Payable lock)</strong>; service &lt;2 বছর কিন্তু PF Membership &gt;1 বছর হলেও CPF প্রাপ্য (Trust Rule 13-II (বিধি ২৬৩(৩)-এর চেয়ে বেশি সুবিধাজনক — আইনি মতামত সাপেক্ষে বহাল)); Membership ≤1 বছর ও service &lt;2 বছর — দুটোই কম হলে শুধু নিজের contribution (Rule 13-III + বিধি ২৬৩(৩))। ঠিক ২ বছর service হলেও CPF প্রাপ্য। <strong>Bank Interest সব tier-এই whole amount (PF+CPF)-এর ওপর</strong> — Membership ≤1 বছর ও service &lt;2 বছর হলে CPF principal বাদ গেলেও সুদ পুরো অঙ্কের ওপর; <strong>Investment Profit সব সদস্যের, tenure নির্বিশেষে</strong> (Rule 13-V)। PF Membership শুরু <strong>default হিসেবে যে মাস থেকে PF কাটা শুরু হয়েছে সেই মাসের ১ তারিখ</strong> ধরা হবে — চাইলে প্রতিটি কর্মীর জন্য হাতে তারিখ বসানো যাবে। Settlement Date প্রতিটি কর্মীর জন্য আলাদা। সম্পূর্ণ <strong>Trust Rules (Rules 1–30, কার্যকর ১ জুলাই ২০২৪)</strong> অনুযায়ী Advance (Rule 23), Membership প্রত্যাহার (Rule 7), Nomination (Rules 8/9/25), Tax (Rules 20/24), আলাদা Trustee Certificate page (Rule 24 — Settlement Slip থেকে সম্পূর্ণ আলাদা document), Annual Statement (Rules 15/16), Investment 50% limit (Rule 17), Forfeiture (Rule 22) ও Winding Up (Rule 27)-ও আছে — Register ও Rules page-এ পূর্ণ সারসংক্ষেপ।</p><h4>Privacy ও Cloud Sync</h4><p><strong>Privacy:</strong> Software খুললেই আগে Sign In করতে হয় এবং admin অনুমতি ছাড়া কোনো page/data দেখা যায় না। Firebase project <strong>omc-pf-settlement</strong> software-এর সঙ্গেই সংযুক্ত আছে — অনুমোদিত member-দের ডাটা Cloud-এ সেভ ও realtime sync হয়, বের হয়ে আবার ঢুকলেও ডাটা ফিরে আসবে।</p><h4>Excel / CSV layout ও Total column</h4><p class="step-sub">.xlsx বা .csv file দিন। দুই ধরনের layout-ই চলবে: (ক) প্রতি মাসের জন্য আলাদা row (long format), (খ) প্রতি কর্মীর এক row-তে মাস অনুযায়ী column (wide format — Jan-25, Jan 2025, 2025-01 ইত্যাদি)। <strong>PF / CPF / Total</strong> column-এর file-ও সরাসরি চলবে — PF = Employee (own), CPF = Employer (company), Total column settlement-এর PF/CPF principal হিসেবে ধরা হবে না (সেটি PF ও CPF থেকে Rule 13 দিয়ে হিসাব হয়), তবে <strong>Investment Profit ভাগের base হবে এই Excel Total column-এরই cumulative জমা</strong> — fund year-এর Investment Profit ও Investment Event দুটোতেই cutoff/বিনিয়োগের মাস পর্যন্ত Excel Total জমা (আপনার Profit_calculation.xlsx-এর নিয়ম: Ratio = নিজের Total জমা ÷ সবার মোট Total জমা, Profit = pool × Ratio; opening balance বা আগের credit হওয়া সুদ/মুনাফা base-এ নয়, Total না থাকা row-তে PF+CPF fallback)। “Year,Month” column-এ “11,2025” ধরনের MM,YYYY মানও চেনা হবে। একাধিক sheet থাকলে নিচ থেকে sheet বেছে নেওয়া যাবে।</p><h4>Upload Summary ও Reconciliation</h4><p>আপলোড করা file থেকে হিসাব করা সারসংক্ষেপ। Audit warning দেখতে <strong>Register ও Rules</strong> page-এ যান; এরপর <strong>Setup page</strong>-এ fund year অনুযায়ী Bank Interest ও Investment Profit বসান।</p><h4>Column Mapping</h4><p>Column-গুলো auto-detect করা হয়েছে। কোনোটি ভুল হলে dropdown থেকে ঠিক করে দিন — হিসাব সঙ্গে সঙ্গে update হবে। যে তথ্য file-এ নেই, সেখানে “— নেই —” রাখুন।</p>
       <div class="instruction-actions"><button class="btn navy" type="button" data-goto="upload">Upload page-এ যান →</button></div>
     </div>
   </details>
@@ -1875,7 +2073,7 @@
   </details>
   <details class="card instruction-topic" id="instruction-access" data-instruction-topic="access">
     <summary>Access ও Users — Login, Sync ও Role</summary>
-    <div class="instruction-body"><h4>Cloud Sync কী সেভ করে</h4><p>Firebase project <strong>omc-pf-settlement</strong> তৈরি ও software-এর সঙ্গে <strong>আগে থেকেই সংযুক্ত</strong> — কোনো config paste করতে হবে না, শুধু নিচে <strong>Login</strong> করুন। Login করলে upload করা Excel ডাটা, Setup (fund year অনুযায়ী Bank Interest/Investment Profit), প্রতিটি কর্মীর Settlement Date, কারণ, Membership তারিখ, advance/nominee/tax/certificate তথ্য ও Trustee-দের নাম <strong>Cloud-এ সেভ</strong> থাকবে এবং একই workspace-এ login করা অন্য user-এর screen-এ <strong>realtime</strong> update দেখাবে। Login না করলে software আগের মতোই সম্পূর্ণ local/offline চলবে — কোনো ডাটা কোথাও যাবে না। <strong>ডেমো ডাটা কখনো Cloud-এ সেভ হয় না।</strong></p><h4>Login ও Sign up</h4><p>সবচেয়ে সহজ: <strong>“Google দিয়ে Login”</strong> চাপুন। অথবা email/password দিয়ে login করুন; account না থাকলে একই email/password বসিয়ে <strong>“নতুন account খুলুন (Sign up)”</strong> চাপলেই account তৈরি হয়ে login হয়ে যাবে।</p><h4>Manual Save / Load</h4><p> — পরিবর্তনের ~১ সেকেন্ডের মধ্যে নিজে নিজে সেভ হয়, অন্য user-এর পরিবর্তন সঙ্গে সঙ্গে আসে।</p><h4>অন্য Firebase project (Advanced)</h4><p>Default project <strong>omc-pf-settlement</strong>-ই ব্যবহার হবে। শুধু অন্য project-এ যেতে চাইলে এখানে তার config paste করুন — override শুধু এই device-এ সেভ থাকবে। “Default project-এ ফিরুন” চাপলে আবার omc-pf-settlement-এ ফিরে যাবেন।</p><h4>Firebase config সংরক্ষণ</h4><p>অথবা নিচের ঘরগুলোতে আলাদা করে বসান। Config এই device-এর browser-এ (localStorage) থাকে — password কখনো সেভ হয় না।</p><h4>Firebase setup ও Rules কোথায় পাবেন</h4><p>Access ও Users page-এর নিচে <strong>“Firebase setup ও Realtime Database Rules”</strong> অংশটি খুললেই setup-এর ধাপ, Rules JSON ও Copy button পাবেন। Rules বদলাতে হলে সেখান থেকে copy করে Firebase Console → Realtime Database → Rules-এ paste করে Publish করুন।</p><h4>কাউকে Access দেওয়ার ধাপ</h4><ol><li>নতুন user এই software-এর <strong>Access ও Users</strong> page-এ এসে Google অথবা email/password দিয়ে Sign up/Login করবেন।</li><li>Login-এর পর তাঁর panel-এ নিজের <strong>UID</strong> দেখাবে; তিনি UID ও email admin-কে দেবেন।</li><li>Admin Access ও Users page-এর <strong>Workspace Members</strong> অংশে UID, email ও role বসিয়ে <strong>Member যোগ করুন</strong> চাপবেন।</li><li>User refresh বা আবার Login করলেই role অনুযায়ী ডাটা দেখতে/বদলাতে পারবেন।</li></ol><p><strong>Admin</strong> member ও role বদলাতে পারেন, <strong>Editor</strong> ডাটা দেখতে ও বদলাতে পারেন, <strong>Viewer</strong> শুধু দেখতে পারেন। প্রথম Login করা user-ই workspace admin হবেন — তাই অন্য কাউকে Login করতে বলার আগে নিজে Login করে admin হয়ে নিন।</p><h4>Sync, Manual Save ও Conflict</h4><p>Login থাকলে পরিবর্তনের প্রায় ১ সেকেন্ডের মধ্যে Cloud-এ সেভ হয় এবং অন্য member-এর screen-এ realtime update আসে। দরকার হলে <strong>এখনই Cloud-এ সেভ</strong> বা <strong>Cloud থেকে এখনই লোড</strong> ব্যবহার করুন। Cloud ও local ডাটা আলাদা হলে Access page-এ কোন সংস্করণ রাখবেন তা বেছে নিতে হবে; সিদ্ধান্ত না নেওয়া পর্যন্ত sync বন্ধ থাকবে। ডেমো ডাটা কখনো Cloud-এ সেভ হয় না।</p>
+    <div class="instruction-body"><h4>Cloud Sync কী সেভ করে</h4><p>Firebase project <strong>omc-pf-settlement</strong> তৈরি ও software-এর সঙ্গে <strong>আগে থেকেই সংযুক্ত</strong> — কোনো config paste করতে হবে না — software খুললেই প্রথমে <strong>Sign In screen</strong> আসবে। Sign In ও admin অনুমতির পর upload করা Excel ডাটা, Setup (fund year অনুযায়ী Bank Interest/Investment Profit), প্রতিটি কর্মীর Settlement Date, কারণ, Membership তারিখ, advance/nominee/tax/certificate তথ্য ও Trustee-দের নাম <strong>Cloud-এ সেভ</strong> থাকবে এবং একই workspace-এ login করা অন্য user-এর screen-এ <strong>realtime</strong> update দেখাবে। Sign In না করলে বা admin অনুমতি না থাকলে software-এর কোনো page/data দেখা যাবে না। <strong>ডেমো ডাটা কখনো Cloud-এ সেভ হয় না।</strong></p><h4>Sign In, Create Account ও Password Recover</h4><p>Software খুললেই প্রথমে <strong>Sign In screen</strong> আসবে। <strong>Sign In</strong> tab-এ email/password অথবা <strong>Google</strong> দিয়ে ঢুকুন। নতুন হলে <strong>Create Account</strong> tab-এ email, password ও confirm দিয়ে account খুলুন — তারপর অনুমতির অপেক্ষার screen-এ দেখানো <strong>UID admin-কে পাঠান</strong>; admin member যোগ করলেই screen নিজে নিজে খুলে যাবে। Password ভুলে গেলে <strong>Forgot Password</strong> tab-এ account-এর email/Gmail বসালে ওই email-এ <strong>reset link</strong> যাবে (inbox ও Spam/Junk দেখুন) — link থেকে নতুন password বসিয়ে আবার Sign In করুন। ভেতরে ঢোকার পর <strong>Access ও Users</strong> page-এর “আমার Account” অংশ থেকে <strong>Password Change</strong> করা যাবে (বর্তমান password লাগবে); Google account-এর password Google-ই পরিচালনা করে।</p><h4>Manual Save / Load</h4><p> — পরিবর্তনের ~১ সেকেন্ডের মধ্যে নিজে নিজে সেভ হয়, অন্য user-এর পরিবর্তন সঙ্গে সঙ্গে আসে।</p><h4>অন্য Firebase project (Advanced)</h4><p>Default project <strong>omc-pf-settlement</strong>-ই ব্যবহার হবে। শুধু অন্য project-এ যেতে চাইলে এখানে তার config paste করুন — override শুধু এই device-এ সেভ থাকবে। “Default project-এ ফিরুন” চাপলে আবার omc-pf-settlement-এ ফিরে যাবেন।</p><h4>Firebase config সংরক্ষণ</h4><p>অথবা নিচের ঘরগুলোতে আলাদা করে বসান। Config এই device-এর browser-এ (localStorage) থাকে — password কখনো সেভ হয় না।</p><h4>Firebase setup ও Rules কোথায় পাবেন</h4><p>Access ও Users page-এর নিচে <strong>“Firebase setup ও Realtime Database Rules”</strong> অংশটি খুললেই setup-এর ধাপ, Rules JSON ও Copy button পাবেন। Rules বদলাতে হলে সেখান থেকে copy করে Firebase Console → Realtime Database → Rules-এ paste করে Publish করুন।</p><h4>কাউকে Access দেওয়ার ধাপ</h4><ol><li>নতুন user software খুলে প্রথম screen-এ <strong>Create Account</strong> (email/password) অথবা Google দিয়ে Sign In করবেন।</li><li>অনুমতির অপেক্ষার screen-এ তাঁর নিজের <strong>UID</strong> দেখাবে; তিনি UID ও email admin-কে দেবেন।</li><li>Admin Access ও Users page-এর <strong>Workspace Members</strong> অংশে UID, email ও role বসিয়ে <strong>Member যোগ করুন</strong> চাপবেন।</li><li>অনুমতি পেলেই তাঁর screen নিজে নিজে খুলে যাবে — role অনুযায়ী ডাটা দেখতে/বদলাতে পারবেন।</li></ol><p><strong>Admin</strong> member ও role বদলাতে পারেন, <strong>Editor</strong> ডাটা দেখতে ও বদলাতে পারেন, <strong>Viewer</strong> শুধু দেখতে পারেন। প্রথম Login করা user-ই workspace admin হবেন — তাই অন্য কাউকে Login করতে বলার আগে নিজে Login করে admin হয়ে নিন।</p><h4>Sync, Manual Save ও Conflict</h4><p>Login থাকলে পরিবর্তনের প্রায় ১ সেকেন্ডের মধ্যে Cloud-এ সেভ হয় এবং অন্য member-এর screen-এ realtime update আসে। দরকার হলে <strong>এখনই Cloud-এ সেভ</strong> বা <strong>Cloud থেকে এখনই লোড</strong> ব্যবহার করুন। Cloud ও local ডাটা আলাদা হলে Access page-এ কোন সংস্করণ রাখবেন তা বেছে নিতে হবে; সিদ্ধান্ত না নেওয়া পর্যন্ত sync বন্ধ থাকবে। ডেমো ডাটা কখনো Cloud-এ সেভ হয় না।</p>
       <div class="instruction-actions"><button class="btn navy" type="button" data-goto="access">Access ও Users page-এ যান →</button></div>
     </div>
   </details>
@@ -9498,9 +9696,10 @@ $('templateBtn').addEventListener('click',function(){
    Built-in default project omc-pf-settlement (created for this
    software; web config is not a secret — security is Firebase
    Auth + member-only Database Rules). A config saved on this
-   device (Advanced panel) overrides the default. Until login the
-   software works exactly as before, fully local/offline. After
-   login, the full app state (uploaded sheets, setup, per-employee
+   device (Advanced panel) overrides the default. The app is behind
+   a full-screen security gate: nothing renders until the user is
+   signed in AND approved as a workspace member. After that, the
+   full app state (uploaded sheets, setup, per-employee
    overrides) is saved to the user's OWN Firebase Realtime Database
    at workspaces/{workspaceId}/state as a JSON payload string (a
    string, because employee keys may contain characters RTDB forbids
@@ -9559,7 +9758,8 @@ var CLOUD={
   lastRemoteUpdatedAt:0,lastPayload:'',dirty:false,saving:false,
   saveTimer:null,lastAction:'তথ্য পরিবর্তন',initialSyncDone:false,
   applyingRemote:false,pendingRemote:null,conflictOpen:false,
-  members:{},pollTimer:null,refs:[],authUnsub:null,loadArmed:false
+  members:{},pollTimer:null,refs:[],authUnsub:null,loadArmed:false,
+  gateState:'checking',membershipDenied:false,gateHintTimer:null
 };
 function cloudEl(id){return document.getElementById(id);}
 function cloudTime(ts){
@@ -9586,7 +9786,69 @@ function cloudNotice(msg){
   var n=cloudEl('cloudNotice');
   if(n){n.textContent=msg||'';n.classList.toggle('hidden',!msg);}
 }
-function cloudMsg(html){var m=cloudEl('cloudMsg'); if(m) m.innerHTML=html||'';}
+function cloudMsg(html){
+  var m=cloudEl('cloudMsg'); if(m) m.innerHTML=html||'';
+  var g=cloudEl('gateMsg'); if(g) g.innerHTML=html||'';
+}
+/* ---------- full-screen security gate ---------- */
+function cloudGateShow(state){
+  CLOUD.gateState=state;
+  var map={checking:'gateChecking',auth:'gateAuth',waiting:'gateWaiting',error:'gateError'};
+  Object.keys(map).forEach(function(k){
+    var el=cloudEl(map[k]);
+    if(el) el.classList.toggle('hidden',k!==state);
+  });
+  document.body.classList.toggle('auth-locked',state!=='open');
+  var hint=cloudEl('gateCheckingHint');
+  if(CLOUD.gateHintTimer){clearTimeout(CLOUD.gateHintTimer);CLOUD.gateHintTimer=null;}
+  if(state==='checking'){
+    if(hint) hint.classList.add('hidden');
+    CLOUD.gateHintTimer=setTimeout(function(){
+      if(CLOUD.gateState==='checking'&&hint) hint.classList.remove('hidden');
+    },12000);
+  }
+  if(state==='auth'){
+    var email=cloudEl('cloudEmail');
+    if(email&&!email.value) setTimeout(function(){try{email.focus();}catch(e){}},60);
+  }
+}
+function cloudAuthTab(name){
+  if(['signin','create','forgot'].indexOf(name)<0) name='signin';
+  /* carry the typed email across tabs so recover/create need no retyping */
+  var emails=['cloudEmail','createEmail','forgotEmail'];
+  var typed='';
+  emails.forEach(function(id){var el=cloudEl(id);if(el&&el.value.trim()) typed=el.value.trim();});
+  if(typed) emails.forEach(function(id){var el=cloudEl(id);if(el&&!el.value.trim()) el.value=typed;});
+  ['signin','create','forgot'].forEach(function(k){
+    var tab=cloudEl('gateTab-'+k),panel=cloudEl('gatePanel-'+k);
+    if(tab) tab.setAttribute('aria-selected',k===name?'true':'false');
+    if(panel) panel.classList.toggle('hidden',k!==name);
+  });
+  cloudMsg('');
+}
+function cloudValidEmail(email){return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(email||'').trim());}
+function cloudProviderInfo(user){
+  var ids=((user&&user.providerData)||[]).map(function(x){return x&&x.providerId;});
+  return {password:ids.indexOf('password')>=0,google:ids.indexOf('google.com')>=0,ids:ids};
+}
+function cloudProviderLabel(user){
+  var info=cloudProviderInfo(user),parts=[];
+  if(info.google) parts.push('Google');
+  if(info.password) parts.push('Email/Password');
+  return parts.length?parts.join(' + '):'Email/Password';
+}
+function cloudBusy(btn,busyText){
+  if(!btn) return function(){};
+  var old=btn.innerHTML;
+  btn.disabled=true;btn.innerHTML=esc(busyText);
+  return function(){btn.disabled=false;btn.innerHTML=old;};
+}
+function cloudClearPasswords(){
+  ['cloudPassword','createPassword','createConfirm',
+   'changeCurrent','changeNew','changeConfirm'].forEach(function(id){
+    var el=cloudEl(id); if(el) el.value='';
+  });
+}
 /* Firebase UIDs are long random strings — never show them in full.
    Everywhere a UID appears it is a small muted badge (first 6 + … +
    last 4); the full UID is in the hover title and behind Copy. */
@@ -9779,23 +10041,32 @@ function cloudUpdateUserUI(){
   var note=cloudEl('cloudAdminNote');
   if(note) note.classList.toggle('hidden',!!CLOUD.role);
   var info=cloudEl('cloudUserInfo');
-  var loginBtn=cloudEl('cloudLoginBtn'),logoutBtn=cloudEl('cloudLogoutBtn');
-  var googleBtn=cloudEl('cloudGoogleBtn'),signupBtn=cloudEl('cloudSignupBtn');
+  var changeBox=cloudEl('cloudChangeBox'),googleNote=cloudEl('cloudGooglePwNote');
   if(CLOUD.user){
-    if(info) info.innerHTML='Login: <strong>'+esc(CLOUD.user.email||CLOUD.user.displayName||'')+'</strong>'+
-      (CLOUD.role?' · Role: <strong>'+esc(CLOUD.role)+'</strong>':'')+
-      '<br><span class="muted">নিজের UID — admin-কে পাঠাতে Copy চাপুন:</span> '+
-      uidBadgeHtml(CLOUD.user.uid);
-    if(loginBtn) loginBtn.classList.add('hidden');
-    if(googleBtn) googleBtn.classList.add('hidden');
-    if(signupBtn) signupBtn.classList.add('hidden');
-    if(logoutBtn) logoutBtn.classList.remove('hidden');
+    var prov=cloudProviderInfo(CLOUD.user);
+    var who='<span class="who">Sign In: <strong>'+
+      esc(CLOUD.user.email||CLOUD.user.displayName||'')+'</strong></span>'+
+      '<span>পদ্ধতি: <strong>'+esc(cloudProviderLabel(CLOUD.user))+'</strong></span>'+
+      (CLOUD.role?'<span>Role: <strong>'+esc(CLOUD.role)+'</strong></span>'
+        :'<span class="cloud-pill warn">অনুমতির অপেক্ষায়</span>')+
+      '<span>'+uidBadgeHtml(CLOUD.user.uid)+'</span>';
+    if(info) info.innerHTML=who;
+    var gateInfo=cloudEl('gateUserInfo');
+    if(gateInfo) gateInfo.innerHTML='Sign In: <strong>'+
+      esc(CLOUD.user.email||CLOUD.user.displayName||'')+'</strong> ('+
+      esc(cloudProviderLabel(CLOUD.user))+')<br>'+uidBadgeHtml(CLOUD.user.uid);
+    /* Password Change only for email/password accounts; Google-only
+       accounts keep their password with Google. */
+    if(changeBox) changeBox.classList.toggle('hidden',!prov.password);
+    if(googleNote) googleNote.classList.toggle('hidden',!(prov.google&&!prov.password));
+    /* The app opens only for an approved workspace member. */
+    if(CLOUD.role) cloudGateShow('open');
+    else cloudGateShow(CLOUD.membershipDenied?'waiting':'checking');
   }else{
     if(info) info.textContent='Login করা নেই।';
-    if(loginBtn) loginBtn.classList.remove('hidden');
-    if(googleBtn) googleBtn.classList.remove('hidden');
-    if(signupBtn) signupBtn.classList.remove('hidden');
-    if(logoutBtn) logoutBtn.classList.add('hidden');
+    if(changeBox) changeBox.classList.add('hidden');
+    if(googleNote) googleNote.classList.add('hidden');
+    cloudGateShow('auth');
   }
 }
 function cloudProjectLabel(){
@@ -9810,7 +10081,10 @@ function cloudRenderProjectInfo(){
 }
 function initFirebase(cfg){
   if(!cloudSdkReady()){
-    cloudSetStatus('error','Firebase SDK লোড হয়নি (internet সংযোগ যাচাই করুন) — software local-ভাবেই চলছে, কোনো ডাটা হারায়নি।');
+    cloudSetStatus('error','Firebase SDK লোড হয়নি — internet সংযোগ যাচাই করুন।');
+    var ge=cloudEl('gateErrorText');
+    if(ge) ge.textContent='Firebase সংযোগ তৈরি হয়নি — internet সংযোগ যাচাই করে আবার চেষ্টা করুন। নিরাপত্তার জন্য Sign In ছাড়া software খুলবে না।';
+    cloudGateShow('error');
     return Promise.resolve(false);
   }
   var existing=null;
@@ -9834,16 +10108,18 @@ function initFirebase(cfg){
     if(CLOUD.authUnsub) CLOUD.authUnsub();
     CLOUD.authUnsub=CLOUD.auth.onAuthStateChanged(function(user){
       CLOUD.user=user||null;
-      CLOUD.role=null;CLOUD.initialSyncDone=false;CLOUD.pendingRemote=null;
+      CLOUD.role=null;CLOUD.membershipDenied=false;
+      CLOUD.initialSyncDone=false;CLOUD.pendingRemote=null;
       cloudHideConflict();
+      cloudClearPasswords();
       cloudUpdateUserUI();
       cloudUnsubscribeKeepConn();
       if(!user){
-        cloudSetStatus('login','Cloud ডাটার জন্য Access ও Users page থেকে Login করুন।');
+        cloudSetStatus('login','Sign In ও admin অনুমতি ছাড়া software খুলবে না।');
         renderCloudMembers();renderCloudAudit([]);
         return;
       }
-      cloudSetStatus('syncing','Login হয়েছে — workspace অনুমতি যাচাই হচ্ছে…');
+      cloudSetStatus('syncing','Sign In হয়েছে — workspace অনুমতি যাচাই হচ্ছে…');
       ensureMembership();
     });
     return true;
@@ -9886,8 +10162,8 @@ function bootstrapAdmin(uid,email){
       onMembership('admin');
     })
     .catch(function(){
-      CLOUD.role=null;cloudUpdateUserUI();
-      cloudSetStatus('waiting','আপনি এখনো এই workspace-এর member নন। উপরে দেখানো নিজের UID admin-কে দিন — তিনি যোগ করলেই ডাটা নিজে নিজে লোড হবে। ততক্ষণ local কাজ চলবে, Cloud-এ কিছু সেভ হবে না।');
+      CLOUD.role=null;CLOUD.membershipDenied=true;cloudUpdateUserUI();
+      cloudSetStatus('waiting','আপনি এখনো এই workspace-এর member নন। নিজের UID admin-কে দিন — তিনি যোগ করলেই software নিজে নিজে খুলে যাবে।');
       cloudMsg('Workspace <strong>'+esc(CLOUD.workspaceId)+'</strong>-এ আপনার access নেই। '+
         'Admin-কে আপনার UID পাঠান (Copy চাপলেই পুরোটা copy হবে): '+uidBadgeHtml(uid)+
         ' <span class="muted">('+esc(email)+')</span>।');
@@ -9906,7 +10182,7 @@ function bootstrapAdmin(uid,email){
     });
 }
 function onMembership(role){
-  CLOUD.role=role;
+  CLOUD.role=role;CLOUD.membershipDenied=false;
   cloudUpdateUserUI();
   cloudSetStatus(role==='viewer'?'viewer':'connected',
     'সংযুক্ত — '+(CLOUD.user?CLOUD.user.email:'')+' ('+role+'), workspace: '+CLOUD.workspaceId+
@@ -9932,8 +10208,8 @@ function subscribeWorkspace(){
     CLOUD.members=snap.val()||{};
     var mine=CLOUD.user?CLOUD.members[CLOUD.user.uid]:null;
     if(CLOUD.user&&!mine){
-      CLOUD.role=null;cloudUpdateUserUI();
-      cloudSetStatus('waiting','আপনাকে workspace থেকে সরিয়ে দেওয়া হয়েছে — Cloud sync বন্ধ। Local ডাটা আগের মতোই আছে।');
+      CLOUD.role=null;CLOUD.membershipDenied=true;cloudUpdateUserUI();
+      cloudSetStatus('waiting','আপনাকে workspace থেকে সরিয়ে দেওয়া হয়েছে — software বন্ধ করে দেওয়া হয়েছে। Admin আবার যোগ করলেই খুলবে।');
       cloudUnsubscribeKeepConn();
       renderCloudMembers();return;
     }
@@ -10057,7 +10333,7 @@ function scheduleSave(action){
 }
 function saveNow(action,force){
   if(!CLOUD.db||!CLOUD.user){
-    cloudMsg('<span class="err">আগে Login করুন — তারপর Cloud-এ সেভ হবে।</span>');
+    cloudMsg('<span class="err">আগে Sign In করুন — তারপর Cloud-এ সেভ হবে।</span>');
     return Promise.resolve(false);
   }
   if(!cloudCanWrite()){
@@ -10103,7 +10379,7 @@ function saveNow(action,force){
 }
 function loadFromCloudNow(){
   if(!CLOUD.db||!CLOUD.user){
-    cloudMsg('<span class="err">আগে Login করুন — তারপর Cloud থেকে লোড হবে।</span>');
+    cloudMsg('<span class="err">আগে Sign In করুন — তারপর Cloud থেকে লোড হবে।</span>');
     return;
   }
   if(!CLOUD.role){
@@ -10162,7 +10438,7 @@ function renderCloudMembers(){
       '<label class="field">Role<select id="cloudNewRole"><option value="editor">editor — দেখতে ও বদলাতে পারবেন</option>'+
       '<option value="viewer">viewer — শুধু দেখতে পারবেন</option><option value="admin">admin — member-ও বদলাতে পারবেন</option></select></label>'+
       '</div><div class="cloud-actions"><button class="btn navy" type="button" id="cloudAddMemberBtn">Member যোগ করুন</button>'+
-      '<span class="small muted">তিনি Google অথবা email/password (Sign up) দিয়ে একবার login করে UID badge-এর Copy চেপে পুরো UID পাঠাবেন।</span></div>';
+      '<span class="small muted">তিনি প্রথম screen-এ Create Account/Google Sign In করে, অনুমতির অপেক্ষার screen থেকে UID badge-এর Copy চেপে পুরো UID পাঠাবেন।</span></div>';
   }
   box.innerHTML=html;
   box.querySelectorAll('[data-cloud-role]').forEach(function(sel){
@@ -10199,7 +10475,7 @@ function renderCloudMembers(){
     CLOUD.db.ref(cloudWsPath()+'/members/'+uid).set({email:email,role:role})
       .then(function(){
         cloudMsg('<strong>'+esc(email)+'</strong> ('+esc(role)+') member হিসেবে যোগ হয়েছেন। '+
-          'তিনি login করলেই ডাটা দেখতে পাবেন।');
+          'অনুমতি পেলেই তাঁর screen নিজে নিজে খুলে যাবে।');
         cloudEl('cloudNewUid').value='';cloudEl('cloudNewEmail').value='';
       })
       .catch(function(err){cloudMsg('<span class="err">Member যোগ করা যায়নি: '+esc(err&&err.message||err)+'</span>');});
@@ -10339,8 +10615,8 @@ cloudEl('cloudSaveConfigBtn').addEventListener('click',function(){
   cloudStorageSet('pfCloudConfig',JSON.stringify(cfg));
   cloudStorageSet('pfCloudWorkspace',ws);
   cloudFillConfigFields(cfg);
-  cloudMsg('Config এই device-এ সেভ হয়েছে (project: <strong>'+esc(cfg.projectId)+'</strong>)। এখন Google অথবা email/password দিয়ে <strong>Login</strong> করুন।');
-  cloudSetStatus('login','Firebase project '+cfg.projectId+' সংযুক্ত — Cloud ডাটা পেতে Login করুন।');
+  cloudMsg('Config এই device-এ সেভ হয়েছে (project: <strong>'+esc(cfg.projectId)+'</strong>)। এখন প্রথম screen থেকে <strong>Sign In</strong> করুন।');
+  cloudSetStatus('login','Firebase project '+cfg.projectId+' সংযুক্ত — Sign In করুন।');
   initFirebase(cfg);
 });
 cloudEl('cloudClearConfigBtn').addEventListener('click',function(){
@@ -10362,14 +10638,14 @@ cloudEl('cloudClearConfigBtn').addEventListener('click',function(){
     CLOUD.workspaceId='omc-pf-main';
     cloudEl('cloudWorkspaceId').value='omc-pf-main';
     cloudStorageRemove('pfCloudConfig');cloudStorageRemove('pfCloudWorkspace');
-    ['cloudConfigText','cloudEmail','cloudPassword'].forEach(function(id){
+    ['cloudConfigText','cloudEmail','cloudPassword','createEmail','forgotEmail'].forEach(function(id){
       cloudEl(id).value='';
     });
     cloudFillConfigFields(CLOUD_DEFAULT_CONFIG);
     cloudUpdateUserUI();renderCloudMembers();renderCloudAudit([]);
     cloudHideConflict();cloudNotice('');
-    cloudSetStatus('login','Default project omc-pf-settlement-এ ফেরা হয়েছে — Cloud ডাটা পেতে Login করুন। Local ডাটা আগের মতোই আছে।');
-    cloudMsg('Override মুছে <strong>default project omc-pf-settlement</strong>-এ ফেরা হয়েছে। এখন Login করুন।');
+    cloudSetStatus('login','Default project omc-pf-settlement-এ ফেরা হয়েছে — Sign In করুন।');
+    cloudMsg('Override মুছে <strong>default project omc-pf-settlement</strong>-এ ফেরা হয়েছে। এখন Sign In করুন।');
     initFirebase(cleanFirebaseConfig(CLOUD_DEFAULT_CONFIG));
   };
   if(CLOUD.auth){
@@ -10379,66 +10655,106 @@ cloudEl('cloudClearConfigBtn').addEventListener('click',function(){
   }else finish();
 });
 function cloudAuthReady(){
-  if(CLOUD.auth) return true;
-  cloudMsg('<span class="err">Firebase সংযোগ তৈরি হয়নি — internet যাচাই করে page reload করুন। Local কাজ চালিয়ে যাওয়া যাবে।</span>');
+  if(CLOUD.auth){
+    if(typeof navigator!=='undefined'&&navigator.onLine===false){
+      cloudMsg('<span class="err">Internet সংযোগ নেই — সংযোগ ফিরলে আবার চেষ্টা করুন। Sign In ছাড়া software খুলবে না।</span>');
+      return false;
+    }
+    return true;
+  }
+  cloudMsg('<span class="err">Firebase সংযোগ তৈরি হয়নি — internet যাচাই করে আবার চেষ্টা করুন।</span>');
+  cloudGateShow('error');
   return false;
 }
 function cloudAuthErrorText(err,verb){
   var code=err&&err.code||'';
   if(code==='auth/invalid-credential'||code==='auth/wrong-password')
-    return verb+' হয়নি — email/password মেলেনি। Account না থাকলে “নতুন account খুলুন (Sign up)” চাপুন।';
+    return verb+' হয়নি — email/password মেলেনি। Password ভুলে গেলে “Forgot Password” tab থেকে email দিয়ে recover করুন; account না থাকলে “Create Account” করুন।';
   if(code==='auth/user-not-found')
-    return verb+' হয়নি — এই email-এর account নেই। “নতুন account খুলুন (Sign up)” দিয়ে account খুলুন, অথবা Google দিয়ে Login করুন।';
+    return verb+' হয়নি — এই email-এর account নেই। “Create Account” tab থেকে account খুলুন, অথবা Google দিয়ে Sign In করুন।';
   if(code==='auth/email-already-in-use')
-    return 'এই email-এর account আগেই আছে — password দিয়ে “Email দিয়ে Login” করুন, অথবা Google দিয়ে Login করুন।';
+    return 'এই email-এর account আগেই আছে — “Sign In” tab থেকে password দিয়ে ঢুকুন, password ভুলে গেলে “Forgot Password” থেকে recover করুন, অথবা Google দিয়ে Sign In করুন।';
   if(code==='auth/weak-password')
     return 'Password দুর্বল — কমপক্ষে ৬ অক্ষরের শক্ত password দিন।';
-  if(code==='auth/invalid-email')
+  if(code==='auth/invalid-email'||code==='auth/missing-email')
     return 'Email ঠিকানা ঠিক নয় — যাচাই করে আবার বসান।';
+  if(code==='auth/missing-password')
+    return 'Password বসান।';
+  if(code==='auth/user-disabled')
+    return 'এই account বন্ধ (disable) করা আছে — admin-এর সঙ্গে যোগাযোগ করুন।';
+  if(code==='auth/requires-recent-login')
+    return verb+' হয়নি — নিরাপত্তার জন্য আবার Sign In করে চেষ্টা করুন।';
+  if(code==='auth/expired-action-code'||code==='auth/invalid-action-code')
+    return 'Reset link-টির মেয়াদ শেষ বা link ঠিক নেই — “Forgot Password” থেকে নতুন link পাঠান।';
   if(code==='auth/operation-not-allowed')
     return verb+' হয়নি — Firebase Authentication-এ এই পদ্ধতি চালু নেই।';
   if(code==='auth/network-request-failed')
-    return verb+' হয়নি — internet সংযোগ পাওয়া যাচ্ছে না। Local কাজ চালিয়ে যাওয়া যাবে।';
+    return verb+' হয়নি — internet সংযোগ পাওয়া যাচ্ছে না। সংযোগ ফিরলে আবার চেষ্টা করুন।';
   if(code==='auth/too-many-requests')
-    return 'অনেকবার ভুল চেষ্টা হয়েছে — কিছুক্ষণ অপেক্ষা করে আবার চেষ্টা করুন।';
+    return 'অনেকবার ভুল চেষ্টা হয়েছে — কিছুক্ষণ অপেক্ষা করে আবার চেষ্টা করুন, অথবা “Forgot Password” থেকে recover করুন।';
   if(code==='auth/popup-closed-by-user'||code==='auth/cancelled-popup-request')
-    return 'Google login-এর window বন্ধ হয়ে গেছে — আবার “Google দিয়ে Login” চাপুন।';
+    return 'Google Sign In-এর window বন্ধ হয়ে গেছে — আবার “Google দিয়ে Sign In” চাপুন।';
   if(code==='auth/popup-blocked')
-    return 'Browser Google login-এর popup আটকে দিয়েছে — popup allow করে আবার চেষ্টা করুন, অথবা email/password দিয়ে Login করুন।';
+    return 'Browser Google Sign In-এর popup আটকে দিয়েছে — popup allow করে আবার চেষ্টা করুন, অথবা email/password দিয়ে Sign In করুন।';
   if(code==='auth/unauthorized-domain')
-    return 'এই domain থেকে Google login অনুমোদিত নয় — Firebase Console → Authentication → Settings → Authorized domains-এ এই domain যোগ করতে হবে। ততক্ষণ email/password দিয়ে Login করুন।';
+    return 'এই domain থেকে Google Sign In অনুমোদিত নয় — Firebase Console → Authentication → Settings → Authorized domains-এ এই domain যোগ করতে হবে। ততক্ষণ email/password দিয়ে Sign In করুন।';
   if(code==='auth/account-exists-with-different-credential')
-    return 'এই email দিয়ে আগেই অন্য পদ্ধতিতে account আছে — সেই পদ্ধতিতে (email/password) Login করুন।';
+    return 'এই email দিয়ে আগেই অন্য পদ্ধতিতে account আছে — সেই পদ্ধতিতে (email/password) Sign In করুন।';
   return verb+' হয়নি: '+(err&&err.message||err);
 }
+/* gate tabs + password show/hide */
+document.querySelectorAll('[data-auth-tab]').forEach(function(btn){
+  btn.addEventListener('click',function(){cloudAuthTab(btn.getAttribute('data-auth-tab'));});
+});
+document.querySelectorAll('[data-pw-toggle]').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var input=cloudEl(btn.getAttribute('data-pw-toggle'));
+    if(!input) return;
+    var show=input.type==='password';
+    input.type=show?'text':'password';
+    btn.textContent=show?'লুকান':'দেখান';
+    btn.setAttribute('aria-pressed',show?'true':'false');
+    try{input.focus();}catch(e){}
+  });
+});
+cloudEl('gateRetryBtn').addEventListener('click',function(){window.location.reload();});
 cloudEl('cloudGoogleBtn').addEventListener('click',function(){
   if(!cloudAuthReady()) return;
+  var done=cloudBusy(this,'Google Sign In হচ্ছে…');
   var provider=new window.firebase.auth.GoogleAuthProvider();
   provider.setCustomParameters({prompt:'select_account'});
-  cloudSetStatus('syncing','Google দিয়ে Login হচ্ছে…');
+  cloudSetStatus('syncing','Google দিয়ে Sign In হচ্ছে…');
   CLOUD.auth.signInWithPopup(provider).then(function(){
-    cloudMsg('Google Login সফল — workspace অনুমতি যাচাই হচ্ছে…');
+    done();
+    cloudMsg('Google Sign In সফল — workspace অনুমতি যাচাই হচ্ছে…');
   }).catch(function(err){
-    var text=cloudAuthErrorText(err,'Google Login');
+    done();
+    var text=cloudAuthErrorText(err,'Google Sign In');
     cloudMsg('<span class="err">'+esc(text)+'</span>');
     cloudSetStatus('error',text);
   });
 });
 cloudEl('cloudSignupBtn').addEventListener('click',function(){
   if(!cloudAuthReady()) return;
-  var email=(cloudEl('cloudEmail').value||'').trim();
-  var password=cloudEl('cloudPassword').value||'';
-  if(!email||!password){
-    cloudMsg('<span class="err">নতুন account-এর জন্য email ও password (কমপক্ষে ৬ অক্ষর) বসান।</span>');return;
+  var email=(cloudEl('createEmail').value||'').trim();
+  var password=cloudEl('createPassword').value||'';
+  var confirm=cloudEl('createConfirm').value||'';
+  if(!cloudValidEmail(email)){
+    cloudMsg('<span class="err">সঠিক Email/Gmail বসান — password ভুলে গেলে এই email-এই recover link যাবে।</span>');return;
   }
   if(password.length<6){
     cloudMsg('<span class="err">Password কমপক্ষে ৬ অক্ষরের হতে হবে।</span>');return;
   }
+  if(password!==confirm){
+    cloudMsg('<span class="err">দুই জায়গার password মেলেনি — Confirm ঘরে হুবহু একই password লিখুন।</span>');return;
+  }
+  var done=cloudBusy(this,'Account তৈরি হচ্ছে…');
   cloudSetStatus('syncing','নতুন account খোলা হচ্ছে…');
   CLOUD.auth.createUserWithEmailAndPassword(email,password).then(function(){
-    cloudEl('cloudPassword').value='';
-    cloudMsg('<strong>Account তৈরি ও Login সফল</strong> — workspace অনুমতি যাচাই হচ্ছে…');
+    done();cloudClearPasswords();
+    cloudMsg('<strong>Account তৈরি ও Sign In সফল।</strong> এখন admin অনুমতি দিলেই software খুলবে — অনুমতির screen-এ দেখানো UID admin-কে পাঠান।');
   }).catch(function(err){
+    done();
     var text=cloudAuthErrorText(err,'Account খোলা');
     cloudMsg('<span class="err">'+esc(text)+'</span>');
     cloudSetStatus('error',text);
@@ -10448,34 +10764,116 @@ cloudEl('cloudLoginBtn').addEventListener('click',function(){
   if(!cloudAuthReady()) return;
   var email=(cloudEl('cloudEmail').value||'').trim();
   var password=cloudEl('cloudPassword').value||'';
-  if(!email||!password){
-    cloudMsg('<span class="err">Email ও password বসান।</span>');return;
+  if(!cloudValidEmail(email)){
+    cloudMsg('<span class="err">সঠিক Email/Gmail বসান।</span>');return;
   }
-  cloudSetStatus('syncing','Login হচ্ছে…');
+  if(!password){
+    cloudMsg('<span class="err">Password বসান। ভুলে গেলে “Forgot Password” tab থেকে recover করুন।</span>');return;
+  }
+  var done=cloudBusy(this,'Sign In হচ্ছে…');
+  cloudSetStatus('syncing','Sign In হচ্ছে…');
   CLOUD.auth.signInWithEmailAndPassword(email,password).then(function(){
-    cloudEl('cloudPassword').value='';
-    cloudMsg('Login সফল — workspace অনুমতি যাচাই হচ্ছে…');
+    done();cloudClearPasswords();
+    cloudMsg('Sign In সফল — workspace অনুমতি যাচাই হচ্ছে…');
   }).catch(function(err){
-    var text=cloudAuthErrorText(err,'Login');
+    done();
+    var text=cloudAuthErrorText(err,'Sign In');
     cloudMsg('<span class="err">'+esc(text)+'</span>');
     cloudSetStatus('error',text);
   });
 });
-['cloudEmail','cloudPassword'].forEach(function(id){
-  cloudEl(id).addEventListener('keydown',function(ev){
-    if(ev.key==='Enter'){ev.preventDefault();cloudEl('cloudLoginBtn').click();}
+function cloudSendReset(email,btn){
+  if(!cloudAuthReady()) return;
+  if(!cloudValidEmail(email)){
+    cloudMsg('<span class="err">সঠিক Email/Gmail বসান — account খোলার সময় যে email ব্যবহার করেছেন সেটাই।</span>');return;
+  }
+  var done=cloudBusy(btn,'Reset Link পাঠানো হচ্ছে…');
+  var success=function(){
+    done();
+    cloudMsg('<span class="ok">যদি এই email দিয়ে account থাকে, password reset link পাঠানো হয়েছে।</span> '+
+      '<strong>'+esc(email)+'</strong>-এর inbox দেখুন, না পেলে <strong>Spam/Junk</strong> folder-ও দেখুন। '+
+      'Link-এ click করে নতুন password বসিয়ে আবার Sign In করুন।');
+  };
+  CLOUD.auth.sendPasswordResetEmail(email).then(success).catch(function(err){
+    /* Never reveal whether an account exists for this email. */
+    if(err&&err.code==='auth/user-not-found'){success();return;}
+    done();
+    var text=cloudAuthErrorText(err,'Reset link পাঠানো');
+    cloudMsg('<span class="err">'+esc(text)+'</span>');
+  });
+}
+cloudEl('cloudResetBtn').addEventListener('click',function(){
+  cloudSendReset((cloudEl('forgotEmail').value||'').trim(),this);
+});
+cloudEl('cloudOwnResetBtn').addEventListener('click',function(){
+  if(!CLOUD.user||!CLOUD.user.email){
+    cloudMsg('<span class="err">আগে Sign In করুন।</span>');return;
+  }
+  cloudSendReset(CLOUD.user.email,this);
+});
+cloudEl('cloudChangeBtn').addEventListener('click',function(){
+  if(!cloudAuthReady()) return;
+  if(!CLOUD.user){
+    cloudMsg('<span class="err">আগে Sign In করুন — তারপর Password Change করা যাবে।</span>');return;
+  }
+  if(!cloudProviderInfo(CLOUD.user).password){
+    cloudMsg('<span class="err">আপনি Google দিয়ে Sign In করেছেন — এই account-এর password Google-ই পরিচালনা করে, এখানে বদলানো যাবে না।</span>');return;
+  }
+  var current=cloudEl('changeCurrent').value||'';
+  var next=cloudEl('changeNew').value||'';
+  var confirm=cloudEl('changeConfirm').value||'';
+  if(!current){
+    cloudMsg('<span class="err">বর্তমান password বসান। মনে না থাকলে নিচের Reset Link button ব্যবহার করুন।</span>');return;
+  }
+  if(next.length<6){
+    cloudMsg('<span class="err">নতুন password কমপক্ষে ৬ অক্ষরের হতে হবে।</span>');return;
+  }
+  if(next!==confirm){
+    cloudMsg('<span class="err">নতুন password দুই জায়গায় মেলেনি — Confirm ঘরে হুবহু একই password লিখুন।</span>');return;
+  }
+  if(next===current){
+    cloudMsg('<span class="err">নতুন password বর্তমান password-এর থেকে আলাদা হতে হবে।</span>');return;
+  }
+  var done=cloudBusy(this,'Password Change হচ্ছে…');
+  var credential=window.firebase.auth.EmailAuthProvider.credential(CLOUD.user.email,current);
+  CLOUD.user.reauthenticateWithCredential(credential).then(function(){
+    return CLOUD.user.updatePassword(next);
+  }).then(function(){
+    done();cloudClearPasswords();
+    cloudMsg('<span class="ok">Password Change সফল হয়েছে।</span> পরের বার নতুন password দিয়ে Sign In করুন।');
+  }).catch(function(err){
+    done();
+    var code=err&&err.code||'';
+    var text=(code==='auth/invalid-credential'||code==='auth/wrong-password')
+      ?'Password Change হয়নি — বর্তমান password মেলেনি। মনে না থাকলে Reset Link পাঠিয়ে email থেকে recover করুন।'
+      :cloudAuthErrorText(err,'Password Change');
+    cloudMsg('<span class="err">'+esc(text)+'</span>');
   });
 });
-cloudEl('cloudLogoutBtn').addEventListener('click',function(){
+[['cloudEmail','cloudLoginBtn'],['cloudPassword','cloudLoginBtn'],
+ ['createEmail','cloudSignupBtn'],['createPassword','cloudSignupBtn'],
+ ['createConfirm','cloudSignupBtn'],['forgotEmail','cloudResetBtn'],
+ ['changeCurrent','cloudChangeBtn'],['changeNew','cloudChangeBtn'],
+ ['changeConfirm','cloudChangeBtn']].forEach(function(pair){
+  var input=cloudEl(pair[0]);
+  if(input) input.addEventListener('keydown',function(ev){
+    if(ev.key==='Enter'){ev.preventDefault();cloudEl(pair[1]).click();}
+  });
+});
+function cloudSignOut(){
   if(CLOUD.saveTimer){clearTimeout(CLOUD.saveTimer);CLOUD.saveTimer=null;}
   var doLogout=function(){
+    cloudClearPasswords();
     if(CLOUD.auth) CLOUD.auth.signOut().catch(function(){});
+    else cloudGateShow('auth');
   };
-  if(CLOUD.dirty&&cloudCanWrite()&&localHasData()){
-    cloudMsg('Logout-এর আগে শেষ পরিবর্তন সেভ করা হচ্ছে…');
+  if(CLOUD.user&&CLOUD.dirty&&cloudCanWrite()&&localHasData()){
+    cloudMsg('Sign Out-এর আগে শেষ পরিবর্তন সেভ করা হচ্ছে…');
     saveNow(CLOUD.lastAction,true).then(doLogout);
   }else doLogout();
-});
+}
+cloudEl('cloudLogoutBtn').addEventListener('click',cloudSignOut);
+cloudEl('gateLogoutBtn').addEventListener('click',cloudSignOut);
 cloudEl('cloudSaveNowBtn').addEventListener('click',function(){
   if(CLOUD.conflictOpen){
     cloudMsg('<span class="err">আগে উপরের conflict-এ কোন ডাটা রাখবেন বেছে নিন।</span>');
@@ -10506,7 +10904,7 @@ window.addEventListener('offline',function(){
       var cfg=cleanFirebaseConfig(JSON.parse(raw));
       if(!validateFirebaseConfig(cfg).length){
         cloudFillConfigFields(cfg);
-        cloudSetStatus('login','Cloud ডাটার জন্য Access ও Users page থেকে Login করুন।');
+        cloudSetStatus('login','Sign In ও admin অনুমতি ছাড়া software খুলবে না।');
         initFirebase(cfg);
         return;
       }
@@ -10514,14 +10912,16 @@ window.addEventListener('offline',function(){
   }
   /* built-in default: omc-pf-settlement — no config paste needed */
   cloudFillConfigFields(CLOUD_DEFAULT_CONFIG);
-  cloudSetStatus('login','Cloud ডাটার জন্য Access ও Users page থেকে Login করুন।');
+  cloudSetStatus('login','Sign In ও admin অনুমতি ছাড়া software খুলবে না।');
   initFirebase(cleanFirebaseConfig(CLOUD_DEFAULT_CONFIG));
 })();
 /* exposed for verification (mocked-Firebase checks) */
 window.PFCloud={rules:CLOUD_RULES,defaultConfig:CLOUD_DEFAULT_CONFIG,
   parseConfig:parseFirebaseConfigText,
   validateConfig:validateFirebaseConfig,snapshot:snapshotState,
-  restore:restoreState,state:CLOUD,scheduleSave:scheduleSave,saveNow:saveNow};
+  restore:restoreState,state:CLOUD,scheduleSave:scheduleSave,saveNow:saveNow,
+  authTab:cloudAuthTab,gateShow:cloudGateShow,updateUserUI:cloudUpdateUserUI,
+  authErrorText:cloudAuthErrorText};
 </script>
 
 <script>
