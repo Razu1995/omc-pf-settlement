@@ -3557,11 +3557,12 @@ function fundYearPools(ny){
   var bank=round2(+ny.bankInterest||0),inv=round2(+ny.invProfit||0),
       other=round2(+ny.otherIncome||0);
   var companyExpenses=Math.max(0,round2(+ny.expenses||0));
-  var bankPool=round2(bank+other); /* expenses NOT deducted (Rule 19) */
+  var bankPool=bank; /* expenses NOT deducted (Rule 19) */
   return {bankInterest:bank,invProfit:inv,otherIncome:other,
     expenses:companyExpenses,companyExpenses:companyExpenses,
     grossIncome:round2(bank+inv+other),bankPool:bankPool,profitPool:inv,
-    amount:round2(bankPool+inv)}; /* distributable Net Income, no expense deduction */
+    otherPool:other,
+    amount:round2(bank+inv+other)}; /* distributable Net Income, no expense deduction */
 }
 function computeAllocations(){
   var baseType='total'; /* Rule 13 + Rule 21: PF+CPF whole amount, fixed */
@@ -3570,7 +3571,7 @@ function computeAllocations(){
   S.employees.forEach(function(e){
     e.netIncomeRecs=[];e.equalRecs=[];e.investmentEventRecs=[];
     e.allocatedInterest=0;e.netIncomeTotal=0;
-    e.bankInterestTotal=0;e.investmentProfitTotal=0;e.equalShareTotal=0;
+    e.bankInterestTotal=0;e.bankOnlyTotal=0;e.otherIncomeTotal=0;e.investmentProfitTotal=0;e.equalShareTotal=0;
     e.fundYearProfitTotal=0;e.investmentEventProfitTotal=0;
     e.allocatedProfit=0;e.advancedProfit=0;e.quickProfit=0;
     e.allocations=[];e.quickProfitRec=null;e.quickInterestRec=null;
@@ -3682,6 +3683,7 @@ function computeAllocations(){
     ny.grossIncome=pools.grossIncome;
     ny.bankPool=pools.bankPool;
     ny.profitPool=pools.profitPool;
+    ny.otherPool=pools.otherPool;
     ny.amount=pools.amount; /* distributable Net Income — Company-borne expenses not deducted */
     var july1=(ny.fundYearEnd-1)+'-07-01';
     var bases=S.employees.map(function(e){
@@ -3707,6 +3709,9 @@ function computeAllocations(){
     var profitAlloc=allocateByWeights(ny.profitPool,bases.map(function(b){
       return {key:b.emp.key,weight:b.totalWeighted};
     }));
+    var otherAlloc=allocateByWeights(ny.otherPool,bases.map(function(b){
+      return {key:b.emp.key,weight:b.totalWeighted};
+    }));
     ny.totalWeightedBase=bankAlloc.totalWeight;
     ny.totalYearEndBalance=bankAlloc.totalWeight;
     ny.totalProfitBase=bankAlloc.totalWeight;
@@ -3715,20 +3720,24 @@ function computeAllocations(){
     ny.eligibleCount=ny.bankEligibleCount;
     ny.bankAllocatedTotal=bankAlloc.allocatedTotal;
     ny.profitAllocatedTotal=profitAlloc.allocatedTotal;
-    ny.allocatedTotal=round2(bankAlloc.allocatedTotal+profitAlloc.allocatedTotal);
+    ny.otherAllocatedTotal=otherAlloc.allocatedTotal;
+    ny.allocatedTotal=round2(bankAlloc.allocatedTotal+profitAlloc.allocatedTotal+otherAlloc.allocatedTotal);
     ny.bankUnallocated=bankAlloc.unallocated;
     ny.profitUnallocated=profitAlloc.unallocated;
-    ny.unallocated=round2(bankAlloc.unallocated+profitAlloc.unallocated);
+    ny.otherUnallocated=otherAlloc.unallocated;
+    ny.unallocated=round2(bankAlloc.unallocated+profitAlloc.unallocated+otherAlloc.unallocated);
     ny.bankRate=bankAlloc.totalWeight>0?ny.bankPool/bankAlloc.totalWeight:0;
     ny.impliedRate=ny.bankRate; /* Bank component rate p.a. */
     ny.profitRate=bankAlloc.totalWeight>0?ny.profitPool/bankAlloc.totalWeight:0;
+    ny.otherRate=bankAlloc.totalWeight>0?ny.otherPool/bankAlloc.totalWeight:0;
     ny.netRate=bankAlloc.totalWeight>0?ny.amount/bankAlloc.totalWeight:0;
     bases.forEach(function(b){
       var bankAllocated=round2(bankAlloc.byKey[b.emp.key]||0);
       var profitAllocated=round2(profitAlloc.byKey[b.emp.key]||0);
-      var allocated=round2(bankAllocated+profitAllocated);
+      var otherAllocated=round2(otherAlloc.byKey[b.emp.key]||0);
+      var allocated=round2(bankAllocated+profitAllocated+otherAllocated);
       var rec={fundYearEnd:ny.fundYearEnd,poolAmount:ny.amount,
-        bankPool:ny.bankPool,profitPool:ny.profitPool,
+        bankPool:ny.bankPool,profitPool:ny.profitPool,otherPool:ny.otherPool,
         profitCutoffMonth:ny.profitCutoffMonth,profitCutoffKey:ny.profitCutoffKey,
         profitCutoffLabel:ny.profitCutoffLabel,
         openingBase:b.openingBase,weightedContrib:b.weightedContrib,
@@ -3743,13 +3752,15 @@ function computeAllocations(){
         profitBaseLabel:ny.profitBaseLabel,
         profitSharePct:profitAlloc.totalWeight>0&&b.yearEndBalance>0
           ?b.yearEndBalance/profitAlloc.totalWeight*100:0,
-        bankAllocated:bankAllocated,profitAllocated:profitAllocated,
+        bankAllocated:bankAllocated,profitAllocated:profitAllocated,otherAllocated:otherAllocated,
         allocated:allocated,impliedRate:ny.impliedRate,bankRate:ny.bankRate,
-        profitRate:ny.profitRate,netRate:ny.netRate,otherIncome:ny.otherIncome,
+        profitRate:ny.profitRate,otherRate:ny.otherRate,netRate:ny.netRate,otherIncome:ny.otherIncome,
         baseType:baseType,convention:convention,note:ny.note||''};
       b.emp.netIncomeRecs.push(rec);
       b.emp.allocations.push(rec);
-      b.emp.bankInterestTotal=round2(b.emp.bankInterestTotal+bankAllocated);
+      b.emp.bankOnlyTotal=round2((b.emp.bankOnlyTotal||0)+bankAllocated);
+      b.emp.otherIncomeTotal=round2((b.emp.otherIncomeTotal||0)+otherAllocated);
+      b.emp.bankInterestTotal=round2(b.emp.bankInterestTotal+bankAllocated+otherAllocated); /* legacy: Bank + Other credited interest */
       b.emp.fundYearProfitTotal=round2(b.emp.fundYearProfitTotal+profitAllocated);
       b.emp.investmentProfitTotal=round2(b.emp.investmentProfitTotal+profitAllocated);
       b.emp.netIncomeTotal=round2(b.emp.netIncomeTotal+allocated);
@@ -3833,11 +3844,14 @@ function partialWeightedBase(emp,iso,baseType,convention){
    Event would double-count (warned in Setup). */
 function interestPartsFor(emp,ov,settlementISO){
   var fy=settlementFundYear(settlementISO);
-  var bankInterest=0,investmentProfit=0,currentYearRec=null;
+  var bankInterest=0,bankOnly=0,otherIncome=0,investmentProfit=0,currentYearRec=null;
   var fundYearProfit=0,investmentEventProfit=0;
   (emp.netIncomeRecs||[]).forEach(function(r){
-    if(!settlementISO||settlementISO>=r.fundYearEnd+'-06-30')
-      bankInterest=round2(bankInterest+(r.bankAllocated||0));
+    if(!settlementISO||settlementISO>=r.fundYearEnd+'-06-30'){
+      bankOnly=round2(bankOnly+(r.bankAllocated||0));
+      otherIncome=round2(otherIncome+(r.otherAllocated||0));
+      bankInterest=round2(bankOnly+otherIncome); /* legacy payable line: Bank + Other */
+    }
     else if(fy&&r.fundYearEnd===fy.endYear) currentYearRec=r;
     /* investment component: time-weighted share payable even when
        PF Close is before the 30 June credit (Rule 13-V) */
@@ -3872,7 +3886,7 @@ function interestPartsFor(emp,ov,settlementISO){
     }
   }
   var estimate=round2(estimateBank+estimateProfit);
-  return {bankInterest:bankInterest,investmentProfit:investmentProfit,
+  return {bankInterest:bankInterest,bankOnly:bankOnly,otherIncome:otherIncome,investmentProfit:investmentProfit,
     fundYearProfit:fundYearProfit,investmentEventProfit:investmentEventProfit,
     netIncome:round2(bankInterest+investmentProfit),
     currentYearRec:currentYearRec,
@@ -4473,8 +4487,8 @@ function renderNetIncomeList(){
       (ny.note?'<br><span class="muted small">'+esc(ny.note)+'</span>':'')+
       (ny.demo?'<br><span class="muted small">ডেমো — কাল্পনিক অঙ্ক</span>':'')+'</td>'+
       '<td data-label="Bank Interest pool" class="r num"><strong>'+fmt(ny.bankPool||0)+'</strong>'+
-      ((ny.otherIncome||0)?'<br><span class="muted small">Bank '+fmt(ny.bankInterest||0)+' + Other '+fmt(ny.otherIncome)+'</span>':'')+
-      '<br><span class="muted small">component rate '+((ny.bankRate||ny.impliedRate||0)*100).toFixed(4)+'% p.a.</span></td>'+
+      '<br><span class="muted small">component rate '+((ny.bankRate||ny.impliedRate||0)*100).toFixed(4)+'% p.a.</span>'+
+      ((ny.otherIncome||0)?'<br><span class="muted small">Other Income pool '+fmt(ny.otherPool||0)+' · rate '+((ny.otherRate||0)*100).toFixed(4)+'% p.a.</span>':'')+'</td>'+
       '<td data-label="Investment Profit pool" class="r num"><strong>'+fmt(ny.profitPool||0)+'</strong>'+
       '<br><span class="muted small">component rate '+((ny.profitRate||0)*100).toFixed(4)+'% p.a. · tenure নির্বিশেষে (13-V)</span></td>'+
       '<td data-label="Net Income মোট" class="r num"><strong>'+fmt(ny.amount)+'</strong>'+
@@ -4487,6 +4501,9 @@ function renderNetIncomeList(){
       '<br>Profit '+fmt(ny.profitAllocatedTotal||0)+
       (Math.abs(ny.profitUnallocated||0)<0.005?' <span class="diff-ok small">✓</span>'
         :' <span class="diff-bad small">unallocated '+fmt(ny.profitUnallocated)+'</span>')+
+      ((ny.otherPool||0)?'<br>Other '+fmt(ny.otherAllocatedTotal||0)+
+      (Math.abs(ny.otherUnallocated||0)<0.005?' <span class="diff-ok small">✓</span>'
+        :' <span class="diff-bad small">unallocated '+fmt(ny.otherUnallocated)+'</span>'):'')+
       '<br><span class="muted small">মোট allocated '+fmt(ny.allocatedTotal||0)+'</span></td>'+
       '<td data-label="Action"><button class="btn small-btn" type="button" data-ni-edit="'+ny.id+'">Edit</button> '+
       '<button class="btn small-btn" type="button" data-ni-del="'+ny.id+'">Delete</button></td></tr>';
@@ -4495,12 +4512,25 @@ function renderNetIncomeList(){
     '<th>Fund Year (৩০ জুন credit)</th><th class="r">Bank Interest component pool</th>'+
     '<th class="r">Investment Profit component pool (13-V)</th><th class="r">Distributable Net Income (একটাই pool, Rule 21)</th>'+
     '<th class="r">Allocated মোট (tie-out)</th><th>Action</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
-    '<p class="small muted" style="margin:8px 0 0">ভিত্তি: PF + CPF (whole amount), 30 June পর্যন্ত time-weighted — Bank ও Investment component একই base থেকে pool-এর অনুপাতে ভাগ (Excel Total ratio নয়)'+
+    '<p class="small muted" style="margin:8px 0 0">ভিত্তি: PF + CPF (whole amount), 30 June পর্যন্ত time-weighted — Bank, Investment ও Other component একই base থেকে pool-এর অনুপাতে ভাগ (Excel Total ratio নয়)'+
     ' · Convention: '+esc(conventionLabel(S.creditConvention))+'। কর্মীভিত্তিক ভাগ Register page-এ।</p>'+
+    '<div class="detail-actions" style="margin-top:12px;align-items:end">'+
+    '<label class="field" style="min-width:min(320px,100%)">Interest Disbursement Excel — Fund Year বেছে নিন'+
+    '<select id="setupInterestYearSelect" aria-label="Interest Disbursement Excel fund year">'+
+    sortedNetYears().map(function(y){return '<option value="'+y.fundYearEnd+'"'+(y.fundYearEnd===S.registerYear?' selected':'')+'>'+esc(fundYearLabel(y.fundYearEnd))+'</option>';}).join('')+
+    '</select></label>'+
+    '<button class="btn navy" id="setupInterestExcelBtn" type="button">Interest Disbursement Excel (.xlsx) ডাউনলোড — calculation-সহ</button></div>'+
+    '<div class="form-msg" id="setupInterestExcelMsg" aria-live="polite"></div>'+
     possibleDoubleCountWarnings().map(function(w){
       return '<p class="audit-warn" style="margin:8px 0 0">'+esc(w)+'</p>';}).join('');
   box.querySelectorAll('[data-ni-edit]').forEach(function(btn){
     btn.addEventListener('click',function(){startEditNetYear(+btn.getAttribute('data-ni-edit'));});
+  });
+  var setupYearSel=$('setupInterestYearSelect');
+  if(setupYearSel) setupYearSel.addEventListener('change',function(){S.registerYear=+this.value;});
+  var setupExcelBtn=$('setupInterestExcelBtn');
+  if(setupExcelBtn) setupExcelBtn.addEventListener('click',function(){
+    downloadInterestDisbursementExcel(setupYearSel?+setupYearSel.value:S.registerYear,'setupInterestExcelMsg');
   });
   box.querySelectorAll('[data-ni-del]').forEach(function(btn){
     btn.addEventListener('click',function(){
@@ -4715,7 +4745,7 @@ function netIncomeBreakdownHTML(emp,ov,calc){
       var isCurrent=parts.fundYear&&parts.fundYear.partial&&r.fundYearEnd===parts.fundYear.endYear;
       return '<tr><td data-label="Fund Year"><strong>30 June '+r.fundYearEnd+'</strong>'+
         '<br><span class="muted small">Net income pool '+fmt(r.poolAmount)+' · net rate '+((r.netRate||0)*100).toFixed(4)+'% p.a.</span>'+
-        '<br><span class="muted small">Bank component pool '+fmt(r.bankPool)+' ('+((r.bankRate||r.impliedRate||0)*100).toFixed(4)+'%) · Investment component pool '+fmt(r.profitPool)+' ('+(r.profitRate*100).toFixed(4)+'%) — একই weighted base</span>'+
+        '<br><span class="muted small">Bank component pool '+fmt(r.bankPool)+' ('+((r.bankRate||r.impliedRate||0)*100).toFixed(4)+'%) · Investment component pool '+fmt(r.profitPool)+' ('+(r.profitRate*100).toFixed(4)+'%)'+((r.otherPool||0)?' · Other Income pool '+fmt(r.otherPool)+' ('+((r.otherRate||0)*100).toFixed(4)+'%)':'')+' — একই weighted base</span>'+
         (isCurrent?'<br><span class="excluded small">অসম্পূর্ণ বছর — Bank component এখনো credit হয়নি (Rule 21 গ); Investment Profit-এর time-weighted ভাগ PF Close ৩০ জুনের আগে হলেও ধরা হয়েছে (13-V)</span>'
           :(credited?'':'<br><span class="muted small">Bank component settlement-এর পরে credit — ধরা হয়নি; Investment Profit-এর time-weighted ভাগ ধরা হয়েছে</span>'))+'</td>'+
         '<td data-label="Opening base" class="r num">'+fmt(r.openingBase)+'</td>'+
@@ -4724,17 +4754,19 @@ function netIncomeBreakdownHTML(emp,ov,calc){
           '<br><span class="muted small">share '+r.bankSharePct.toFixed(4)+'%</span></td>'+
         '<td data-label="Bank Interest component" class="r num"><strong>'+fmt(r.bankAllocated)+'</strong></td>'+
         '<td data-label="Investment Profit component" class="r num"><strong>'+fmt(r.profitAllocated)+'</strong></td>'+
+        '<td data-label="Other Income component" class="r num"><strong>'+fmt(r.otherAllocated||0)+'</strong></td>'+
         '<td data-label="Net Income মোট" class="r num"><strong>'+fmt(r.allocated)+'</strong></td></tr>';
     }).join('');
     html+='<div class="table-wrap"><table class="data register fund-year"><thead><tr><th>Fund Year (৩০ জুন credit)</th>'+
       '<th class="r">Opening base (১ জুলাই)</th><th class="r">Weighted জমা</th>'+
       '<th class="r">মোট weighted base (PF+CPF, taka-years)</th><th class="r">Bank Interest component</th>'+
-      '<th class="r">Investment Profit component (13-V)</th><th class="r">Net Income মোট</th></tr></thead>'+
+      '<th class="r">Investment Profit component (13-V)</th><th class="r">Other Income component</th><th class="r">Net Income মোট</th></tr></thead>'+
       '<tbody>'+rows+'</tbody>'+
       '<tfoot><tr><td data-label="মোট"><strong>ধরা মোট (Bank component settlement পর্যন্ত credit; Investment Profit time-weighted ভাগ)</strong></td><td></td><td></td><td></td>'+
-      '<td data-label="Bank Interest component" class="r num"><strong>'+fmt(parts.bankInterest)+'</strong></td>'+
+      '<td data-label="Bank Interest component" class="r num"><strong>'+fmt(parts.bankOnly||0)+'</strong></td>'+
       '<td data-label="Investment Profit component" class="r num"><strong>'+fmt(parts.fundYearProfit||0)+'</strong></td>'+
-      '<td data-label="Net Income মোট" class="r num"><strong>'+fmt(round2(parts.bankInterest+(parts.fundYearProfit||0)))+'</strong></td></tr></tfoot></table></div>'+
+      '<td data-label="Other Income component" class="r num"><strong>'+fmt(parts.otherIncome||0)+'</strong></td>'+
+      '<td data-label="Net Income মোট" class="r num"><strong>'+fmt(round2((parts.bankOnly||0)+(parts.fundYearProfit||0)+(parts.otherIncome||0)))+'</strong></td></tr></tfoot></table></div>'+
       '<p class="small muted" style="margin:8px 0 0">Convention: '+esc(conventionLabel(S.creditConvention))+
       ' · ভিত্তি PF+CPF whole amount, 30 June পর্যন্ত time-weighted (Excel Total ratio নয়)</p>';
   }
@@ -5293,14 +5325,19 @@ function renderInvestRegister(){
       '<select id="registerYearSelect" aria-label="Fund Year বেছে নিন">'+
       years.map(function(y){
         return '<option value="'+y.fundYearEnd+'"'+(y.fundYearEnd===S.registerYear?' selected':'')+'>'+
-          esc(fundYearLabel(y.fundYearEnd))+' — Bank '+fmt(y.bankPool||0)+' + Profit '+fmt(y.profitPool||0)+'</option>';
-      }).join('')+'</select></label></div>';
+          esc(fundYearLabel(y.fundYearEnd))+' — Bank '+fmt(y.bankPool||0)+' + Profit '+fmt(y.profitPool||0)+((y.otherPool||0)?' + Other '+fmt(y.otherPool||0):'')+'</option>';
+      }).join('')+'</select></label>'+
+      '<button class="btn navy" id="interestExcelBtn" type="button">Interest Disbursement Excel (.xlsx) ডাউনলোড — calculation-সহ</button></div>'+
+      '<div class="form-msg" id="interestExcelMsg" aria-live="polite"></div>';
     html+='<p class="small" style="margin:0 0 10px"><strong>'+esc(fundYearLabel(ny.fundYearEnd))+'</strong> · Distributable Net Income (একটাই pool, Rule 21) '+fmt(ny.amount)+
       ' · net rate '+((ny.netRate||0)*100).toFixed(4)+'% p.a. · মোট weighted base '+fmt(ny.totalWeightedBase||0)+' taka-years'+
       '<br><strong>Bank component</strong> '+fmt(ny.bankPool||0)+' · rate '+((ny.bankRate||ny.impliedRate||0)*100).toFixed(4)+'% · allocated '+fmt(ny.bankAllocatedTotal||0)+
       (Math.abs(ny.bankUnallocated||0)<0.005?' <span class="diff-ok">✓</span>':' <span class="diff-bad">unallocated '+fmt(ny.bankUnallocated)+'</span>')+
       '<br><strong>Investment component</strong> '+fmt(ny.profitPool||0)+' · rate '+((ny.profitRate||0)*100).toFixed(4)+'% · allocated '+fmt(ny.profitAllocatedTotal||0)+
       (Math.abs(ny.profitUnallocated||0)<0.005?' <span class="diff-ok">✓</span>':' <span class="diff-bad">unallocated '+fmt(ny.profitUnallocated)+'</span>')+
+      '<br><strong>Other Income component</strong> '+fmt(ny.otherPool||0)+' · rate '+((ny.otherRate||0)*100).toFixed(4)+'% · allocated '+fmt(ny.otherAllocatedTotal||0)+
+      (Math.abs(ny.otherUnallocated||0)<0.005?' <span class="diff-ok">✓</span>':' <span class="diff-bad">unallocated '+fmt(ny.otherUnallocated)+'</span>')+
+      ((ny.expenses||0)?'<br><span class="muted">Company-borne Fund Expenses '+fmt(ny.expenses)+' (Rule 19) — Company বহন করবে, member interest থেকে বাদ নয়।</span>':'')+
       '<br><span class="muted">ভিত্তি: PF + CPF whole amount, 30 June পর্যন্ত time-weighted (একই base, Excel Total ratio নয়)'+
       ' · '+esc(conventionLabel(S.creditConvention))+'</span></p>'+
       possibleDoubleCountWarnings().map(function(w){
@@ -5316,18 +5353,21 @@ function renderInvestRegister(){
         '<td data-label="Share" class="r num">'+r.bankSharePct.toFixed(4)+'%</td>'+
         '<td data-label="Bank Interest component" class="r num"><strong>'+fmt(r.bankAllocated)+'</strong></td>'+
         '<td data-label="Investment Profit component" class="r num"><strong>'+fmt(r.profitAllocated)+'</strong></td>'+
+        '<td data-label="Other Income component" class="r num"><strong>'+fmt(r.otherAllocated||0)+'</strong></td>'+
         '<td data-label="Net Income মোট" class="r num"><strong>'+fmt(r.allocated)+'</strong></td></tr>';
     }).join('');
     html+='<div class="table-wrap"><table class="data register"><thead><tr><th>কর্মী</th>'+
       '<th class="r">Opening base (১ জুলাই)</th><th class="r">Weighted জমা</th>'+
       '<th class="r">মোট time-weighted base (taka-years)</th><th class="r">Share</th><th class="r">Bank Interest component (৩০ জুন)</th>'+
       '<th class="r">Investment Profit component (13-V)</th>'+
+      '<th class="r">Other Income component</th>'+
       '<th class="r">Net Income মোট</th></tr></thead>'+
       '<tbody>'+rows+'</tbody>'+
       '<tfoot><tr><td data-label="মোট"><strong>মোট ('+S.employees.length+' জন)</strong></td><td></td><td></td>'+
       '<td data-label="মোট weighted base" class="r num"><strong>'+fmt(ny.totalWeightedBase||0)+'</strong></td><td></td>'+
       '<td data-label="Bank Interest component" class="r num"><strong>'+fmt(ny.bankAllocatedTotal||0)+'</strong></td>'+
       '<td data-label="Investment Profit component" class="r num"><strong>'+fmt(ny.profitAllocatedTotal||0)+'</strong></td>'+
+      '<td data-label="Other Income component" class="r num"><strong>'+fmt(ny.otherAllocatedTotal||0)+'</strong></td>'+
       '<td data-label="Net Income মোট" class="r num"><strong>'+fmt(ny.allocatedTotal||0)+'</strong></td></tr></tfoot></table></div>';
   }
   if(S.investmentEvents.length){
@@ -5383,6 +5423,10 @@ function renderInvestRegister(){
   var sel=$('registerYearSelect');
   if(sel) sel.addEventListener('change',function(){
     S.registerYear=+this.value;renderInvestRegister();
+  });
+  var excelBtn=$('interestExcelBtn');
+  if(excelBtn) excelBtn.addEventListener('click',function(){
+    downloadInterestDisbursementExcel(S.registerYear,'interestExcelMsg');
   });
 }
 function renderDataWarnings(){
@@ -8798,6 +8842,7 @@ function exportBulkCSV(){
     .concat(years.map(function(y){return 'Bank Interest Component (net income, whole amount PF+CPF time-weighted to 30 June) FY ending 30 June '+y;}))
     .concat(sortedNetYears().map(function(y){
       return 'Investment Profit Component (Rule 13-V, net income, same time-weighted PF+CPF base) FY ending 30 June '+y.fundYearEnd;}))
+    .concat(years.map(function(y){return 'Other Income Component (net income, same time-weighted PF+CPF base) FY ending 30 June '+y;}))
     .concat(investEvents.map(function(ev){
       return 'Investment Event Profit '+monthKeyLabel(ev.investMonth)+
         ' (time-weighted PF+CPF balance-months to cutoff '+monthKeyLabel(ev.cutoffMonth)+' inclusive)';}))
@@ -8854,6 +8899,10 @@ function exportBulkCSV(){
         var r=(e.netIncomeRecs||[]).filter(function(x){return x.fundYearEnd===y;})[0];
         return fmtPlain(r?r.profitAllocated:0);
       }))
+      .concat(years.map(function(y){
+        var r=(e.netIncomeRecs||[]).filter(function(x){return x.fundYearEnd===y;})[0];
+        return fmtPlain(r?(r.otherAllocated||0):0);
+      }))
       .concat(investEvents.map(function(ev){
         var r=(e.investmentEventRecs||[]).filter(function(x){return x.eventId===ev.id;})[0];
         return fmtPlain(r?r.profitAllocated:0);
@@ -8887,6 +8936,537 @@ function exportBulkCSV(){
   downloadFile(exportFiltered?'PF-Settlement-Filtered-Employees.csv':'PF-Settlement-All-Employees.csv',
     toCSV(rows),'text/csv;charset=utf-8');
 }
+/* ---- Interest Disbursement Excel (.xlsx) with LIVE formulas ----
+   Summary sheet: pool inputs (yellow, editable), implied rates,
+   disbursement list and tie-out. Calculation sheet: monthly PF+CPF
+   Jul–Jun with a weight row, SUMPRODUCT weighted balance-months,
+   component rate = pool / total eligible weighted taka-years, raw
+   share = weighted x rate, then largest-remainder paisa rounding
+   (floor + extra paisa by remainder rank) so each component total
+   ties to its pool exactly. Changing a pool input on Summary
+   recalculates every rate, share and total. Real OOXML workbook
+   (stored ZIP), no external library. */
+function xlsxColName(n){ /* 1 -> A */
+  var s='';while(n>0){var m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26);}
+  return s;
+}
+function xmlEsc(v){
+  return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+var CRC_TABLE=null;
+function crc32(bytes){
+  if(!CRC_TABLE){
+    CRC_TABLE=[];
+    for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);CRC_TABLE[n]=c>>>0;}
+  }
+  var crc=0xFFFFFFFF;
+  for(var i=0;i<bytes.length;i++)crc=CRC_TABLE[(crc^bytes[i])&0xFF]^(crc>>>8);
+  return (crc^0xFFFFFFFF)>>>0;
+}
+function zipStoreBlob(files){ /* files:[{name,text}] stored (no compression) */
+  var enc=new TextEncoder(),chunks=[],central=[],offset=0;
+  var now=new Date();
+  var dosTime=((now.getHours()&31)<<11)|((now.getMinutes()&63)<<5)|((Math.floor(now.getSeconds()/2))&31);
+  var dosDate=(((Math.max(1980,now.getFullYear())-1980)&127)<<9)|(((now.getMonth()+1)&15)<<5)|(now.getDate()&31);
+  files.forEach(function(f){
+    var nameBytes=enc.encode(f.name),data=enc.encode(f.text),crc=crc32(data);
+    var head=new DataView(new ArrayBuffer(30));
+    head.setUint32(0,0x04034b50,true);head.setUint16(4,20,true);
+    head.setUint16(6,0x0800,true); /* UTF-8 names */
+    head.setUint16(8,0,true); /* stored */
+    head.setUint16(10,dosTime,true);head.setUint16(12,dosDate,true);
+    head.setUint32(14,crc,true);head.setUint32(18,data.length,true);
+    head.setUint32(22,data.length,true);head.setUint16(26,nameBytes.length,true);
+    head.setUint16(28,0,true);
+    chunks.push(new Uint8Array(head.buffer),nameBytes,data);
+    var cen=new DataView(new ArrayBuffer(46));
+    cen.setUint32(0,0x02014b50,true);cen.setUint16(4,20,true);cen.setUint16(6,20,true);
+    cen.setUint16(8,0x0800,true);cen.setUint16(10,0,true);
+    cen.setUint16(12,dosTime,true);cen.setUint16(14,dosDate,true);
+    cen.setUint32(16,crc,true);cen.setUint32(20,data.length,true);
+    cen.setUint32(24,data.length,true);cen.setUint16(28,nameBytes.length,true);
+    cen.setUint32(42,offset,true);
+    central.push(new Uint8Array(cen.buffer),nameBytes);
+    offset+=30+nameBytes.length+data.length;
+  });
+  var centralSize=central.reduce(function(a,c){return a+c.length;},0);
+  var end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true);
+  end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);
+  end.setUint32(12,centralSize,true);end.setUint32(16,offset,true);
+  return new Blob(chunks.concat(central,[new Uint8Array(end.buffer)]),
+    {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+/* Cell helpers: C(value,style) text/number, F(formula,cached,style) */
+function xC(v,s){return {v:v,s:s||0};}
+function xF(f,v,s){return {f:f,v:v,s:s||0};}
+function xlsxSheetXML(rows,opts){
+  opts=opts||{};
+  var merges=opts.merges||[],widths=opts.widths||{};
+  var out=['<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',
+    '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'];
+  if(opts.print)out.push('<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>');
+  out.push('<sheetViews><sheetView workbookViewId="0"'+(opts.tabSelected?' tabSelected="1"':'')+'>');
+  if(opts.freeze)out.push('<pane xSplit="'+opts.freeze[0]+'" ySplit="'+opts.freeze[1]+
+    '" topLeftCell="'+xlsxColName(opts.freeze[0]+1)+(opts.freeze[1]+1)+'" activePane="bottomRight" state="frozen"/>'+
+    '<selection pane="bottomRight" activeCell="'+xlsxColName(opts.freeze[0]+1)+(opts.freeze[1]+1)+'" sqref="'+
+    xlsxColName(opts.freeze[0]+1)+(opts.freeze[1]+1)+'"/>');
+  out.push('</sheetView></sheetViews>');
+  if(opts.print)out.push('<sheetFormatPr defaultRowHeight="15"/>');
+  var cols=Object.keys(widths);
+  if(cols.length){
+    out.push('<cols>');
+    cols.forEach(function(c){out.push('<col min="'+c+'" max="'+c+'" width="'+widths[c]+'" customWidth="1"/>');});
+    out.push('</cols>');
+  }
+  out.push('<sheetData>');
+  rows.forEach(function(row,r){
+    if(!row)return;
+    var cells='';
+    row.forEach(function(cell,c){
+      if(cell==null)return;
+      var ref=xlsxColName(c+1)+(r+1),sAttr=cell.s?' s="'+cell.s+'"':'';
+      if(cell.f!=null){
+        var isText=typeof cell.v==='string';
+        cells+='<c r="'+ref+'"'+sAttr+(isText?' t="str"':'')+'><f>'+xmlEsc(cell.f)+'</f>'+
+          (cell.v==null||cell.v===''?'':'<v>'+xmlEsc(cell.v)+'</v>')+'</c>';
+      }else if(typeof cell.v==='number'){
+        cells+='<c r="'+ref+'"'+sAttr+'><v>'+cell.v+'</v></c>';
+      }else if(cell.v!==''&&cell.v!=null){
+        cells+='<c r="'+ref+'"'+sAttr+' t="inlineStr"><is><t xml:space="preserve">'+
+          xmlEsc(cell.v)+'</t></is></c>';
+      }else if(cell.s){
+        cells+='<c r="'+ref+'"'+sAttr+'/>';
+      }
+    });
+    out.push('<row r="'+(r+1)+'"'+(opts.rowHeights&&opts.rowHeights[r+1]?' ht="'+opts.rowHeights[r+1]+'" customHeight="1"':'')+'>'+cells+'</row>');
+  });
+  out.push('</sheetData>');
+  if(opts.filter)out.push('<autoFilter ref="'+opts.filter+'"/>');
+  if(merges.length){
+    out.push('<mergeCells count="'+merges.length+'">');
+    merges.forEach(function(m){out.push('<mergeCell ref="'+m+'"/>');});
+    out.push('</mergeCells>');
+  }
+  if(opts.print){
+    out.push('<pageMargins left="0.25" right="0.25" top="0.4" bottom="0.4" header="0.2" footer="0.2"/>');
+    out.push('<pageSetup paperSize="9" orientation="landscape" fitToWidth="'+(opts.fitWidth||1)+'" fitToHeight="0"/>');
+    out.push('<headerFooter><oddFooter><C>&amp;P / &amp;N</C></oddFooter></headerFooter>');
+  }
+  out.push('</worksheet>');
+  return out.join('');
+}
+function xlsxStylesXML(){
+  /* style indices: 0 default,1 title,2 subtitle,3 header,4 money,5 money bold,
+     6 percent,7 label bold,8 input money,9 total money,10 wrap note,
+     11 remainder,12 share pct,13 center bold,14 text,15 group header */
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+  '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'+
+  '<numFmts count="3">'+
+  '<numFmt numFmtId="164" formatCode="#,##0.00"/>'+
+  '<numFmt numFmtId="165" formatCode="0.0000%"/>'+
+  '<numFmt numFmtId="166" formatCode="0.000000"/>'+
+  '</numFmts>'+
+  '<fonts count="5">'+
+  '<font><sz val="11"/><name val="Calibri"/></font>'+
+  '<font><b/><sz val="16"/><color rgb="FF144A75"/><name val="Calibri"/></font>'+
+  '<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>'+
+  '<font><b/><sz val="11"/><name val="Calibri"/></font>'+
+  '<font><sz val="10"/><color rgb="FF5B6F82"/><name val="Calibri"/></font>'+
+  '</fonts>'+
+  '<fills count="5">'+
+  '<fill><patternFill patternType="none"/></fill>'+
+  '<fill><patternFill patternType="gray125"/></fill>'+
+  '<fill><patternFill patternType="solid"><fgColor rgb="FF144A75"/></patternFill></fill>'+
+  '<fill><patternFill patternType="solid"><fgColor rgb="FFFFF2CC"/></patternFill></fill>'+
+  '<fill><patternFill patternType="solid"><fgColor rgb="FFE7EEF5"/></patternFill></fill>'+
+  '</fills>'+
+  '<borders count="3">'+
+  '<border><left/><right/><top/><bottom/><diagonal/></border>'+
+  '<border><left style="thin"><color rgb="FFD5DFE8"/></left><right style="thin"><color rgb="FFD5DFE8"/></right>'+
+  '<top style="thin"><color rgb="FFD5DFE8"/></top><bottom style="thin"><color rgb="FFD5DFE8"/></bottom><diagonal/></border>'+
+  '<border><left style="thin"><color rgb="FFD5DFE8"/></left><right style="thin"><color rgb="FFD5DFE8"/></right>'+
+  '<top style="medium"><color rgb="FF144A75"/></top><bottom style="double"><color rgb="FF144A75"/></bottom><diagonal/></border>'+
+  '</borders>'+
+  '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'+
+  '<cellXfs count="16">'+
+  '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'+
+  '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>'+
+  '<xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"/>'+
+  '<xf numFmtId="0" fontId="2" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>'+
+  '<xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1"/>'+
+  '<xf numFmtId="164" fontId="3" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1"/>'+
+  '<xf numFmtId="165" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1"/>'+
+  '<xf numFmtId="0" fontId="3" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment wrapText="1" vertical="center"/></xf>'+
+  '<xf numFmtId="164" fontId="3" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"/>'+
+  '<xf numFmtId="164" fontId="3" fillId="4" borderId="2" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"/>'+
+  '<xf numFmtId="0" fontId="4" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf>'+
+  '<xf numFmtId="166" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1"/>'+
+  '<xf numFmtId="165" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1"/>'+
+  '<xf numFmtId="0" fontId="3" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>'+
+  '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment wrapText="1" vertical="center"/></xf>'+
+  '<xf numFmtId="0" fontId="2" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>'+
+  '</cellXfs>'+
+  '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>'+
+  '</styleSheet>';
+}
+function interestDisbursementRows(ny){
+  var endYear=ny.fundYearEnd,convention=S.creditConvention==='monthStart'?'monthStart':'monthEnd';
+  var months=[];
+  for(var pos=0;pos<12;pos++){
+    var m=pos<6?pos+7:pos-5,y=m>=7?endYear-1:endYear;
+    months.push({month:m,year:y,label:MONTH_NAMES[m-1]+' '+y,
+      weight:convention==='monthStart'?12-pos:11-pos});
+  }
+  var emps=S.employees.slice().sort(function(a,b){
+    var ai=parseFloat(a.id),bi=parseFloat(b.id);
+    if(!isNaN(ai)&&!isNaN(bi)&&ai!==bi)return ai-bi;
+    return String(a.id||a.name).localeCompare(String(b.id||b.name),undefined,{numeric:true});
+  });
+  return emps.map(function(e){
+    var rec=(e.netIncomeRecs||[]).filter(function(r){return r.fundYearEnd===endYear;})[0]||{};
+    var monthly=months.map(function(){return 0;}),pf=round2(e.openingOwn||0),
+      cpf=round2(e.openingEmployer||0),openingContrib=round2((e.openingOwn||0)+(e.openingEmployer||0));
+    (e.entries||[]).forEach(function(en){
+      if(!en.month)return;
+      var fy=fundYearEndOfMonth(en.month);
+      if(fy<=endYear){pf=round2(pf+(en.own||0));cpf=round2(cpf+(en.employer||0));}
+      if(fy<endYear)openingContrib=round2(openingContrib+(en.own||0)+(en.employer||0));
+      else if(fy===endYear){
+        var p=fundYearPos(en.month,endYear);
+        if(p>=0)monthly[p]=round2(monthly[p]+(en.own||0)+(en.employer||0));
+      }
+    });
+    var openingBase=round2(rec.openingBase||0);
+    var priorCredited=round2(openingBase-openingContrib);
+    var balanceMonths=round2(openingBase*12+monthly.reduce(function(a,v,i){
+      return a+v*months[i].weight;},0));
+    var takaYears=round2(balanceMonths/12);
+    return {emp:e,rec:rec,months:months,monthly:monthly,pf:pf,cpf:cpf,
+      openingContrib:openingContrib,priorCredited:priorCredited,
+      balanceMonths:balanceMonths,takaYears:takaYears,
+      eligible:Math.max(0,takaYears),
+      bank:round2(rec.bankAllocated||0),inv:round2(rec.profitAllocated||0),
+      other:round2(rec.otherAllocated||0)};
+  });
+}
+function buildInterestDisbursementXLSX(ny){
+  var endYear=ny.fundYearEnd,rows=interestDisbursementRows(ny),n=rows.length;
+  var months=rows.length?rows[0].months:[];
+  if(!months.length){
+    var conv=S.creditConvention==='monthStart'?'monthStart':'monthEnd';
+    for(var pos=0;pos<12;pos++){var mm=pos<6?pos+7:pos-5;
+      months.push({month:mm,year:mm>=7?endYear-1:endYear,
+        label:MONTH_NAMES[mm-1]+' '+(mm>=7?endYear-1:endYear),
+        weight:conv==='monthStart'?12-pos:11-pos});}
+  }
+  var bankPool=round2(ny.bankPool||0),invPool=round2(ny.profitPool||0),
+    otherPool=round2(ny.otherPool||0),expenses=round2(ny.expenses||0);
+  var totalEligible=round2(rows.reduce(function(a,r){return a+r.eligible;},0));
+  var totalBalMonths=round2(rows.reduce(function(a,r){return a+r.balanceMonths;},0));
+  var rates={bank:totalEligible?bankPool/totalEligible:0,
+    inv:totalEligible?invPool/totalEligible:0,
+    other:totalEligible?otherPool/totalEligible:0};
+  rates.net=totalEligible?(bankPool+invPool+otherPool)/totalEligible:0;
+  var genDate=new Date().toISOString().slice(0,10);
+  var fyText=fundYearLabel(endYear);
+  /* ---------- Calculation sheet ---------- */
+  var cFirst=10,cLast=cFirst+n-1,cTotal=cLast+1;
+  if(n===0){cLast=cFirst-1;cTotal=cFirst;}
+  var calc=[];
+  calc.push([xC('Interest Disbursement — Calculation (live formulas)',1)]);
+  calc.push([xC('OMC Footwear Limited — Employees’ Contributory Provident Fund · '+fyText,2)]);
+  calc.push([xC('ভিত্তি: PF+CPF whole amount, 30 June পর্যন্ত time-weighted (Rule 21) · '+
+    conventionLabel(S.creditConvention)+' · Opening balance ও আগের credit হওয়া interest/profit পুরো বছর (weight 12) · '+
+    'Pool বদলাতে Summary sheet-এর হলুদ ঘর বদলান — rate, share ও total নিজে হিসাব হবে।',10)]);
+  calc.push([xC('Pool →',7),
+    xF('Summary!$F$7',bankPool,5),xF('Summary!$F$8',invPool,5),xF('Summary!$F$9',otherPool,5),
+    xF('SUM(B4:D4)',round2(bankPool+invPool+otherPool),5),
+    xC('← Bank / Investment / Other / মোট Net Income (Summary sheet-এর হলুদ pool ঘর থেকে)',10)]);
+  calc.push([xC('Rate p.a. →',7),
+    xF('IF($B$6=0,0,B4/$B$6)',rates.bank,6),xF('IF($B$6=0,0,C4/$B$6)',rates.inv,6),
+    xF('IF($B$6=0,0,D4/$B$6)',rates.other,6),xF('IF($B$6=0,0,E4/$B$6)',rates.net,6),
+    xC('← Bank / Investment / Other / Net implied rate (= Pool ÷ মোট eligible weighted taka-years, B6)',10)]);
+  calc.push([xC('মোট eligible weighted base (taka-years)',7),
+    xF(n?'SUM(X'+cFirst+':X'+cLast+')':'0',totalEligible,5),
+    xC('মোট weighted balance-months',7),
+    xF(n?'SUM(V'+cFirst+':V'+cLast+')':'0',totalBalMonths,5),
+    xC('সদস্য সংখ্যা',7),xC(n,5)]);
+  calc.push([xC('পয়সা rounding: Raw share = eligible weighted × |rate|; Floor paisa = INT(Raw×100); '+
+    'বাকি পয়সা সবচেয়ে বড় Remainder-এর ক্রমে (সমান হলে বেশি weighted, তারপর tie-break key) এক পয়সা করে — '+
+    'তাই প্রতিটি component-এর মোট pool-এর সঙ্গে পয়সায় মেলে (largest-remainder)।',10)]);
+  /* group header row 8 */
+  var group=new Array(39).fill(null);
+  group[0]=xC('Member',15);group[5]=xC('PF / CPF (30 June পর্যন্ত)',15);
+  group[7]=xC('Opening (1 July) — weight 12',15);
+  group[9]=xC('মাসভিত্তিক PF+CPF জমা (fund year)',15);
+  group[21]=xC('Weighted base',15);group[25]=xC('Bank Interest — raw / floor / remainder',15);
+  group[28]=xC('Investment Profit — raw / floor / remainder',15);
+  group[31]=xC('Other Income — raw / floor / remainder',15);
+  group[34]=xC('Allocated (পয়সায় মেলানো)',15);group[38]=xC('Tie-break',15);
+  calc.push(group);
+  /* weight row 9 */
+  var wrow=new Array(39).fill(null);
+  wrow[0]=xC('Weight (months) →',13);wrow[7]=xC(12,13);wrow[8]=xC(12,13);
+  months.forEach(function(mo,i){wrow[9+i]=xC(mo.weight,13);});
+  calc.push(wrow);
+  /* header row 10 is cFirst? No: data starts row 11. Adjust: */
+  cFirst=11;cLast=cFirst+n-1;cTotal=cLast+1;
+  if(n===0){cLast=cFirst-1;cTotal=cFirst;}
+  var head=['ID','Name','Department','Section','Designation',
+    'PF (own, incl. opening, to 30 Jun)','CPF (employer, incl. opening, to 30 Jun)',
+    'Opening PF+CPF (1 Jul)','Prior credited interest/profit',
+  ].concat(months.map(function(mo){return mo.label+' PF+CPF';}))
+   .concat(['Weighted balance-months =SUMPRODUCT(weight, opening+monthly)',
+     'Weighted taka-years =ROUND(balance-months/12,2)','Eligible weighted =MAX(taka-years,0)','Share %',
+     'Bank raw share','Bank floor paisa','Bank remainder',
+     'Investment raw share','Investment floor paisa','Investment remainder',
+     'Other raw share','Other floor paisa','Other remainder',
+     'Bank Interest allocated','Investment Profit allocated','Other Income allocated',
+     'Total Interest allocated','Tie-break key']);
+  calc.push(head.map(function(h){return xC(h,3);}));
+  /* fix pool/rate/total formulas now that data rows are known */
+  calc[5][1]=xF(n?'SUM(X'+cFirst+':X'+cLast+')':'0',totalEligible,5);
+  calc[5][3]=xF(n?'SUM(V'+cFirst+':V'+cLast+')':'0',totalBalMonths,5);
+  function allocFormula(poolCell,floorCol,remCol,r){
+    if(!n)return '0';
+    return 'IF($B$6=0,0,SIGN('+poolCell+')*('+floorCol+r+
+      '+IF(SUMPRODUCT(($'+remCol+'$'+cFirst+':$'+remCol+'$'+cLast+'>'+remCol+r+')'+
+      '+($'+remCol+'$'+cFirst+':$'+remCol+'$'+cLast+'='+remCol+r+')*($X$'+cFirst+':$X$'+cLast+'>$X'+r+')'+
+      '+($'+remCol+'$'+cFirst+':$'+remCol+'$'+cLast+'='+remCol+r+')*($X$'+cFirst+':$X$'+cLast+'=$X'+r+')'+
+      '*($AM$'+cFirst+':$AM$'+cLast+'<$AM'+r+'))'+
+      '<ROUND(ABS('+poolCell+')*100-SUM($'+floorCol+'$'+cFirst+':$'+floorCol+'$'+cLast+'),0),1,0))/100)';
+  }
+  rows.forEach(function(row,i){
+    var r=cFirst+i,e=row.emp;
+    function raw(rate){return totalEligible?row.eligible*Math.abs(rate):0;}
+    function fl(v){return Math.floor(v*100);}
+    function rem(v){return v*100-Math.floor(v*100);}
+    var rb=raw(rates.bank),ri=raw(rates.inv),ro=raw(rates.other);
+    var cells=[
+      xC(e.id||'',14),xC(e.name||'',14),xC(e.dept||'',14),xC(e.section||'',14),
+      xC(e.designation||'',14),xC(row.pf,4),xC(row.cpf,4),
+      xC(row.openingContrib,4),xC(row.priorCredited,4)
+    ].concat(row.monthly.map(function(v){return xC(v,4);}))
+     .concat([
+      xF('SUMPRODUCT($H$9:$U$9,H'+r+':U'+r+')',row.balanceMonths,4),
+      xF('ROUND(V'+r+'/12,2)',row.takaYears,4),
+      xF('MAX(W'+r+',0)',row.eligible,4),
+      xF('IF($B$6=0,0,X'+r+'/$B$6)',totalEligible?row.eligible/totalEligible:0,12),
+      xF('IF($B$6=0,0,$X'+r+'*ABS(B$5))',rb,4),
+      xF('INT(Z'+r+'*100)',fl(rb),4),
+      xF('Z'+r+'*100-AA'+r,rem(rb),11),
+      xF('IF($B$6=0,0,$X'+r+'*ABS(C$5))',ri,4),
+      xF('INT(AC'+r+'*100)',fl(ri),4),
+      xF('AC'+r+'*100-AD'+r,rem(ri),11),
+      xF('IF($B$6=0,0,$X'+r+'*ABS(D$5))',ro,4),
+      xF('INT(AF'+r+'*100)',fl(ro),4),
+      xF('AF'+r+'*100-AG'+r,rem(ro),11),
+      xF(allocFormula('B$4','AA','AB',r),row.bank,5),
+      xF(allocFormula('C$4','AD','AE',r),row.inv,5),
+      xF(allocFormula('D$4','AG','AH',r),row.other,5),
+      xF('SUM(AI'+r+':AK'+r+')',round2(row.bank+row.inv+row.other),5),
+      xC(e.key||'',14)
+     ]);
+    calc.push(cells);
+  });
+  var totRow=new Array(39).fill(null);
+  totRow[0]=xC('মোট ('+n+' জন — শূন্য weighted-সহ সবাই)',7);
+  [5,6,7,8].concat(months.map(function(_,i){return 9+i;}))
+    .concat([21,22,23,34,35,36,37]).forEach(function(c){
+      var col=xlsxColName(c+1);
+      var cached=0;
+      rows.forEach(function(row){
+        if(c===5)cached+=row.pf;else if(c===6)cached+=row.cpf;
+        else if(c===7)cached+=row.openingContrib;else if(c===8)cached+=row.priorCredited;
+        else if(c>=9&&c<=20)cached+=row.monthly[c-9];
+        else if(c===21)cached+=row.balanceMonths;else if(c===22)cached+=row.takaYears;
+        else if(c===23)cached+=row.eligible;else if(c===34)cached+=row.bank;
+        else if(c===35)cached+=row.inv;else if(c===36)cached+=row.other;
+        else if(c===37)cached+=round2(row.bank+row.inv+row.other);
+      });
+      totRow[c]=xF(n?'SUM('+col+cFirst+':'+col+cLast+')':'0',round2(cached),9);
+    });
+  totRow[24]=xF(n?'SUM(Y'+cFirst+':Y'+cLast+')':'0',totalEligible?1:0,12);
+  calc.push(totRow);
+  calc.push([xC('Tie-out difference (Pool − Allocated মোট) — 0.00 হওয়ার কথা:',7),
+    xF('B4-AI'+cTotal,round2(bankPool-rows.reduce(function(a,r){return a+r.bank;},0)),5),
+    xF('C4-AJ'+cTotal,round2(invPool-rows.reduce(function(a,r){return a+r.inv;},0)),5),
+    xF('D4-AK'+cTotal,round2(otherPool-rows.reduce(function(a,r){return a+r.other;},0)),5),
+    xF('E4-AL'+cTotal,round2(bankPool+invPool+otherPool-
+      rows.reduce(function(a,r){return a+r.bank+r.inv+r.other;},0)),5),
+    xC('← Bank / Investment / Other / মোট',10)]);
+  /* ---------- Summary sheet ---------- */
+  var sFirst=22,sLast=sFirst+n-1,sTotal=sLast+1;
+  if(n===0){sLast=sFirst-1;sTotal=sFirst;}
+  var sum=[];
+  sum.push([xC('Interest Disbursement Sheet',1)]);
+  sum.push([xC('OMC Footwear Limited — Employees’ Contributory Provident Fund',2)]);
+  sum.push([xC(fyText+' · Credit date: 30 June '+endYear,2)]);
+  sum.push([xC('Generated: '+genDate+' · Source file: '+(S.sourceName||'—')+
+    ' · Convention: '+conventionLabel(S.creditConvention)+
+    ' · Basis: PF+CPF whole amount, time-weighted to 30 June (Rule 21)',10)]);
+  sum.push([]);
+  sum.push([xC('Pool summary — হলুদ ঘরে pool বদলালে পুরো হিসাব বদলাবে',15)]);
+  sum.push([xC('Bank Interest pool (৳)',7),null,null,null,null,xC(bankPool,8)]);
+  sum.push([xC('Investment Profit pool (৳) — Rule 13-V, tenure নির্বিশেষে',7),null,null,null,null,xC(invPool,8)]);
+  sum.push([xC('Other Income pool (৳)',7),null,null,null,null,xC(otherPool,8)]);
+  sum.push([xC('Distributable Net Income মোট (Bank+Investment+Other)',7),null,null,null,null,
+    xF('SUM(F7:F9)',round2(bankPool+invPool+otherPool),9)]);
+  sum.push([xC('Company-borne Fund Expenses (Rule 19) — record/claim only',7),null,null,null,null,xC(expenses,8),
+    xC('Fund পরিচালনার খরচ Company বহন করবে — member-দের interest থেকে বাদ নয়।',10)]);
+  sum.push([xC('মোট eligible weighted base (taka-years)',7),null,null,null,null,
+    xF('Calculation!B6',totalEligible,5)]);
+  sum.push([xC('মোট weighted balance-months',7),null,null,null,null,
+    xF('Calculation!D6',totalBalMonths,5)]);
+  sum.push([xC('Implied net rate p.a. (= মোট pool ÷ weighted taka-years)',7),null,null,null,null,
+    xF('IF(F12=0,0,F10/F12)',rates.net,6)]);
+  sum.push([xC('Bank Interest rate p.a.',7),null,null,null,null,xF('IF(F12=0,0,F7/F12)',rates.bank,6)]);
+  sum.push([xC('Investment Profit rate p.a.',7),null,null,null,null,xF('IF(F12=0,0,F8/F12)',rates.inv,6)]);
+  sum.push([xC('Other Income rate p.a.',7),null,null,null,null,xF('IF(F12=0,0,F9/F12)',rates.other,6)]);
+  sum.push([xC('সদস্য সংখ্যা (শূন্য weighted-সহ)',7),null,null,null,null,xC(n,5),
+    xC('Eligible (weighted > 0):',7),null,null,
+    xF(n?'COUNTIF(Calculation!X'+cFirst+':X'+cLast+',">0")':'0',
+      rows.filter(function(r){return r.eligible>0;}).length,5)]);
+  sum.push([]);
+  sum.push([xC('Member-wise disbursement — Calculation sheet থেকে live link',15)]);
+  sum.push(['ID','Name','Department','Section','Designation',
+    'PF (to 30 Jun)','CPF (to 30 Jun)','Weighted balance-months',
+    'Bank Interest','Investment Profit','Other Income','Total Interest']
+    .map(function(h){return xC(h,3);}));
+  rows.forEach(function(row,i){
+    var r=sFirst+i,cr=cFirst+i,e=row.emp;
+    sum.push([
+      xF('Calculation!A'+cr,e.id||'',14),xF('Calculation!B'+cr,e.name||'',14),
+      xF('Calculation!C'+cr,e.dept||'',14),xF('Calculation!D'+cr,e.section||'',14),
+      xF('Calculation!E'+cr,e.designation||'',14),
+      xF('Calculation!F'+cr,row.pf,4),xF('Calculation!G'+cr,row.cpf,4),
+      xF('Calculation!V'+cr,row.balanceMonths,4),
+      xF('Calculation!AI'+cr,row.bank,4),xF('Calculation!AJ'+cr,row.inv,4),
+      xF('Calculation!AK'+cr,row.other,4),xF('Calculation!AL'+cr,
+        round2(row.bank+row.inv+row.other),5)
+    ]);
+  });
+  var sTot=[xC('মোট ('+n+' জন)',7),null,null,null,null];
+  [5,6,7,8,9,10,11].forEach(function(c){
+    var col=xlsxColName(c+1),cached=0;
+    rows.forEach(function(row){
+      cached+=c===5?row.pf:c===6?row.cpf:c===7?row.balanceMonths:
+        c===8?row.bank:c===9?row.inv:c===10?row.other:
+        round2(row.bank+row.inv+row.other);
+    });
+    sTot[c]=xF(n?'SUM('+col+sFirst+':'+col+sLast+')':'0',round2(cached),9);
+  });
+  sum.push(sTot);
+  sum.push([]);
+  sum.push([xC('Tie-out (Pool − Allocated মোট = 0.00 হওয়ার কথা)',15)]);
+  sum.push([xC('',3),xC('Bank Interest',3),xC('Investment Profit',3),
+    xC('Other Income',3),xC('মোট',3)]);
+  var tieStart=sum.length; /* next row index (0-based) = pool row */
+  sum.push([xC('Pool',7),xF('$F$7',bankPool,4),xF('$F$8',invPool,4),
+    xF('$F$9',otherPool,4),xF('$F$10',round2(bankPool+invPool+otherPool),5)]);
+  sum.push([xC('Allocated মোট',7),
+    xF('I'+sTotal,round2(rows.reduce(function(a,r){return a+r.bank;},0)),4),
+    xF('J'+sTotal,round2(rows.reduce(function(a,r){return a+r.inv;},0)),4),
+    xF('K'+sTotal,round2(rows.reduce(function(a,r){return a+r.other;},0)),4),
+    xF('L'+sTotal,round2(rows.reduce(function(a,r){return a+r.bank+r.inv+r.other;},0)),5)]);
+  var poolRow=tieStart+1,allocRow=tieStart+2;
+  sum.push([xC('Difference (Pool − Allocated)',7),
+    xF('B'+poolRow+'-B'+allocRow,round2(bankPool-rows.reduce(function(a,r){return a+r.bank;},0)),5),
+    xF('C'+poolRow+'-C'+allocRow,round2(invPool-rows.reduce(function(a,r){return a+r.inv;},0)),5),
+    xF('D'+poolRow+'-D'+allocRow,round2(otherPool-rows.reduce(function(a,r){return a+r.other;},0)),5),
+    xF('E'+poolRow+'-E'+allocRow,round2(bankPool+invPool+otherPool-
+      rows.reduce(function(a,r){return a+r.bank+r.inv+r.other;},0)),5)]);
+  sum.push([]);
+  sum.push([xC('Notes: (1) Calculation sheet-এ মাসভিত্তিক PF+CPF, weight row ও SUMPRODUCT দিয়ে weighted '+
+    'balance-months দেখানো হয়েছে। (2) Component rate = pool ÷ মোট eligible weighted taka-years; '+
+    'প্রতিটি সদস্যের raw share = weighted × rate, তারপর largest-remainder পদ্ধতিতে পয়সায় মেলানো। '+
+    '(3) শূন্য weighted সদস্যসহ সবাই তালিকায় আছেন। (4) Company-borne expenses (Rule 19) pool থেকে বাদ নয়।'+
+    (ny.note?' (5) Setup note: '+ny.note:'')+
+    (ny.demo?' (ডেমো fund year — কাল্পনিক অঙ্ক)':''),10)]);
+  var calcWidths={1:14,2:24,3:16,4:14,5:16,6:15,7:15,8:15,9:15,
+    22:17,23:16,24:16,25:11,26:14,27:13,28:12,29:14,30:13,31:12,
+    32:14,33:13,34:12,35:16,36:17,37:15,38:16,39:18};
+  for(var wi=10;wi<=21;wi++)calcWidths[wi]=13;
+  var summaryXML=xlsxSheetXML(sum,{
+    tabSelected:true,print:true,freeze:[2,21],
+    filter:'A21:L'+Math.max(21,sLast),
+    merges:['A1:L1','A2:L2','A3:L3','A4:L4','A6:L6','A20:L20',
+      'A7:E7','A8:E8','A9:E9','A10:E10','A11:E11','G11:L11','A12:E12','A13:E13',
+      'A14:E14','A15:E15','A16:E16','A17:E17','A18:E18','G18:I18',
+      'A'+(sTotal+2)+':L'+(sTotal+2),'A'+(sum.length)+':L'+(sum.length)],
+    widths:{1:12,2:26,3:16,4:14,5:16,6:15,7:15,8:19,9:15,10:16,11:14,12:16},
+    rowHeights:(function(){var h={1:24,4:30,21:32};h[sum.length]=58;return h;})()
+  });
+  var calcXML=xlsxSheetXML(calc,{
+    print:true,fitWidth:2,freeze:[2,10],
+    filter:'A10:AM'+Math.max(10,cLast),
+    merges:['A1:AM1','A2:AM2','A3:AM3','A7:AM7','F8:G8','H8:I8','J8:U8',
+      'V8:Y8','Z8:AB8','AC8:AE8','AF8:AH8','AI8:AL8'],
+    widths:calcWidths,rowHeights:{1:24,3:32,7:32,10:44}
+  });
+  var workbook='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+    '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '+
+    'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'+
+    '<workbookPr/><bookViews><workbookView activeTab="0"/></bookViews>'+
+    '<sheets><sheet name="Summary" sheetId="1" r:id="rId1"/>'+
+    '<sheet name="Calculation" sheetId="2" r:id="rId2"/></sheets>'+
+    '<definedNames>'+
+    '<definedName name="_xlnm.Print_Titles" localSheetId="0">Summary!$21:$21</definedName>'+
+    '<definedName name="_xlnm.Print_Titles" localSheetId="1">Calculation!$8:$10</definedName>'+
+    '</definedNames>'+
+    '<calcPr fullCalcOnLoad="1"/></workbook>';
+  var files=[
+    {name:'[Content_Types].xml',text:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'+
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'+
+      '<Default Extension="xml" ContentType="application/xml"/>'+
+      '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+
+      '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'+
+      '<Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'+
+      '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+
+      '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>'+
+      '</Types>'},
+    {name:'_rels/.rels',text:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>'+
+      '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>'+
+      '</Relationships>'},
+    {name:'docProps/core.xml',text:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+      '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" '+
+      'xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>Interest Disbursement — '+xmlEsc(fyText)+
+      '</dc:title><dc:creator>OMC Footwear Limited PF Settlement Software</dc:creator></cp:coreProperties>'},
+    {name:'xl/workbook.xml',text:workbook},
+    {name:'xl/_rels/workbook.xml.rels',text:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>'+
+      '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/>'+
+      '<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>'+
+      '</Relationships>'},
+    {name:'xl/styles.xml',text:xlsxStylesXML()},
+    {name:'xl/worksheets/sheet1.xml',text:summaryXML},
+    {name:'xl/worksheets/sheet2.xml',text:calcXML}
+  ];
+  return zipStoreBlob(files);
+}
+function downloadInterestDisbursementExcel(endYear,msgId){
+  var msg=msgId?$(msgId):null;
+  var ny=sortedNetYears().filter(function(y){return y.fundYearEnd===+endYear;})[0]||
+    sortedNetYears()[sortedNetYears().length-1];
+  if(!ny||!S.employees.length){
+    if(msg)msg.innerHTML='<span class="err">Excel নামানোর মতো হিসাব নেই — আগে Excel file upload করে Setup page-এ fund year (Bank Interest / Investment Profit) বসান।</span>';
+    return;
+  }
+  S.registerYear=ny.fundYearEnd;
+  var blob=buildInterestDisbursementXLSX(ny);
+  downloadFile('Interest-Disbursement-FY-'+(ny.fundYearEnd-1)+'-'+
+    String(ny.fundYearEnd).slice(2)+'.xlsx',blob,
+    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+  if(msg)msg.textContent='Interest Disbursement Excel (.xlsx) ডাউনলোড হয়েছে — '+
+    fundYearLabel(ny.fundYearEnd)+' · Summary + Calculation sheet, live formula-সহ। '+
+    'Pool বদলাতে Summary sheet-এর হলুদ ঘর বদলান।';
+}
 function exportAllocationRegisterCSV(){
   var rows=[['PF Allocation Register — Rule 21 Net Income (Bank Interest + Investment Profit + Other, time-weighted PF+CPF) ও সমান বণ্টন'],
     ['Source File',S.sourceName||''],['Export Date',new Date().toISOString().slice(0,10)],
@@ -8900,9 +9480,9 @@ function exportAllocationRegisterCSV(){
       ['Company-borne Fund Expenses (Rule 19 — borne/charged to Company, record/claim only, NOT deducted from member interest)',fmtPlain(ny.expenses||0)],
       ['Distributable Net Income (Bank + Investment + Other; Company-borne expenses not deducted)',fmtPlain(ny.amount),
        ny.amount<0?'Loss — borne by fund (Rule 18)':''],
-      ['Bank Interest Component Pool (incl. Other; expenses not deducted — Rule 19)',fmtPlain(ny.bankPool||0),
-       'Bank Interest',fmtPlain(ny.bankInterest||0),'Other Income',fmtPlain(ny.otherIncome||0)],
+      ['Bank Interest Component Pool (expenses not deducted — Rule 19)',fmtPlain(ny.bankPool||0)],
       ['Investment Profit Component Pool (Rule 13-V)',fmtPlain(ny.profitPool||0)],
+      ['Other Income Component Pool',fmtPlain(ny.otherPool||0)],
       ['Allocation Date','30 June '+ny.fundYearEnd+' (Rule 21)'],
       ['Total Time-Weighted Base, PF+CPF whole amount (taka-years)',fmtPlain(ny.totalWeightedBase||0)],
       ['Net Income Rate % p.a.',((ny.netRate||0)*100).toFixed(4)],
@@ -8912,17 +9492,20 @@ function exportAllocationRegisterCSV(){
       ['Investment Component Rate % p.a. (same base)',((ny.profitRate||0)*100).toFixed(4)],
       ['Eligible Members (weighted base > 0)',ny.eligibleCount||0],
       ['Investment Component Allocated Total',fmtPlain(ny.profitAllocatedTotal||0)],
-      ['Investment Component Unallocated',fmtPlain(ny.profitUnallocated||0)],[],
+      ['Investment Component Unallocated',fmtPlain(ny.profitUnallocated||0)],
+      ['Other Income Component Rate % p.a. (same base)',((ny.otherRate||0)*100).toFixed(4)],
+      ['Other Income Component Allocated Total',fmtPlain(ny.otherAllocatedTotal||0)],
+      ['Other Income Component Unallocated',fmtPlain(ny.otherUnallocated||0)],[],
       ['Employee ID','Employee Name','Department','Opening Base (1 July)',
        'Weighted Contributions (taka-years)','Total Time-Weighted Base (taka-years)','Share %',
        'Bank Interest Component Credited 30 June',
-       'Investment Profit Component Credited 30 June','Net Income Total Credited']);
+       'Investment Profit Component Credited 30 June','Other Income Component Credited 30 June','Net Income Total Credited']);
     S.employees.forEach(function(e){
       var r=(e.netIncomeRecs||[]).filter(function(x){return x.fundYearEnd===ny.fundYearEnd;})[0];
       if(!r) return;
       rows.push([e.id,e.name,e.dept,fmtPlain(r.openingBase),fmtPlain(r.weightedContrib),
         fmtPlain(r.totalWeighted),r.bankSharePct.toFixed(4),fmtPlain(r.bankAllocated),
-        fmtPlain(r.profitAllocated),fmtPlain(r.allocated)]);
+        fmtPlain(r.profitAllocated),fmtPlain(r.otherAllocated||0),fmtPlain(r.allocated)]);
     });
     rows.push([]);
   });
@@ -8963,7 +9546,9 @@ function exportAllocationRegisterCSV(){
     rows.push([]);
   });
   rows.push(['GRAND TOTAL','Bank Interest component credited (all years)','','','','','',
-    fmtPlain(sumEmployees(function(e){return e.bankInterestTotal||0;}))]);
+    fmtPlain(sumEmployees(function(e){return e.bankOnlyTotal||0;}))]);
+  rows.push(['GRAND TOTAL','Other Income component credited (all years)','','','','','','','','',
+    fmtPlain(sumEmployees(function(e){return e.otherIncomeTotal||0;}))]);
   rows.push(['GRAND TOTAL','Investment Profit credited (fund years + Investment Events, Rule 13-V)','','','','','','','','',
     fmtPlain(sumEmployees(function(e){return e.investmentProfitTotal||0;}))]);
   rows.push(['GRAND TOTAL','Investment Events profit credited (all events)','','','','','','','','',
@@ -9018,6 +9603,8 @@ function exportLedgerCSV(emp,ov){
     var credited=ov.leaving&&ov.leaving>=r.fundYearEnd+'-06-30';
     rows.push(['Bank Interest (whole amount) — Fund Year ending 30 June '+r.fundYearEnd,
       fmtPlain(r.bankAllocated),credited?(ov.include.interest?'Included':'Excluded'):'Not credited by settlement']);
+    if(r.otherAllocated)rows.push(['Other Income Component (net income) — Fund Year ending 30 June '+r.fundYearEnd,
+      fmtPlain(r.otherAllocated),credited?(ov.include.interest?'Included':'Excluded'):'Not credited by settlement']);
     rows.push(['Investment Profit Component (Rule 13-V, net income) — Fund Year ending 30 June '+r.fundYearEnd+
       ' (time-weighted base '+fmtPlain(r.totalWeighted)+' / total base '+fmtPlain(r.totalBase||0)+' taka-years = share '+r.profitSharePct.toFixed(4)+'%; payable even if PF Close is before 30 June)',
       fmtPlain(r.profitAllocated),ov.include.profit?'Included':'Excluded']);
@@ -9065,17 +9652,18 @@ function exportLedgerCSV(emp,ov){
       calc.isBalance?fmtPlain(calc.withdrawal):''],
     ['Balance After Withdrawal',calc.isBalance?fmtPlain(calc.balanceAfter):'']);
   rows.push([],['Allocation Breakdown — Rule 21 Net Income (Bank + Investment + Other), time-weighted PF+CPF to 30 June'],
-    ['Fund Year Ending','Distributable Net Income','Bank Component Pool','Investment Component Pool',
+    ['Fund Year Ending','Distributable Net Income','Bank Component Pool','Investment Component Pool','Other Income Pool',
      'Opening Base (1 July)','Weighted Contributions','Total Time-Weighted Base (taka-years)',
      'All Members Weighted Base','Share %','Net Income Rate % p.a.','Bank Component Rate % p.a.',
      'Bank Component Credited','Investment Component Rate % p.a.',
-     'Investment Component Credited','Net Income Total Credited']);
+     'Investment Component Credited','Other Income Rate % p.a.','Other Income Credited','Net Income Total Credited']);
   (emp.netIncomeRecs||[]).forEach(function(r){
-    rows.push(['30 June '+r.fundYearEnd,fmtPlain(r.poolAmount),fmtPlain(r.bankPool),fmtPlain(r.profitPool),
+    rows.push(['30 June '+r.fundYearEnd,fmtPlain(r.poolAmount),fmtPlain(r.bankPool),fmtPlain(r.profitPool),fmtPlain(r.otherPool||0),
       fmtPlain(r.openingBase),fmtPlain(r.weightedContrib),fmtPlain(r.totalWeighted),
       fmtPlain(r.totalBase),r.bankSharePct.toFixed(4),((r.netRate||0)*100).toFixed(4),
       ((r.bankRate||r.impliedRate||0)*100).toFixed(4),fmtPlain(r.bankAllocated),
-      (r.profitRate*100).toFixed(4),fmtPlain(r.profitAllocated),fmtPlain(r.allocated)]);
+      (r.profitRate*100).toFixed(4),fmtPlain(r.profitAllocated),
+      ((r.otherRate||0)*100).toFixed(4),fmtPlain(r.otherAllocated||0),fmtPlain(r.allocated)]);
   });
   rows.push([],['Investment Events Breakdown — time-weighted PF+CPF balance-months to cutoff month inclusive'],
     ['Investment Month','Cutoff Month','Credit Date','Invested Amount','Profit Pool',
