@@ -424,13 +424,24 @@
   :is(#slipSection,.bulk-slip) .form-co{font-size:1.65rem;font-weight:700;line-height:1.2}
   :is(#slipSection,.bulk-slip) .form-addr{font-size:1rem}
   :is(#slipSection,.bulk-slip) .form-title{font-family:Arial,Helvetica,sans-serif;font-size:1.35rem;line-height:1.3;margin-top:2px}
-  :is(#slipSection,.bulk-slip) .form-sub{font-family:Arial,Helvetica,sans-serif;font-size:1.18rem;line-height:1.3}
-  :is(#slipSection,.bulk-slip) .form-h{text-align:center;font-family:Arial,Helvetica,sans-serif;
+  :is(#slipSection,.bulk-slip) .form-sub{font-size:1.18rem;font-weight:700;letter-spacing:.04em;
+    text-transform:uppercase;line-height:1.3}
+  :is(#slipSection,.bulk-slip) .form-h{text-align:center;
     font-weight:700;font-size:1.12rem;margin:16px 0 10px}
-  :is(#slipSection,.bulk-slip) .emp-info{display:grid;grid-template-columns:1fr 1fr;gap:3px 40px}
+  /* Employee Information (user's layout photo, 30 Dec 2026): two
+     columns, each row = fixed-width label + colon + value, so every
+     colon sits in one vertical line and every value in a column
+     starts at the same x. Left column carries Resign Date (only
+     when ticked), Total Service Period and Settlement Reason;
+     right column ends at Total PF Membership Period. */
+  :is(#slipSection,.bulk-slip) .emp-info{display:grid;grid-template-columns:.96fr 1.04fr;gap:3px 40px}
   :is(#slipSection,.bulk-slip) .emp-col{display:grid;gap:3px;align-content:start;min-width:0}
-  :is(#slipSection,.bulk-slip) .emp-info .row{display:flex;gap:8px;min-width:0}
-  :is(#slipSection,.bulk-slip) .emp-info .k{flex:none;font-weight:700}
+  :is(#slipSection,.bulk-slip) .emp-col-l{--k:166px}
+  :is(#slipSection,.bulk-slip) .emp-col-r{--k:208px}
+  :is(#slipSection,.bulk-slip) .emp-info .row{display:grid;
+    grid-template-columns:var(--k) 14px minmax(0,1fr);min-width:0}
+  :is(#slipSection,.bulk-slip) .emp-info .k{font-weight:700;min-width:0}
+  :is(#slipSection,.bulk-slip) .emp-info .c{font-weight:700}
   :is(#slipSection,.bulk-slip) .emp-info .v{font-weight:400;min-width:0;overflow-wrap:anywhere}
   :is(#slipSection,.bulk-slip) table.form-table{width:94%;margin:16px auto 6px;border-collapse:collapse;
     font-size:.99rem;table-layout:fixed}
@@ -566,6 +577,8 @@
     :is(#slipSection,.bulk-slip) .form-title{font-size:1.15rem}
     :is(#slipSection,.bulk-slip) .emp-info{grid-template-columns:minmax(0,1fr);gap:2px}
     :is(#slipSection,.bulk-slip) .emp-col{gap:2px}
+    /* phone: one column, but colons/values still share one line */
+    :is(#slipSection,.bulk-slip) .emp-col-l,:is(#slipSection,.bulk-slip) .emp-col-r{--k:46%}
     :is(#slipSection,.bulk-slip) table.form-table{width:100%;font-size:.9rem}
     :is(#slipSection,.bulk-slip) table.form-table td.r,:is(#slipSection,.bulk-slip) table.form-table th.r{width:36%}
     :is(#slipSection,.bulk-slip) .pay-row{grid-template-columns:158px 12px minmax(0,1fr)}
@@ -653,8 +666,9 @@
        Print = the screen slip, scaled to A4 width (user, 27 Dec 2026:
        "Print এও Same করে দাও"): same card border/padding, logo at
        top-left, header sizes in the same ratio to the body text,
-       two Employee Information columns (Service Period left,
-       Membership Period + Settlement Reason right), bold labels /
+       two Employee Information columns (Resign Date, Service Period
+       + Settlement Reason left; Membership Period right; colons and
+       values each in one vertical line), bold labels /
        normal values, same table, payment block and signature rows,
        with the screen's line-height and spacing proportions — not
        the old compressed print-only layout. Every layout property
@@ -672,8 +686,11 @@
     :is(#slipSection,.bulk-slip) .form-title{font-size:13.3pt;line-height:1.3;margin-top:2px}
     :is(#slipSection,.bulk-slip) .form-sub{font-size:11.6pt;line-height:1.3}
     :is(#slipSection,.bulk-slip) .form-h{font-size:11pt;margin:8px 0 5px}
-    :is(#slipSection,.bulk-slip) .emp-info{display:grid;grid-template-columns:1fr 1fr;gap:1px 24px}
+    :is(#slipSection,.bulk-slip) .emp-info{display:grid;grid-template-columns:.94fr 1.06fr;gap:1px 24px}
     :is(#slipSection,.bulk-slip) .emp-col{gap:1px}
+    :is(#slipSection,.bulk-slip) .emp-col-l{--k:130px}
+    :is(#slipSection,.bulk-slip) .emp-col-r{--k:174px}
+    :is(#slipSection,.bulk-slip) .emp-info .row{grid-template-columns:var(--k) 12px minmax(0,1fr)}
     :is(#slipSection,.bulk-slip) table.form-table{width:94%;font-size:9.8pt;margin:8px auto 4px}
     :is(#slipSection,.bulk-slip) table.form-table th,:is(#slipSection,.bulk-slip) table.form-table td{padding:1.7px 8px}
     :is(#slipSection,.bulk-slip) table.form-table td.r,:is(#slipSection,.bulk-slip) table.form-table th.r{width:40%}
@@ -8330,7 +8347,8 @@ function slipInnerHTML(emp,ov,calc,standalone){
   var serviceEnd=resignFlagOf(ov)?(resignDate||closeDate):closeDate;
   var joining=ov.joining||emp.joining||'';
   function info(k,v,suffix){
-    return '<div class="row"><span class="k">'+esc(k)+':</span>'+
+    return '<div class="row"><span class="k">'+esc(k)+'</span>'+
+      '<span class="c">:</span>'+
       '<span class="v">'+esc(v||'—')+
       (suffix?' <span style="font-weight:400;font-size:.85em">('+esc(suffix)+')</span>':'')+
       '</span></div>';
@@ -8383,30 +8401,32 @@ function slipInnerHTML(emp,ov,calc,standalone){
     '<div class="form-title">'+(pfStopped?'Account Balance Statement':'Final Settlement Form')+'</div>'+
     '<div class="form-sub">Provident Fund (PF)</div></div>'+
     '<div class="form-h">Employee Information</div>'+
-    /* Two fixed columns (user's arrow-marked layout, 27 Dec 2026):
-       left  = Name, Designation, Section, Date of Joining,
-               Total Service Period
-       right = Employee ID, Department, PF Start Date, PF Close Date
-               (+ Resign Date when ticked), Total PF Membership
-               Period, Settlement Reason */
-    '<div class="emp-info"><div class="emp-col">'+
+    /* Two fixed columns (user's layout photo, 30 Dec 2026):
+       left  = Employee Name, Designation, Section, Date of Joining,
+               Resign Date (only when ticked), Total Service Period,
+               Settlement Reason
+       right = Employee ID, Department, PF Start Date, PF Close Date,
+               Total PF Membership Period
+       Fixed label width per column keeps every colon in one line
+       and every value starting at the same x. */
+    '<div class="emp-info"><div class="emp-col emp-col-l">'+
     info('Employee Name',emp.name)+
     info('Designation',emp.designation)+
     info('Section',emp.section)+
     info('Date of Joining',joining?fmtDate(joining):'')+
-    info('Total Service Period',periodEN(joining,serviceEnd))+
-    '</div><div class="emp-col">'+
-    info('Employee ID',emp.id)+
-    info('Department',emp.dept)+
-    info('PF Start Date',ov.membership?fmtDate(ov.membership):'')+
-    info('PF Close Date',closeDate?fmtDate(closeDate):'')+
     /* PF Account Off (tick off): no Resign Date row at all; both
        periods still run up to the PF Close Date. No calculation-basis
        label ("… অনুযায়ী হিসাব") on the slip form itself — that basis
        stays on the ID Settlement / detail screens. */
     (resignFlagOf(ov)?info('Resign Date',resignDate?fmtDate(resignDate):''):'' )+
-    info('Total PF Membership Period',periodEN(ov.membership,closeDate))+
+    info('Total Service Period',periodEN(joining,serviceEnd))+
     info('Settlement Reason',reasonEN)+
+    '</div><div class="emp-col emp-col-r">'+
+    info('Employee ID',emp.id)+
+    info('Department',emp.dept)+
+    info('PF Start Date',ov.membership?fmtDate(ov.membership):'')+
+    info('PF Close Date',closeDate?fmtDate(closeDate):'')+
+    info('Total PF Membership Period',periodEN(ov.membership,closeDate))+
     '</div></div>'+
     '<table class="form-table"><tbody>'+
     '<tr class="head"><td>PF Contribution Statement: (A)</td><th class="r">Amount (Tk)</th></tr>'+
@@ -8463,11 +8483,13 @@ function slipStandaloneHTML(emp,ov,calc,logoDataUrl){
     '.form-logo{position:absolute;left:0;top:4px;width:118px;height:auto}'+
     '.form-co{font-size:1.65rem;font-weight:700;line-height:1.2}.form-addr{font-size:1rem}'+
     '.form-title{font-family:Arial,Helvetica,sans-serif;font-size:1.35rem;line-height:1.3;margin-top:2px}'+
-    '.form-sub{font-family:Arial,Helvetica,sans-serif;font-size:1.18rem;line-height:1.3}'+
-    '.form-h{text-align:center;font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:1.12rem;margin:16px 0 10px}'+
-    '.emp-info{display:grid;grid-template-columns:1fr 1fr;gap:3px 40px}'+
+    '.form-sub{font-size:1.18rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1.3}'+
+    '.form-h{text-align:center;font-weight:700;font-size:1.12rem;margin:16px 0 10px}'+
+    '.emp-info{display:grid;grid-template-columns:.96fr 1.04fr;gap:3px 40px}'+
     '.emp-col{display:grid;gap:3px;align-content:start;min-width:0}'+
-    '.emp-info .row{display:flex;gap:8px;min-width:0}.emp-info .k{flex:none;font-weight:700}'+
+    '.emp-col-l{--k:166px}.emp-col-r{--k:208px}'+
+    '.emp-info .row{display:grid;grid-template-columns:var(--k) 14px minmax(0,1fr);min-width:0}'+
+    '.emp-info .k{font-weight:700;min-width:0}.emp-info .c{font-weight:700}'+
     '.emp-info .v{font-weight:400;min-width:0;overflow-wrap:anywhere}'+
     'table.form-table{width:94%;margin:16px auto 6px;border-collapse:collapse;font-size:.99rem;table-layout:fixed}'+
     'table.form-table th,table.form-table td{border:1px solid #333;padding:3px 9px;text-align:left;vertical-align:top}'+
@@ -8491,6 +8513,7 @@ function slipStandaloneHTML(emp,ov,calc,logoDataUrl){
     '.form-logo{position:static;display:block;margin:0 auto 6px;width:104px}'+
     '.form-co{font-size:1.35rem}.form-title{font-size:1.15rem}'+
     '.emp-info{grid-template-columns:minmax(0,1fr);gap:2px}.emp-col{gap:2px}'+
+    '.emp-col-l,.emp-col-r{--k:46%}'+
     'table.form-table{width:100%;font-size:.9rem}table.form-table td.r,table.form-table th.r{width:36%}'+
     '.pay-row{grid-template-columns:158px 12px minmax(0,1fr)}'+
     '.sign-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;margin-top:36px}'+
@@ -8508,7 +8531,9 @@ function slipStandaloneHTML(emp,ov,calc,logoDataUrl){
     '.form-co{font-size:16.2pt;line-height:1.2}.form-addr{font-size:9.9pt}'+
     '.form-title{font-size:13.3pt;line-height:1.3;margin-top:2px}.form-sub{font-size:11.6pt;line-height:1.3}'+
     '.form-h{font-size:11pt;margin:8px 0 5px}'+
-    '.emp-info{display:grid;grid-template-columns:1fr 1fr;gap:1px 24px}.emp-col{gap:1px}'+
+    '.emp-info{display:grid;grid-template-columns:.94fr 1.06fr;gap:1px 24px}.emp-col{gap:1px}'+
+    '.emp-col-l{--k:130px}.emp-col-r{--k:174px}'+
+    '.emp-info .row{grid-template-columns:var(--k) 12px minmax(0,1fr)}'+
     'table.form-table{width:94%;font-size:9.8pt;margin:8px auto 4px}'+
     'table.form-table th,table.form-table td{padding:1.7px 8px}'+
     'table.form-table td.r,table.form-table th.r{width:40%}'+
